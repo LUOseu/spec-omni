@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-19",
+  "auditor": "isolated same-family reviewer",
+  "cross_family": false,
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {"status": "pass", "details": "explicit software proxies"},
+    "score_normalization": {"status": "pass", "details": "paired measurements and raw counts"},
+    "result_existence": {"status": "pass", "details": "initial 22 JSON records independently recomputed"},
+    "dead_code": {"status": "pass"},
+    "scope": {"status": "warn", "details": "fixed small workloads, no policy utility or human labels"},
+    "eval_type": ["synthetic_proxy", "self_supervised_proxy", "simulation_only"]
+  },
+  "claims": [
+    {"id": "C1", "impact": "supported_on_tested_cases"},
+    {"id": "C2", "impact": "isolated_kernel_only"}
+  ]
+}

@@ -1,0 +1,6 @@
+include README.zh-CN.md CONTRIBUTING.md
+recursive-include docs *.md *.html
+recursive-include examples *.py *.json *.jsonl
+recursive-include scripts *.py *.in
+recursive-include results *.json *.txt SHA256SUMS
+recursive-include tests *.py

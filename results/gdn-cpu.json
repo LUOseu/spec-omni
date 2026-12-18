@@ -1,0 +1,38 @@
+{
+  "torch": "2.8.0",
+  "backend": "cpu",
+  "checks": [
+    {
+      "seed": 0,
+      "inputs": "96bb8ad18a4e4174c077e6bbbe3964b6f064d58ffd6178aa6361b9f481aea427",
+      "cpu_reference": "c227f32f991ba5c6fca31f5871082559614a2b41a41de6fc1533c51c0553bb6e",
+      "errors": {
+        "portable_output": 1.7881393432617188e-07,
+        "portable_state": 1.1920928955078125e-07,
+        "portable_replay": 1.1920928955078125e-07
+      }
+    },
+    {
+      "seed": 1,
+      "inputs": "c6f2180dc9ab3e14b13a872474c7e47e4dfb039d7a78419e8834b9439ded745d",
+      "cpu_reference": "414026893b0db1af23362d10269843215431ae01d33255c5ec2b107313a996c4",
+      "errors": {
+        "portable_output": 1.1920928955078125e-07,
+        "portable_state": 8.940696716308594e-08,
+        "portable_replay": 7.450580596923828e-08
+      }
+    },
+    {
+      "seed": 2,
+      "inputs": "ef04502f7542e3cd2cc9da5679c31a366a34b48b8201e864fa77e3fc39cf1694",
+      "cpu_reference": "deb4e9ac268f4ba44978b8128f778abd60f24518820db7e39956b56079617610",
+      "errors": {
+        "portable_output": 9.685754776000977e-08,
+        "portable_state": 1.1920928955078125e-07,
+        "portable_replay": 1.1920928955078125e-07
+      }
+    }
+  ],
+  "cases": [],
+  "passed": true
+}

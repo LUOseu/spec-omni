@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulsespec-audit"
+version = "0.1.0"
+description = "Speculative decoding audits, speech codebook interventions and recurrent-state rollback"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff"]
+tts = ["qwen-tts==0.1.1", "torch>=2.6", "torchaudio", "transformers==4.57.3"]
+gpu = ["torch>=2.6", "triton>=3.2; platform_system == 'Linux'"]
+
+[project.scripts]
+pulsespec = "pulsespec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

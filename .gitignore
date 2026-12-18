@@ -1,0 +1,15 @@
+.venv*/
+.scratch/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+*.safetensors
+*.pt
+*.wav
+*.npz
+.DS_Store
+.env
+.aris/

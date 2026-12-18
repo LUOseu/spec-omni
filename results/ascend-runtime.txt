@@ -1,0 +1,2 @@
+[W VariableFallbackKernel.cpp:51] Warning: CAUTION: The operator 'aten::_native_multi_head_attention' is not currently supported on the NPU backend and will fall back to run on the CPU. This may have performance implications. (function npu_cpu_fallback)
+version=8.0.RC2

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseSpec · Decoder audit</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f2b;--green:#006954;--paper:#f4f4ee;--line:#cbd6cc;--muted:#4b625b;--rust:#ae401f}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{margin:auto;max-width:1080px;padding:0 36px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+.logo{display:flex;gap:12px;align-items:center;font-size:23px;font-weight:720;letter-spacing:-.7px}
+nav,a{color:inherit}nav{display:flex;align-items:center;gap:24px;font-size:14px}
+a{text-decoration:none;border-bottom:1px solid currentColor}
+button,select{font:inherit;background:#fff;color:var(--ink);border:1px solid #879e95;border-radius:6px;cursor:pointer;padding:7px 12px;max-width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #de7134}
+.hero{background:#103b33;color:#fff;padding:42px;border-radius:14px;display:grid;grid-template-columns:1.55fr 1fr;gap:42px;align-items:center}
+.eyebrow,small,footer,select{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.eyebrow{letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--green)}
+.hero .eyebrow,.hero small{color:#a7e6cb}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,4.2vw,56px);line-height:1.1;letter-spacing:-1.9px;margin:15px 0 24px}
+.hero strong{font:600 clamp(41px,5.1vw,64px)/1.1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-3px;color:#c9f49e;display:block}
+.hero p{margin:10px 0;color:#e0ede4}
+section{margin:46px 0;padding-top:28px;border-top:1px solid var(--line);scroll-margin-top:8px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-1px;margin:8px 0 14px}
+p{color:var(--muted);max-width:76ch}b{font-variant-numeric:tabular-nums}
+.flex{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:38px;margin-top:24px;align-items:start}
+.panel{padding:24px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:20px}
+h3{font-size:17px;margin-bottom:12px}
+small{display:block;color:var(--muted);margin:10px 0}
+.note{border-left:3px solid #db794d;padding-left:14px;margin:18px 0;color:#773a23}
+.row{display:grid;grid-template-columns:126px 1fr 85px;gap:10px;font-size:14px;align-items:center;margin:10px 0}
+.track{background:#e8ede7;height:15px;border-radius:3px;overflow:hidden}
+.bar{background:var(--green);height:100%;border-radius:3px}
+.row b:last-child{text-align:right}
+.books{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;margin:16px 0}
+.book{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:152px;background:#f1f5f0;padding:4px 0 6px;border:1px solid transparent;border-radius:4px;color:var(--ink);font:13px ui-monospace,monospace}
+.book i{width:78%;margin-bottom:8px;background:#3c8977;border-radius:3px 3px 0 0}
+.book[aria-pressed=true]{border-color:#b85227;background:#fff1df}
+.book[aria-pressed=true] i{background:var(--rust)}
+.book:hover{border-color:var(--ink)}
+figure{margin:0}
+.heat{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font:13px/1.4 ui-monospace,monospace;text-align:center;align-items:center}
+.heat span{border-radius:4px;padding:13px 1px}
+.picks{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:10px 5px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+footer{padding-bottom:44px}
+[lang=zh] h1,[lang=zh] h2{letter-spacing:0;line-height:1.3}
+@media(max-width:760px){header,main,footer{padding-left:16px;padding-right:16px}nav a{display:none}.split,.hero{grid-template-columns:1fr;gap:20px}.flex{margin-bottom:10px}.hero,.panel{padding:20px}.books{gap:2px}.book{font-size:11px}.row{grid-template-columns:99px 1fr 71px;font-size:13px;gap:6px}.heat{font-size:11px}.picks{gap:10px}.panel{padding:14px}section{margin:30px 0}.logo{font-size:21px}}
+</style>
+<header><div class="logo"><svg width="37" height="28" viewBox="0 0 37 28" aria-hidden="true"><path d="M1 15h8l5-12 8 22 5-10h9" fill="none" stroke="#006954" stroke-width="3.7" stroke-linejoin="round"/></svg> PulseSpec</div>
+<nav><a href="#speech" data-zh="语音">Speech</a><a href="#gdn" data-zh="状态回滚">Rollback</a><a href="#ora" data-zh="动作">Actions</a><button id="lang">中文</button></nav></header>
+<main>
+<div class="hero"><div><div class="eyebrow">01 / Qwen3-TTS 0.6B · RTX 3090</div>
+<h1 data-zh="解码加速后，输出还一致吗？">Can a faster decoder keep the same output?</h1>
+<p data-zh="用 8 条中英文提示、3 个随机种子对比上游采样与串行残差 CUDA Graph。从文本处理一直计时到输出波形。">We paired upstream sampling with a serial CUDA graph for residuals. Eight English and Chinese prompts, three seeds, from text processing through waveform decode.</p></div>
+<div><strong id="factor"></strong><p id="pair"></p><small id="seconds"></small><small data-zh="预热后两轮 · 不计加载和图捕获">Two warm runs · excludes load and capture</small></div></div>
+<section id="speech"><div class="eyebrow">02 / Residual verification</div>
+<div class="flex"><h2 data-zh="收敛了，结果也可能不同">A fixed point can still disagree</h2><select id="model" aria-label="Model and precision"></select></div>
+<p data-zh="对每组的 96 帧分别比较全部 15 个残差码本。并行验证器即使输入原始串行结果，也可能改变预测。不同精度使用各自生成的上下文。">Each comparison checks all 15 residuals on 96 frames. The parallel predictor can change a decision even when given the original serial sequence. Precisions use separately generated contexts.</p>
+<div class="split"><div><h3 data-zh="与逐步生成不一致的帧数">Frames differing from serial generation</h3><div id="diff"></div><small id="fixed"></small></div>
+<div><h3 data-zh="如何阅读">How to read this</h3><p data-zh="Teacher 把串行码本送入并行预测器。Jacobi 从前一帧开始迭代，检查结果是否稳定。Graph 保留原来的码本生成顺序。">Teacher runs the parallel predictor on serial codes. Jacobi starts with the preceding frame and tests for stability. Graph preserves the cached serial order.</p><p class="note" id="cap"></p></div></div>
+<div class="panel"><div class="flex"><h3 data-zh="改变一个码本，下一帧的首选会改变吗？">Does one code change the next winner?</h3><small data-zh="点选码本查看分子和分母">Select a book for counts</small></div>
+<div class="books" id="books"></div><b id="detail" aria-live="polite"></b><small id="basis"></small>
+<p data-zh="只把一个码本改成前一帧的值，排除值相同的替换。其余码本保持原值。纵轴为同一批形状下的首选翻转比例，范围 0–100%。">Only one book takes its previous-frame value. Identical substitutions are excluded. All other codes stay fixed. Bars show paired top-1 flip rates at the same batch shape, from 0 to 100%.</p></div></section>
+<section id="gdn"><div class="eyebrow">03 / Gated DeltaNet</div><h2 data-zh="验证一段草稿，只提交已接受的前缀">Verify a block, commit a prefix</h2>
+<p data-zh="选择设备、批大小、验证长度和接受比例。测试只包含 GDN 验证与状态提交。各项显示 15 次采样的中位数。">Choose a device, batch, block length and accepted fraction. Timings cover only GDN verification and state commit. Each bar is a median of 15 samples.</p>
+<div class="panel"><div class="picks">
+<label>GPU<select id="gpu"><option value="3090">RTX 3090</option><option value="a6000">RTX A6000</option></select></label>
+<label>FP fusion<select id="fusion"><option value="strict">Off</option><option value="fused">On</option></select></label>
+<label>Batch<select id="batch"><option>1</option><option selected>8</option><option>32</option></select></label>
+<label>Block<select id="block"><option>4</option><option selected>8</option><option>16</option></select></label>
+<label>Accepted<select id="cut"><option value="0">0%</option><option selected value="0.5">50%</option><option value="1">100%</option></select></label>
+</div><div id="micro"></div><b id="gain"></b><small id="stream"></small></div>
+<p class="note" data-zh="Snapshots 保存整张状态矩阵，Replay 重新计算，Journal 只存更新向量。开启浮点融合后，Journal 在两张卡上都出现微小状态差异。">Snapshots saves every matrix. Replay recomputes updates. Journal stores update vectors. With floating-point fusion enabled, Journal showed small state differences on both cards.</p></section>
+<section id="ora"><div class="eyebrow">04 / Ora · FSQ</div><h2 data-zh="最后一个动作码也会改变第一步">The final action code can affect step one</h2>
+<div class="split"><figure><h3 data-zh="行是被修改的槽位，列是解码时间步">Edited slot ↓ &nbsp; Decoded step →</h3><div id="matrix" class="heat"></div><small data-zh="归一化运动通道 RMS 变化中位数，颜色越深变化越大">Median normalized motion RMS change · darker is larger</small></figure>
+<div><p id="last"></p><p class="note" data-zh="使用官方 FSQ 权重和 96 个合成动作块。每次只移动一个网格单位。未测试机器人控制或任务成功率。">Released FSQ weights, 96 synthetic action chunks, one grid step per edit. No robot control or task success evaluation.</p>
+<table><thead><tr><th>Codec</th><th>ID Δ</th><th>Max |Δ|</th></tr></thead><tbody id="codec"></tbody></table><small data-zh="昇腾注意力回退到 CPU。ID 比较编码器，误差比较相同 ID 的解码器。">NPU attention fell back to CPU. ID counts compare encoders. Errors compare decoders on shared IDs.</small></div></div>
+</section>
+<section><div class="eyebrow">05 / Ora 9B · RTX A6000</div><h2 data-zh="只裁剪 KV 缓存会留下被拒绝的信息">KV cropping leaves rejected state behind</h2>
+<div class="split"><div><h3 data-zh="纠正后的分布差异">After a correction</h3><div id="tv"></div><small data-zh="15 次部分提交后，相对串行参考的全词表总变差距离中位数">Median full-vocabulary TV vs serial across 15 partial commits</small></div>
+<p data-zh="固定 40 个合成历史动作 ID，输入 5 个已知动作 ID。另做不含纠正步骤的完整块对照，15 个动作子词表首选有 1 个与串行不同。实验不包含相机、起草或闭环控制。">We supplied five known IDs after 40 synthetic history IDs. In a separate full-block comparison without corrections, one of 15 action-only winners differed from serial. No cameras, drafter or control loop were timed.</p></div></section>
+</main><footer>PulseSpec 0.1 · <span data-zh="离线报告 · 从仓库原始记录生成">Offline report · generated from repository records</span></footer>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+let zh=false,selected=15;
+const tr=(a,b)=>zh?b:a;
+const items=[...document.querySelectorAll('[data-zh]')];items.forEach(el=>el.dataset.en=el.innerHTML);
+const bar=(label,value,total,unit,orange=false)=>'<div class="row"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+100*value/total+'%;background:'+(orange?'var(--rust)':'var(--green)')+'"></div></div><b>'+unit+'</b></div>';
+$('model').innerHTML=['0.6B · BF16 / 3090','0.6B · FP32 / 3090','1.7B · BF16 / A6000'].map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('');
+function book(){
+ const r=data.tts[+$('model').value],b=r.books[selected];
+ [...$('books').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===selected)));
+ $('detail').textContent='cb'+selected+'  ·  '+b.flips+' / '+b.n+'  ·  '+(100*b.flips/b.n).toFixed(2)+'%  ·  '+tr('Mean TV ','平均 TV ')+b.mean_tv.toFixed(4);
+ let cached=+$('model').value===0&&data.cached.find(c=>c.book===selected);
+ $('basis').textContent=tr('Batched vs cached baseline drift ','批量与缓存基线分叉 ')+r.changes+'/'+r.checks+(cached?'  ·  '+tr('Single-token edit flips ','单步缓存翻转 ')+cached.flips+'/'+cached.n:'');
+}
+function speech(){
+ const r=data.tts[+$('model').value];
+ $('diff').innerHTML=['graph','teacher','jacobi'].map((k,i)=>bar(['Graph','Teacher','Jacobi'][i],r.diffs[k],r.components,r.diffs[k]+' / '+r.components,i>0)).join('');
+ $('fixed').textContent=r.fixed+'/'+r.components+tr(' Jacobi fixed points',' 个 Jacobi 结果通过不动点检查');
+ $('cap').textContent=tr('Greedy diagnostic only. ','仅用于贪心诊断。')+(8-r.eos)+tr(' of 8 prompts reached the frame cap.',' / 8 条提示达到帧数上限。');
+ $('books').replaceChildren(...r.books.map(b=>{let btn=document.createElement('button');btn.className='book';btn.setAttribute('aria-label','Codebook '+b.book);btn.innerHTML='<i style="height:'+100*b.flips/b.n+'%"></i>'+b.book;btn.onclick=()=>{selected=b.book;book()};return btn}));book()
+}
+function gdn(){
+ const d=data.gdn.find(d=>d.name===$('gpu').value+'-'+$('fusion').value);
+ const c=d.cases.find(c=>c.b===+$('batch').value&&c.t===+$('block').value&&c.a===c.t*+$('cut').value);
+ $('micro').innerHTML=Object.entries(c.us).map(([m,t])=>bar(m,t,Math.max(...Object.values(c.us)),t.toFixed(1)+' µs',m==='snapshots')).join('');
+ $('gain').textContent=tr('Replay speedup ','重放加速 ')+c.x.toFixed(2)+'×  ·  '+tr('Avoided snapshot storage ','省去快照存储 ')+2*c.b*c.t+' MiB';
+ $('stream').textContent=tr('Separate stream mismatches vs snapshots','独立输入流与快照有差异的次数')+'  ·  Replay '+d.different.replay+'/9  ·  Journal '+d.different.journal+'/9';
+}
+function render(){
+ document.documentElement.lang=zh?'zh':'en';items.forEach(el=>el.innerHTML=zh?el.dataset.zh:el.dataset.en);
+ $('lang').textContent=zh?'English':'中文';
+ const w=data.wave;
+ $('factor').textContent=data.repeat.speedup.toFixed(2)+'–'+w.speedup.toFixed(2)+'×';$('pair').textContent=w.same.waveform+'/'+w.n+tr(' waveform hashes matched',' 对波形哈希一致');
+ $('seconds').textContent=[w,data.repeat].map(v=>v.seconds.upstream.toFixed(2)+' s → '+v.seconds.graph.toFixed(2)+' s').join('  /  ');
+ speech();gdn();
+ let c=data.codec,max=Math.max(...c.heat.flat());
+ $('matrix').innerHTML='<b>FSQ</b>'+[0,1,2,3,4].map(n=>'<b>t'+n+'</b>').join('')+c.heat.map((r,i)=>'<b>s'+i+'</b>'+r.map(v=>'<span style="background:rgba(0,99,81,'+(.06+.94*v/max)+');color:'+(v/max>.59?'white':'#102822')+'">'+v.toFixed(3)+'</span>').join('')).join('');
+ $('last').textContent=c.changed+'/'+c.last+tr(' last-slot grid edits changed first-step RMS by more than 0.0001.',' 次末槽网格替换让首步运动 RMS 变化超过 0.0001。');
+ $('codec').innerHTML=c.devices.map(d=>'<tr><td>'+d.name+'</td><td>'+d.changes+'/'+d.n+'</td><td>'+d.error.toExponential(2)+'</td></tr>').join('');
+ $('tv').innerHTML=['crop_only','replay'].map((m,i)=>{let t=data.policy.stats[m].tv;return bar(i?'Replay':'KV crop',t,.25,t.toFixed(5),!i)}).join('');
+}
+$('lang').onclick=()=>{zh=!zh;render()};$('model').onchange=speech;
+['gpu','fusion','batch','block','cut'].forEach(id=>$(id).onchange=gdn);render();
+</script></html>

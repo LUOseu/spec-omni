@@ -1,0 +1,44 @@
+{
+  "correct": {
+    "counts": [
+      8041,
+      1993,
+      2031,
+      7935
+    ],
+    "target": [
+      0.4,
+      0.1,
+      0.1,
+      0.4
+    ],
+    "samples": 20000,
+    "tv": 0.003600000000000013,
+    "alpha": 0.001,
+    "statistic": 1.24325,
+    "df": 3,
+    "p_value": 0.742650945536143,
+    "verdict": "NOT_REJECTED"
+  },
+  "resample_target_on_reject": {
+    "counts": [
+      6841,
+      3193,
+      3218,
+      6748
+    ],
+    "target": [
+      0.4,
+      0.1,
+      0.1,
+      0.4
+    ],
+    "samples": 20000,
+    "tv": 0.12055,
+    "alpha": 0.001,
+    "statistic": 1817.234625,
+    "df": 3,
+    "p_value": 0.0,
+    "verdict": "REJECT"
+  }
+}

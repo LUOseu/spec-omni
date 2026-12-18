@@ -1,0 +1,337 @@
+{
+  "torch": "2.1.0",
+  "backend": "npu",
+  "weights": "200caf41da4b27de896d8e0c8b6119055f5f0523355bcb1566e337c80ee28737",
+  "operators": [
+    {
+      "name": "encoder.input",
+      "kind": "Linear",
+      "max_abs": 4.76837158203125e-7,
+      "mean_abs": 3.1068374539700017e-8
+    },
+    {
+      "name": "encoder.blocks.0.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 4.76837158203125e-7,
+      "mean_abs": 2.1368478542171943e-8
+    },
+    {
+      "name": "encoder.blocks.0.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "encoder.blocks.0.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.000001430511474609375,
+      "mean_abs": 1.5615299275850703e-8
+    },
+    {
+      "name": "encoder.blocks.0.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.0000095367431640625,
+      "mean_abs": 4.04077269422487e-7
+    },
+    {
+      "name": "encoder.blocks.0.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.0004734992980957031,
+      "mean_abs": 0.00017690169624984264
+    },
+    {
+      "name": "encoder.blocks.0.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.0000171661376953125,
+      "mean_abs": 3.919504365512694e-7
+    },
+    {
+      "name": "encoder.blocks.1.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 5.960464477539062e-7,
+      "mean_abs": 1.0882162726488787e-8
+    },
+    {
+      "name": "encoder.blocks.1.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "encoder.blocks.1.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.0000019073486328125,
+      "mean_abs": 2.093206319386809e-8
+    },
+    {
+      "name": "encoder.blocks.1.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.0000095367431640625,
+      "mean_abs": 5.380371703722631e-7
+    },
+    {
+      "name": "encoder.blocks.1.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.0004734992980957031,
+      "mean_abs": 0.000168235317687504
+    },
+    {
+      "name": "encoder.blocks.1.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.000026702880859375,
+      "mean_abs": 4.967312179360306e-7
+    },
+    {
+      "name": "encoder.blocks.2.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 4.76837158203125e-7,
+      "mean_abs": 1.0118272442127818e-8
+    },
+    {
+      "name": "encoder.blocks.2.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "encoder.blocks.2.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.000003814697265625,
+      "mean_abs": 3.436745998897095e-8
+    },
+    {
+      "name": "encoder.blocks.2.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.000026702880859375,
+      "mean_abs": 9.296506391365256e-7
+    },
+    {
+      "name": "encoder.blocks.2.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.0004734992980957031,
+      "mean_abs": 0.00011370117135811597
+    },
+    {
+      "name": "encoder.blocks.2.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.0001678466796875,
+      "mean_abs": 0.0000011359159088897286
+    },
+    {
+      "name": "encoder.blocks.3.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 0.0000019073486328125,
+      "mean_abs": 1.9121149108514146e-8
+    },
+    {
+      "name": "encoder.blocks.3.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "encoder.blocks.3.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.000003814697265625,
+      "mean_abs": 2.5360838762367166e-8
+    },
+    {
+      "name": "encoder.blocks.3.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.000030517578125,
+      "mean_abs": 1.6201803987314634e-7
+    },
+    {
+      "name": "encoder.blocks.3.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.0004734992980957031,
+      "mean_abs": 0.00003225961700081825
+    },
+    {
+      "name": "encoder.blocks.3.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.000057220458984375,
+      "mean_abs": 4.523111272192182e-7
+    },
+    {
+      "name": "encoder.norm",
+      "kind": "LayerNorm",
+      "max_abs": 9.5367431640625e-7,
+      "mean_abs": 1.6342067254981885e-8
+    },
+    {
+      "name": "quantizer.in_proj",
+      "kind": "Linear",
+      "max_abs": 0.00000476837158203125,
+      "mean_abs": 3.553781482423801e-7
+    },
+    {
+      "name": "quantizer.out_proj",
+      "kind": "Linear",
+      "max_abs": 4.76837158203125e-7,
+      "mean_abs": 1.5322745738899357e-8
+    },
+    {
+      "name": "quantizer.out_proj",
+      "kind": "Linear",
+      "max_abs": 4.76837158203125e-7,
+      "mean_abs": 1.5322745738899357e-8
+    },
+    {
+      "name": "decoder.blocks.0.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 4.76837158203125e-7,
+      "mean_abs": 1.3616729965804097e-8
+    },
+    {
+      "name": "decoder.blocks.0.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "decoder.blocks.0.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.0000019073486328125,
+      "mean_abs": 1.9443996635004623e-8
+    },
+    {
+      "name": "decoder.blocks.0.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.0000171661376953125,
+      "mean_abs": 7.90318495091924e-7
+    },
+    {
+      "name": "decoder.blocks.0.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.00047327764332294464,
+      "mean_abs": 0.00007682654540985823
+    },
+    {
+      "name": "decoder.blocks.0.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.0000133514404296875,
+      "mean_abs": 1.1614719142016838e-7
+    },
+    {
+      "name": "decoder.blocks.1.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 9.5367431640625e-7,
+      "mean_abs": 1.376445890599598e-8
+    },
+    {
+      "name": "decoder.blocks.1.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "decoder.blocks.1.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.000001430511474609375,
+      "mean_abs": 1.630787060946659e-8
+    },
+    {
+      "name": "decoder.blocks.1.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.00000667572021484375,
+      "mean_abs": 3.860361630358966e-7
+    },
+    {
+      "name": "decoder.blocks.1.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.00047327764332294464,
+      "mean_abs": 0.00018702310626395047
+    },
+    {
+      "name": "decoder.blocks.1.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.00000858306884765625,
+      "mean_abs": 2.4005893806133827e-7
+    },
+    {
+      "name": "decoder.blocks.2.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 4.76837158203125e-7,
+      "mean_abs": 1.3268058651760839e-8
+    },
+    {
+      "name": "decoder.blocks.2.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "decoder.blocks.2.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.0000019073486328125,
+      "mean_abs": 2.1949494666273495e-8
+    },
+    {
+      "name": "decoder.blocks.2.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.00000667572021484375,
+      "mean_abs": 2.9692381531276624e-7
+    },
+    {
+      "name": "decoder.blocks.2.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.0004734992980957031,
+      "mean_abs": 0.0001432044809916988
+    },
+    {
+      "name": "decoder.blocks.2.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.0000152587890625,
+      "mean_abs": 3.3339173910462705e-7
+    },
+    {
+      "name": "decoder.blocks.3.norm_attention",
+      "kind": "LayerNorm",
+      "max_abs": 0.000001430511474609375,
+      "mean_abs": 1.5521365526183217e-8
+    },
+    {
+      "name": "decoder.blocks.3.attention",
+      "kind": "MultiheadAttention",
+      "max_abs": 0,
+      "mean_abs": 0
+    },
+    {
+      "name": "decoder.blocks.3.norm_mlp",
+      "kind": "LayerNorm",
+      "max_abs": 0.000001430511474609375,
+      "mean_abs": 1.7980497091230063e-8
+    },
+    {
+      "name": "decoder.blocks.3.mlp.0",
+      "kind": "Linear",
+      "max_abs": 0.000011444091796875,
+      "mean_abs": 1.9647775673092838e-7
+    },
+    {
+      "name": "decoder.blocks.3.mlp.1",
+      "kind": "GELU",
+      "max_abs": 0.0004734992980957031,
+      "mean_abs": 0.00008611760858912021
+    },
+    {
+      "name": "decoder.blocks.3.mlp.2",
+      "kind": "Linear",
+      "max_abs": 0.0000095367431640625,
+      "mean_abs": 1.856059554938838e-7
+    },
+    {
+      "name": "decoder.norm",
+      "kind": "LayerNorm",
+      "max_abs": 0.000001430511474609375,
+      "mean_abs": 1.3758930883511766e-8
+    },
+    {
+      "name": "decoder.output",
+      "kind": "Linear",
+      "max_abs": 0.00000667572021484375,
+      "mean_abs": 2.8139780283709115e-7
+    }
+  ]
+}
