@@ -16,3 +16,9 @@
 | 2026-12-19 03:14 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT.json | review | waveform repeat and follow-up |
 | 2026-12-19 03:14 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261219_031400.md | review | waveform repeat and follow-up |
 | 2026-12-19 03:14 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | review | waveform repeat and follow-up |
+| 2026-12-19 04:22 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT_20261219_042200.md | review | v0.2 independent evidence check |
+| 2026-12-19 04:22 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT_20261219_042200.json | review | v0.2 independent evidence check |
+| 2026-12-19 04:22 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT.md | review | v0.2 independent evidence check |
+| 2026-12-19 04:22 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT.json | review | v0.2 independent evidence check |
+| 2026-12-19 04:22 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261219_042200.md | implementation | v0.2 tracker |
+| 2026-12-19 04:22 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | v0.2 tracker |

@@ -18,7 +18,10 @@ jobs:
       - run: python -m pytest -q
       - run: pulsespec demo
       - run: python scripts/evidence.py --check
+      - run: python scripts/release.py --check
+      - run: pulsespec rtf results/tts-06-wave-repeat.json
       - run: cd results && sha256sum --check SHA256SUMS
+      - run: cd results/v02 && sha256sum --check SHA256SUMS
   hybrid-cpu:
     runs-on: ubuntu-latest
     steps:
@@ -29,4 +32,5 @@ jobs:
       - run: python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install . pytest transformers==5.11.0
       - run: python -m pytest -q
+      - run: pulsespec lut hf --samples 2048 --seed 17
       - run: python scripts/bench_gdn.py --device cpu --out /tmp/portable.json

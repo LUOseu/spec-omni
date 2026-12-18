@@ -1,42 +1,71 @@
-# PulseSpec
+# PulseSpec 0.2
 
-[English](README.md) · [实测表](docs/RESULTS.md) · [实验协议](docs/METHODS.md) · [离线交互报告](docs/report.html)
+[English](README.md) · [交互报告](docs/pulsespec.html) · [实验解读](docs/NOTES.zh-CN.md) · [全部实测数据](docs/V02_RESULTS.md) · [0.1 归档](docs/RESULTS.md)
 
-推理加速以后，怎么检查输出有没有变？PulseSpec 能比较两份解码记录，定位第一个分叉的 token 或语音码本，也提供 Qwen3-TTS 加速示例、混合缓存回滚和跨设备精度探针。核心命令行工具只需 Python 3.10 以上版本。
+Qwen3-TTS 加速插件、真实推理引擎采样审计，以及面向 Qwen3.5 和 Ora 的混合状态回滚。核心审计命令只需 Python 3.10 以上版本。
 
-## 先看实测
+## 在 3090 上，75.52 秒音频用 18.25 秒生成
 
-| 问题 | 观察到的结果 |
-|---|---|
-| 语音加速后，听到的波形还相同吗？ | 在 RTX 3090 上用 Qwen3-TTS 0.6B 做 8 条中英文提示 × 3 个随机种子的采样，24 对波形哈希全部一致。预热后从文本处理到波形输出的总耗时从 94.54 秒降到 35.65 秒，约 **2.65×**。延长预热后，同样 24 对实测 **2.41×**，均正常结束且波形哈希一致。不含首次加载和捕获。 |
-| 并行验证收敛就够了吗？ | 0.6B BF16 的 96 帧都收敛，仍有 **51 帧**和逐步解码不同。在独立生成的 FP32 上下文中为 0/96。实际加速路径保留逐码本因果顺序，用 CUDA Graph 减少调度开销。 |
-| 最后一个残差码本重要吗？ | 对 0.6B BF16 逐帧重放，固定其他码本，仅把 cb15 换成上一帧的值，369 次有效替换中有 **6 次**改变了下一步首选。批量整段重算是 7 次。 |
-| 回退 KV 长度能恢复 Ora 状态吗？ | Ora 9B 在 A6000 上做 15 次部分提交后再输入纠正 token。相对逐步解码，全词表总变差距离中位数从仅裁 KV 的 0.23036 降到重放的 0.00862。另一组整块验证中，15 个动作候选首选有 1 个和串行不同。 |
-| 硬件差异能缩小到单个算子吗？ | 在本次昇腾 910B3 软件栈上，Ora 动作编码器和 CPU 有 10/480 个 ID 不同。把 GELU 换成显式 erf 公式后为 **0/480**。该环境的原生多头注意力回退到了 CPU。 |
+同一台 RTX 3090，Qwen3-TTS 0.6B CustomVoice，BF16。8 条中英文提示各跑 3 个随机种子，三条路径轮换执行。逐一比对码本、波形、停止 token 和最终 CUDA 随机数状态。
 
-[查看数据和分母](docs/RESULTS.md)。样本有限，不能据此推断任意输入的分布等价性。Ora 用的是合成动作历史，未执行机器人闭环，也未评估任务成功率。交互报告直接用浏览器打开，右上角可切换中文。
+| 路径 | 总耗时 | 实时因子 RTF ↓ | 快于播放 | 输出一致 |
+|---|---:|---:|---:|---:|
+| 官方 qwen-tts 0.1.1 | 91.86 秒 | 1.216 | 0/24 | 参考 |
+| 仅捕获残差预测器 | 35.88 秒 | 0.475 | 24/24 | 24/24 |
+| **分段捕获外层 Talker 和残差预测器** | **18.25 秒** | **0.242** | **24/24** | **24/24** |
 
-## 一分钟复现分叉
+同批输入预热后约 **5.03×** 加速。计时从文本处理到波形输出，包含采样，不含模型加载和初次捕获。RTF 为合成耗时除以音频时长。它反映整体生成速度，无法保证首包延迟或并发性能。[原始记录](results/v02/tts-routes.json)
 
-在源码目录下执行以下命令。无需显卡和模型。
+外层 Talker 占残差加速后约六成时间。我们把注意力之间的固定计算录进 CUDA Graph，让注意力仍然读取实际长度的 KV。另一次 12 对采样参数测试中，固定缓存路径 0/12 匹配，分段路径 12/12 匹配。1.7B 在 A6000 上用分段图达到 **4.67×**，24/24 对输出匹配，其中一对达到长度上限。另测 8 种语言设置与两条长输入，20/20 对全部匹配。该扩展测试首条分段图请求含图捕获耗时 4.47 秒。
+
+## 动作投机的负结果
+
+A6000 上的 Ora 9B + DFlash2 使用全部 82 条三路相机留出观测。32-token 推理测试中，前缀重放平均每轮提交 8.75 个 token，与串行逐项一致 60/82，仅裁 KV 为 8/82。动作专用草稿 492 个提案全部被拒。串行解码配合 4K 输出头保持 82/82 一致，但从预处理后的视觉输入到 FSQ 解码仍需中位 524.86 ms。全部观测自然路由都选择推理，动作分支为受控测试，无真机闭环。
+
+## 直接使用插件
+
+准备匹配的 CUDA PyTorch、torchaudio 和 SoX，使用独立 Python 环境。
+
+```bash
+python -m pip install -e '.[tts]'
+python examples/custom_voice.py --model /path/to/CustomVoice --language Chinese \
+  --speaker Vivian --text "窗外下雨了，别忘了带伞。" --out demo.wav \
+  --sub-temperature 0.7 --sub-top-k 20 --sub-top-p 0.85
+```
+
+已有 Qwen3TTSModel 实例时，先调用 `engine.model.eval()`，再给顺序执行的请求加一层上下文。
+
+```python
+from pulsespec.talker import accelerate
+
+with accelerate(engine) as stats:
+    waves, rate = engine.generate_custom_voice(
+        text="窗外下雨了，别忘了带伞。", language="Chinese", speaker="Vivian",
+        do_sample=True, subtalker_dosample=True, subtalker_temperature=0.7,
+        subtalker_top_k=20, subtalker_top_p=0.85,
+    )
+```
+
+同一实例限单线程、单流、无填充的单请求。第一次捕获需要数秒。采样超参不同会按完整参数组合缓存，默认最多四组。生产部署建议固定小范围预设，并在目标设备上先核验输出。详见[采样与计时说明](docs/SPEECH.md)。
+
+## 一分钟审计
 
 ```bash
 python -m pip install .
+pulsespec rtf results/v02/tts-routes.json --candidate segmented
 pulsespec demo
 python scripts/evidence.py --check
+python scripts/release.py --check
 python scripts/export_traces.py results/tts-06-bf16.json /tmp/pulse
-pulsespec compare /tmp/pulse/upstream.jsonl /tmp/pulse/graph.jsonl
 pulsespec compare /tmp/pulse/upstream.jsonl /tmp/pulse/jacobi.jsonl
 ```
 
-最后一条会按预期返回 1。例子中第 0 条提示的第 2 帧在码本 9 首次分叉，参考 ID 为 38，候选 ID 为 1974。所有索引从 0 开始。
+最后一条会按预期返回 1。第一条提示第 2 帧在码本 9 分叉，参考 ID 为 38，候选 ID 为 1974。索引从 0 开始。自有引擎可按 [JSONL 示例](examples/reference.jsonl) 导出，再用 `compare` 对齐请求。分叉时不输出加速比。
 
-要检查自己的引擎，参考 [JSONL 示例](examples/reference.jsonl)。每个请求一行，两侧用相同的 `id`，`tokens` 写整数数组或等宽的帧 × 码本数组，`stop` 写停止原因。可选的 `ms` 要么两边全部提供，要么都不提供。使用 `--deadline-ms` 可以检查每个请求的截止时间。分叉时不输出加速比。采样分布可用 `pulsespec law` 对独立完整路径计数做拟合优度检验，见[示例](examples/paths.json)。
+## 真实引擎和全模态实验
 
-## 在自己的机器上运行
+- [查表模型](docs/LUT.md)能导出仅 4 个词元的 Llama，通过已知的两步联合分布检查采样。覆盖 HF assisted generation、vLLM n-gram 和本地兼容 OpenAI 的 HTTP 服务。未检出偏移不能证明所有输入上的分布等价。
+- [Ora 实验](docs/ORA.md)提供同核串行与整块对照、官方 DFlash2 权重加载、三路真实观测张量回放与 4K 动作头。官方提案词表不含动作 ID，动作专用草稿是实验性扩展。未执行真机控制。
+- [昇腾 GELU](docs/upstream/torch-npu-gelu.md)可用 `python scripts/gelu_probe.py --device npu` 单独核验。第二个 notebook 仍为同一软件版本，不代表新版 CANN 的表现。
 
-- 语音模型需要匹配的 CUDA PyTorch 和 torchaudio，建议安装 SoX。执行 `python -m pip install '.[tts]'`，再用 `python examples/custom_voice.py --model /path/to/CustomVoice --out demo.wav` 生成示例。图捕获需要一次预热，请在同一个上下文中依次处理多个请求。不要跨线程共用已打补丁的实例。
-- 混合模型请另建环境，使用 Transformers 5.11.0。`Trial` 将卷积、注意力 KV 和循环状态一起处理。已接受的草稿输入和需要再处理的纠正 token 分开返回。详见[集成示例](README.md#integrate-a-hybrid-decoder)和[测试](tests/test_hybrid.py)。
-- 昇腾可先单独运行 `python scripts/gelu_probe.py --device npu`。这个探针无需任何权重。版本信息、对照和限制见[算子复现说明](docs/upstream/torch-npu-gelu.md)。
-
-[完整命令](docs/METHODS.md) · [原始数据](results/) · [贡献指南](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
+[原始数据](results/v02/) · [贡献指南](CONTRIBUTING.md) · [Apache 2.0](LICENSE)

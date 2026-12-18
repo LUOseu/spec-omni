@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pulsespec-audit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Speculative decoding audits, speech codebook interventions and recurrent-state rollback"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,6 +14,8 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=8", "ruff"]
+lut = ["torch>=2.6", "transformers==5.11.0", "tokenizers>=0.22"]
+ora = ["torch>=2.6", "transformers==5.11.0", "accelerate>=1.12", "safetensors>=0.6"]
 tts = ["qwen-tts==0.1.1", "torch>=2.6", "torchaudio", "transformers==4.57.3"]
 gpu = ["torch>=2.6", "triton>=3.2; platform_system == 'Linux'"]
 

@@ -27,6 +27,7 @@ def _scan(
     STORE: tl.constexpr,
     REPLAY: tl.constexpr,
     JOURNAL: tl.constexpr,
+    ADVANCE: tl.constexpr = False,
 ):
     bh = tl.program_id(0)
     row = tl.program_id(1) * BV + tl.arange(0, BV)
@@ -55,7 +56,7 @@ def _scan(
             tl.store(Y + i * DV + row, tl.sum(s * q[None, :], axis=1), row < DV)
         if STORE:
             tl.store(Snap + i * DV * DK + cells, s, valid)
-    if REPLAY:
+    if REPLAY or ADVANCE:
         tl.store(S + base, s, valid)
 
 
@@ -102,6 +103,27 @@ class Verifier:
         self.grid = (b * h, triton.cdiv(v, 16))
         self.shape = (h, t, v, k, 16, triton.next_power_of_2(k))
         self._pending = False
+
+    def advance_(self):
+        """Non-speculative scan. Emit outputs and write the final state once."""
+        if self._pending:
+            raise RuntimeError("pending speculative block")
+        with torch.cuda.device(self.state.device):
+            _scan[self.grid](
+                self.state,
+                *self.block,
+                self.output,
+                None,
+                None,
+                *self.shape,
+                False,
+                False,
+                False,
+                True,
+                num_warps=4,
+                enable_fp_fusion=self.allow_fusion,
+            )
+        return self.output
 
     def verify(self):
         if self._pending:

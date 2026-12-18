@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseSpec 0.2 · RTF and decoder audit</title>
+<style>
+:root{--ink:#112f2b;--green:#006954;--paper:#f4f4ee;--line:#cbd6cc;--muted:#4b625b;--rust:#ae401f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,main,footer{margin:auto;max-width:1100px;padding:0 36px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}header b{font-size:23px}
+b,td{font-variant-numeric:tabular-nums}button,select{background:white;border:1px solid #879e95;border-radius:6px;padding:8px 11px;font:inherit;color:inherit;max-width:100%;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e6793d}
+section{padding:28px 0;margin-top:22px;border-top:1px solid var(--line)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,47px);line-height:1.24;letter-spacing:-.7px}h2{font-size:clamp(23px,3vw,32px);line-height:1.35;margin:5px 0 12px}
+p{color:var(--muted);max-width:80ch}small,.eyebrow,footer{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;display:block;color:var(--muted)}.eyebrow{letter-spacing:1.3px;color:var(--green);font-weight:bold;text-transform:uppercase}
+.hero{background:#103b33;padding:33px 40px;border-radius:14px;color:#fff}.hero p{color:#deece5;margin-top:14px}.hero .eyebrow{color:#a7e6cb;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding-top:20px;margin-top:22px;border-top:1px solid #53746b}.cards strong{font-size:clamp(29px,4.2vw,48px);display:block;line-height:1.35;color:#c9f49e;letter-spacing:-1px}.cards small{color:#d3eee2}
+.flex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.board{background:white;border:1px solid var(--line);border-radius:11px;padding:20px 24px;margin-top:20px}
+.chart{height:235px;position:relative;margin:18px 4px 38px 42px;display:grid;grid-template-columns:repeat(24,1fr);border-bottom:1px solid var(--line)}
+.sample{position:relative;background:transparent;border:none;border-radius:1px;padding:0;min-width:0}
+.sample:hover,.sample[aria-pressed=true]{background:#e2eee7}
+.dot{position:absolute;width:9px;height:9px;left:50%;border-radius:50%;transform:translate(-50%,50%);z-index:2;background:var(--green)}.base{background:var(--rust)}.stem{position:absolute;left:50%;width:2px;background:#a5bdb1;transform:translateX(-1px)}
+.tick{position:absolute;left:0;right:0;pointer-events:none;border-top:1px solid #dde5e2}.tick span{position:absolute;left:-42px;top:-12px;font:13px/24px monospace}
+.line{border-top:2px dashed #465d50;z-index:3}
+.sample em{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font:12px/1.4 monospace}
+.legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.green{color:var(--green)}.rust{color:var(--rust)}
+#detail{border-top:1px solid var(--line);padding-top:14px}#detail p{margin:6px 0}
+.note{border-left:3px solid #db794d;padding-left:14px;margin:17px 0 0;color:#773a23}
+.scroll{overflow:auto}table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px 6px}th:first-child,td:first-child{text-align:left}
+.row{display:grid;grid-template-columns:125px 1fr 64px;gap:8px;align-items:center;font-size:14px;margin:12px 0}.row b{text-align:right}.bar{height:15px;background:#e8ede7;border-radius:3px}.bar i{display:block;height:100%;background:#148268;border-radius:3px}
+footer{padding-bottom:38px}.pair{display:flex;align-items:center;gap:6px}code{font-size:14px}svg{vertical-align:middle}
+@media(max-width:680px){main,header,footer{padding-left:15px;padding-right:15px}.hero{padding:20px}.cards{gap:9px;grid-template-columns:repeat(2,1fr)}.cards>:last-child{grid-column:span 2}.board{padding:12px}.chart{height:190px;margin-left:35px}.tick span{left:-36px;font-size:12px}.dot{width:7px;height:7px}.sample:nth-child(even) em{display:none}.legend{gap:10px}.row{grid-template-columns:91px 1fr 55px}.eyebrow{font-size:12px}.cards small{font-size:12px}}
+</style>
+<header><b><svg width="37" height="28" viewBox="0 0 37 28"><path d="M1 15h8l5-12 8 22 5-10h9" fill="none" stroke="#006954" stroke-width="3.7" stroke-linejoin="round"/></svg> PulseSpec <span class="green">0.2</span></b><button id="lang">English</button></header>
+<main><div class="hero"><span class="eyebrow">01 / CustomVoice · BF16</span>
+<h1 data-en="Can synthesis finish before playback?">合成语音，能赶上播放速度吗？</h1>
+<p data-en="Eight English and Chinese prompts, each sampled with three seeds. RTF divides synthesis wall time by audio duration. Below one means faster than playback. This metric does not measure streaming startup.">8 条中英文提示各用 3 个随机种子采样。实时因子 RTF 等于合成耗时除以音频时长。小于 1 表示合成快于播放，无法据此判断首包延迟。</p>
+<div class="cards"><div><small data-en="Aggregate RTF">总时长加权 RTF</small><strong id="rtf"></strong></div><div><small data-en="Paired speedup">配对加速比</small><strong id="speed"></strong></div><div><small data-en="Matches · codes, waveform, RNG">码本、波形与 RNG 哈希一致</small><strong id="eq"></strong></div></div></div>
+<div class="board"><div class="flex"><select id="suite" aria-label="Speech comparison"></select><div class="legend"><span><i class="base"></i><span data-en="Upstream">上游</span></span><span><i style="background:var(--green)"></i><span data-en="Candidate">候选</span></span><span>┄ RTF 1.0</span></div></div>
+<div id="chart" class="chart"></div><div id="detail" aria-live="polite"></div></div>
+<section><span class="eyebrow">02 / Profile</span><h2 data-en="Where does the time go after residual capture?">残差图捕获后，时间花在哪里？</h2>
+<p data-en="0.6B, eight prompts, seed 0. Intervals include dispatch gaps. Each run is a new profile with the original residual optimization enabled.">0.6B，8 条提示，种子 0。使用串行残差图单独复测，分段计时包含调度空隙。</p>
+<div class="board"><select id="gpu" aria-label="Profile device"></select><div id="profile"></div></div>
+<p class="note" data-en="The segmented path leaves dynamic attention outside the graph. The static ablation pads KV and changes attention dispatch. Check hashes before interpreting latency.">分段图保留动态注意力。静态对照填充 KV，可能改变注意力内核。比较耗时之前请先检查输出。</p></section>
+<section><span class="eyebrow">03 / Exact lookup table</span><h2 data-en="An analytic two-token law inside a real engine">用已知分布检查真实引擎</h2>
+<p data-en="Each test samples 4,096 paths from a four-token Llama fixture. Counts come from target hooks or engine counters. A non-rejection is limited to this fixture and test size.">每一组从四词元 Llama 采样 4,096 条完整路径。验证调用来自模型钩子或引擎计数器。未拒绝只对本次用例和样本量有意义。</p>
+<div class="board scroll"><table><thead><tr><th data-en="Engine">引擎</th><th data-en="Verify calls / drafts">验证调用或草稿数</th><th>TV</th><th>Pearson p</th></tr></thead><tbody id="laws"></tbody></table></div></section>
+<section id="ora"><span class="eyebrow">04 / Ora 9B + DFlash2</span><h2 data-en="Reasoning and action have different acceptance rates">推理和动作的接受长度有何不同？</h2>
+<p data-en="Three preprocessed cameras per held-out observation. Forced action and reasoning phases are evaluated separately. Action drafting uses a custom 4K head. Timings exclude sensor acquisition and physical control.">每条留出观测包含三路预处理的相机输入。强制动作与推理分开测量。动作草稿使用定制的 4K 头。计时不包括相机采集和真实控制。</p>
+<div class="board scroll"><table><thead><tr><th data-en="Phase / path">阶段 / 路径</th><th data-en="Exact vs AR">与 AR 一致</th><th>τ</th><th data-en="Decode ms">解码 ms</th><th data-en="Total ms">总耗时 ms</th></tr></thead><tbody id="policy"></tbody></table></div><p class="note" data-en="Median time over observations. A shorter time on changed outputs does not establish a lossless speedup.">显示跨观测的中位数。若输出改变，耗时缩短也不能视为无损提速。</p></section>
+</main><footer>PulseSpec 0.2 · <span data-en="Offline report · local measurements">离线报告 · 实测数据</span></footer>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id);
+let en=false,point=0;
+const tr=(a,b)=>en?b:a;
+const items=[...document.querySelectorAll('[data-en]')];items.forEach(el=>el.dataset.cn=el.textContent);
+$('suite').innerHTML=data.speech.map((s,i)=>'<option value="'+i+'">'+s.label+'</option>').join('');
+$('gpu').innerHTML=Object.keys(data.profiles).map(g=>'<option>'+g+'</option>').join('');
+function show(){
+ const s=data.speech[+$('suite').value],i=point;
+ [...document.querySelectorAll('.sample')].forEach((el,j)=>el.setAttribute('aria-pressed',j===i?'true':'false'));
+ const p=data.prompts[i%8],a=s.upstream.rtfs[i],b=s.candidate.rtfs[i];
+ $('detail').innerHTML='<div class="flex"><b>'+p[2]+'</b><small>'+p[1]+' · Seed '+Math.floor(i/8)+'</small></div><p>RTF <b class="rust">'+a.toFixed(3)+'</b> → <b class="green">'+b.toFixed(3)+'</b></p><small>'+tr('低于 1 的请求 ','Requests below 1 ')+s.upstream.under_one+' → '+s.candidate.under_one+' / 24 · '+tr('达到帧上限 ','Capped ')+s.capped+' · '+tr('音频总长 ','Audio ')+s.upstream.audio_s.toFixed(2)+' s</small>';
+}
+function speech(){
+ const s=data.speech[+$('suite').value],a=s.upstream,b=s.candidate;
+ $('rtf').textContent=a.rtf.toFixed(2)+' → '+b.rtf.toFixed(2);$('speed').textContent=s.speedup?s.speedup.toFixed(2)+'×':'—';$('eq').textContent=s.matched+'/24';
+ const axis=Math.max(2,Math.ceil(Math.max(...a.rtfs,...b.rtfs)*2)/2);
+ const chart=$('chart');chart.replaceChildren();
+ for(let i=0;i<24;i++){
+   const btn=document.createElement('button');btn.className='sample';btn.setAttribute('aria-label',tr('样本 ','Sample ')+(i+1));
+   const x=a.rtfs[i]*100/axis,y=b.rtfs[i]*100/axis;
+   btn.innerHTML='<i class="stem" style="bottom:'+Math.min(x,y)+'%;height:'+Math.abs(x-y)+'%"></i><i class="base dot" style="bottom:'+x+'%"></i><i class="dot" style="bottom:'+y+'%"></i><em>'+(i+1)+'</em>';
+   btn.onclick=()=>{point=i;show()};chart.append(btn);
+ }
+ for(let v=0;v<=axis;v+=.5){let tick=document.createElement('div');tick.className='tick'+(v===1?' line':'');tick.style.bottom=v*100/axis+'%';tick.innerHTML='<span>'+v.toFixed(1)+'</span>';chart.append(tick)}
+ show()
+}
+function profile(){
+ const d=data.profiles[$('gpu').value];$('profile').innerHTML=Object.entries(d).map(([k,v])=>'<div class="row"><span>'+k+'</span><div class="bar"><i style="width:'+v*100+'%"></i></div><b>'+(v*100).toFixed(1)+'%</b></div>').join('')
+}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';items.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.cn);$('lang').textContent=en?'中文':'English';
+ speech();profile();
+ $('laws').innerHTML=data.laws.map(l=>'<tr><td>'+l.label+'</td><td>'+l.proposals+'</td><td>'+l.tv.toFixed(4)+'</td><td>'+l.p.toFixed(4)+'</td></tr>').join('');
+ if(!data.live){$('ora').hidden=true;return}
+ $('policy').innerHTML=Object.entries(data.live.phases).flatMap(([phase,modes])=>Object.entries(modes).map(([mode,v])=>'<tr><td>'+phase+' / '+mode+'</td><td>'+v.matches+'/'+data.live.n+'</td><td>'+v.tau.toFixed(2)+'</td><td>'+v.medians.decode.toFixed(1)+'</td><td>'+v.medians.total.toFixed(1)+'</td></tr>')).join('')
+}
+$('suite').onchange=speech;$('gpu').onchange=profile;$('lang').onclick=()=>{en=!en;render()};render();
+</script></html>

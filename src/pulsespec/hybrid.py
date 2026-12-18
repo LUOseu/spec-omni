@@ -5,7 +5,7 @@ borrows recurrent state read-only. Commit consumes the *input* prefix, not
 a count of sampled tokens. A replacement has to be processed separately.
 """
 
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from copy import copy
 from unittest.mock import patch
 
@@ -41,6 +41,99 @@ def prepare_cache_(cache):
             s = layer.recurrent_states.transpose(-2, -1)
             layer.recurrent_states = s.float().contiguous().transpose(-2, -1)
     return cache
+
+
+def _layout(x):
+    return x.transpose(1, 2).contiguous()
+
+
+def _block(query, key, value, g, beta):
+    return Block(
+        _layout(l2norm(query, dim=-1, eps=1e-6)).float() * query.shape[-1] ** -0.5,
+        _layout(l2norm(key, dim=-1, eps=1e-6)),
+        _layout(value),
+        _layout(g.float().exp()),
+        _layout(beta),
+    )
+
+
+def _advance(
+    query,
+    key,
+    value,
+    g,
+    beta,
+    initial_state,
+    output_final_state,
+    use_qk_l2norm_in_kernel=False,
+    cu_seqlens=None,
+):
+    from .triton_gdn import Verifier
+
+    if (
+        initial_state is None
+        or not output_final_state
+        or not use_qk_l2norm_in_kernel
+        or cu_seqlens is not None
+    ):
+        raise ValueError("use triton_decode only on a prepared cache after prefill")
+    state = initial_state.transpose(-2, -1)
+    data = _block(query, key, value, g, beta)
+    y = Verifier(state, data).advance_()
+    return _layout(y).to(query.dtype), initial_state
+
+
+def _prefill(
+    query,
+    key,
+    value,
+    g,
+    beta,
+    initial_state,
+    output_final_state,
+    use_qk_l2norm_in_kernel=False,
+    cu_seqlens=None,
+):
+    if initial_state is not None or not output_final_state or cu_seqlens is not None:
+        raise ValueError("use a new, unpadded single-sequence prefill")
+    b, t, h, k = key.shape
+    if b != 1 or not 1 <= t <= 4096:
+        raise ValueError("expected one short prefill")
+    state = torch.zeros(b, h, value.shape[-1], k, dtype=torch.float32, device=query.device)
+    return _advance(
+        query, key, value, g, beta, state.transpose(-2, -1), True, use_qk_l2norm_in_kernel
+    )
+
+
+@contextmanager
+def scan_prefill(decoder):
+    """Experimental alternative to the eager Torch chunk rule. Recheck parity."""
+    if not torch.is_inference_mode_enabled() or decoder.training:
+        raise RuntimeError("requires eval() and inference_mode()")
+    with ExitStack() as stack:
+        for layer in decoder.layers:
+            if hasattr(layer, "linear_attn"):
+                stack.enter_context(
+                    patch.object(layer.linear_attn, "chunk_gated_delta_rule", _prefill)
+                )
+        yield
+
+
+@contextmanager
+def triton_decode(decoder):
+    """Same GDN kernel for ordinary single-step or block continuation.
+
+    Excludes initial prefill. Trial temporarily overrides the block hook for
+    speculative work, then restores it. Only use with a private decoder.
+    """
+    if not torch.is_inference_mode_enabled() or decoder.training:
+        raise RuntimeError("requires eval() and inference_mode()")
+    with ExitStack() as stack:
+        for layer in decoder.layers:
+            if hasattr(layer, "linear_attn"):
+                for key in ["recurrent_gated_delta_rule", "chunk_gated_delta_rule"]:
+                    stack.enter_context(patch.object(layer.linear_attn, key, _advance))
+        yield
 
 
 class Trial:
@@ -85,16 +178,7 @@ class Trial:
         if not (use_qk_l2norm_in_kernel and output_final_state and cu_seqlens is None):
             raise ValueError("unexpected attention arguments")
 
-        def layout(x):
-            return x.transpose(1, 2).contiguous()
-
-        data = Block(
-            layout(l2norm(query, dim=-1, eps=1e-6)).float() * (query.shape[-1] ** -0.5),
-            layout(l2norm(key, dim=-1, eps=1e-6)),
-            layout(value),
-            layout(g.float().exp()),
-            layout(beta),
-        )
+        data = _block(query, key, value, g, beta)
         s = initial_state.transpose(-2, -1)
         if s.dtype != torch.float32 or not s.is_contiguous():
             raise ValueError("call prepare_cache_ once after prefill")
@@ -107,7 +191,7 @@ class Trial:
             self.blocks[i] = Verifier(s, data, mode=self.mode)
             y = self.blocks[i].verify()
         # The branch intercepts recurrent writes. Return no speculative final state.
-        return layout(y).to(query.dtype), None
+        return _layout(y).to(query.dtype), None
 
     def _capture_conv(self, i):
         def hook(module, args, out):
@@ -115,7 +199,7 @@ class Trial:
 
         return hook
 
-    def verify(self, ids):
+    def verify(self, ids, *, position_ids=None):
         from functools import partial
 
         if not torch.is_inference_mode_enabled():
@@ -141,7 +225,12 @@ class Trial:
                     patch.object(mixer, "chunk_gated_delta_rule", partial(self._record, i))
                 )
                 stack.enter_context(mixer.in_proj_qkv.register_forward_hook(self._capture_conv(i)))
-            result = self.decoder(input_ids=ids, past_key_values=self.branch, use_cache=True)
+            result = self.decoder(
+                input_ids=ids,
+                position_ids=position_ids,
+                past_key_values=self.branch,
+                use_cache=True,
+            )
         expected = {
             i for i, layer in enumerate(self.cache.layers) if type(layer) is LinearAttentionLayer
         }

@@ -1,29 +1,22 @@
-# PulseSpec experiment audit · 2026-12-19
+# PulseSpec 0.2 audit · 2026-12-19
 
-**Verdict — WARN (scope).** A separate, context-isolated read-only reviewer recalculated the original 22 JSON records. The requested cross-family reviewer version was unavailable. This used an independent session in the same model family. No independent hardware reproduction is claimed.
+**Final evidence verdict — PASS.** An isolated, read-only reviewer independently recomputed the release tables and 30 checksums. The reviewer used the same model family. This was an evidence review, with no external accelerator replication. The first review returned WARN. Records and scope limitations are preserved below.
 
-| Check | Verdict | What was verified |
-|---|---|---|
-| A. Provenance | PASS | The serial engine and CPU codec are reference implementations. No human labels. See `scripts/bench_tts.py` collection and `scripts/bench_ora.py` anchors. |
-| B. Normalization | PASS | Timing ratios use wall times. Code flips use actually modified IDs. Distribution gaps are total variation. Raw measurements are retained. |
-| C. Record integrity | PASS | File hashes, stage status and reported counts were checked against raw JSON. See `results/SHA256SUMS` and `scripts/evidence.py`. |
-| D. Metrics | PASS | Metrics feed the CLI, timing loops, raw output or reports. |
-| E. Scope | WARN | Eight synthetic text prompts, four voices and three sampling seeds. The waveform result covers one model/GPU pair. Three synthetic action histories do not measure policy quality. No serving-engine or robot performance claim. |
-| F. Evaluation class | PASS | Model-vs-model and CPU-vs-accelerator checks are software proxies. Fixed points measure internal consistency. GDN fixtures, analytical GELU and the categorical toy sampler are simulations. |
+| Question | Finding |
+|---|---|
+| A. Provenance | Software references. The speech reference is the public CustomVoice sampler. Ora uses held-out observation tensors and a serial control. Reference action IDs are logged separately. The DFlash2 CPU reference uses synthetic activations and actual weights. |
+| B. Normalization | Wall time divided by measured audio duration, paired wall times for matched speed, analytical categorical probabilities for LUT. Prefix commits count consumed anchor and matching draft inputs. |
+| C. Record integrity | All 30 release hashes matched. The initial reviewer independently reproduced the 19 records available then. The final pass covered the expanded archive, long probes, other model and compatibility stack, and vLLM 0.22.1. |
+| D. Used metrics | Measured setup times and head magnitudes are now included. The report validates presence, counters, modes, accepted inputs, scores, stop conditions, and timer arithmetic. Mutation tests exercise several rejected cases. |
+| E. Scope | Small, fixed speech cohorts and single-request synthesis. Two observations per source episode in the 82-row Ora archive. Forced branches, capped generations, no robot loop or human quality labels. No claim that every acceleration preserves outputs. |
+| F. Evaluation type | Synthetic and software proxies for numerical parity. Real engines on a simulated known-law fixture. Real observation replay without task-success measurement. |
 
-## Findings and follow-through
+## Resolved findings and limitations
 
-- Distinguish the partial-cut tests from the full-block action comparison. The stock and custom block methods all showed the same differing action-only winner. Whole-decoder serial parity is not established.
-- The 27 CUDA timing configurations cover nine shapes and three cut lengths. Historical mixed-cut conformance used fusion off. The current runner records and honors the requested setting. Both runner and report now check the stream error magnitudes, including the fusion ablation.
-- The first sampled run omitted package and weight provenance from its raw file. A subsequent run over the same pairs recorded those fields and the actual EOS ID, used a longer warm-up and checked hashes again. The original measurements remain available. Treat these runs as paired diagnostics, not 48 independent samples.
-- The NPU attention fallback and runtime version are preserved in `results/ascend-runtime.txt`. The unmodified NPU path and explicit GELU path used the same fallback.
-- The release includes the full [methods](../docs/METHODS.md) and [generated results](../docs/RESULTS.md). Trace identity is supported on the sampled cases and isolated default GDN rollback matched snapshots. No distributional guarantee or universal speed ratio follows.
+- The initial 3090 third-party pilot lacked weight digests. The additional four-way A6000 control records both model checksums for both library stacks.
+- The initial static-graph negative control, failed short-context vLLM pilot, and changes under Triton prefill are retained. The second prefill pass warms every length. The two notebooks have the same software version.
+- CPU smoke performed one 8-token probe despite a default budget field of 32. The runner now records the actual smoke budget. The main 32-token results are explicitly labeled as prefixes. Related 256-token probes include terminal EOS values that are emitted but never consumed as draft inputs.
+- The original CPU drafter check hashed two upstream modules. The current checker also pins the imported PDL helper. The pilot and main n-gram receipts have identical counts and are not separate independent runs.
+- The report preserves archived p-value bits after a numerical recomputation check to permit different libm rounding on macOS and Linux.
 
-## Follow-up
-
-The same reviewer independently checked the updated 24 checksums, waveform repeat,
-stop IDs, negative controls and timing ratios. All four waveform paths matched over
-the same 944 frames. The reviewer identified a possible NaN masking issue when
-combining two errors via max. The runner now rejects nonfinite values before
-combining them. See `test_nonfinite_second_comparison` for the regression test.
-The scope warning remains.
+See [the measurements](../docs/V02_RESULTS.md) and [the scope decisions](../docs/V02_PLAN.md).

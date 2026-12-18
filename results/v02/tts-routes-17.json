@@ -1,0 +1,1260 @@
+{
+  "weights": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137",
+  "codec_weights": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA RTX A6000",
+  "model": "1b7",
+  "qwen_tts": "0.1.1",
+  "transformers": "4.57.3",
+  "limit": 96,
+  "pairs": [
+    {
+      "seed": 0,
+      "prompt": [
+        "English",
+        "Ryan",
+        "The last train leaves at nine."
+      ],
+      "upstream": {
+        "ms": 3973.0062870003167,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "231eb86708a973c18c5787bb213403ed0e38cb4b1f721e5af6f9564264ad1c00",
+        "waveform": "b85057f88b069394a574e0e93dedeb1132c75d7156e1db8a82f52e7785951c5a",
+        "rng": "93bed3c4aaffcf44dd3d699e0b4c17335604aaf2ffc6351703d8d24d22c3bf69",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1523.5990739965928,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "231eb86708a973c18c5787bb213403ed0e38cb4b1f721e5af6f9564264ad1c00",
+        "waveform": "b85057f88b069394a574e0e93dedeb1132c75d7156e1db8a82f52e7785951c5a",
+        "rng": "93bed3c4aaffcf44dd3d699e0b4c17335604aaf2ffc6351703d8d24d22c3bf69",
+        "outer_graph": 0,
+        "residual_graph": 36
+      },
+      "segmented": {
+        "ms": 832.4882650049403,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "231eb86708a973c18c5787bb213403ed0e38cb4b1f721e5af6f9564264ad1c00",
+        "waveform": "b85057f88b069394a574e0e93dedeb1132c75d7156e1db8a82f52e7785951c5a",
+        "rng": "93bed3c4aaffcf44dd3d699e0b4c17335604aaf2ffc6351703d8d24d22c3bf69",
+        "outer_graph": 36,
+        "residual_graph": 36
+      }
+    },
+    {
+      "seed": 0,
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "窗外下雨了，别忘了带伞。"
+      ],
+      "residual": {
+        "ms": 1516.5634690056322,
+        "frames": 35,
+        "samples": 67200,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "ea5773144772e3971de31bc8f6dc0246e2d7bac0684188fadf3cef158095ed7a",
+        "waveform": "3ba7be8755b63443cebb302ce8058d178a548807ce2067eb6adcce8a14234ab9",
+        "rng": "e5c01ee1e151894e63bf241b1edfb1e8abdf9fdbfc667f5545627ca43d0be88d",
+        "outer_graph": 0,
+        "residual_graph": 35
+      },
+      "segmented": {
+        "ms": 812.9119959994568,
+        "frames": 35,
+        "samples": 67200,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "ea5773144772e3971de31bc8f6dc0246e2d7bac0684188fadf3cef158095ed7a",
+        "waveform": "3ba7be8755b63443cebb302ce8058d178a548807ce2067eb6adcce8a14234ab9",
+        "rng": "e5c01ee1e151894e63bf241b1edfb1e8abdf9fdbfc667f5545627ca43d0be88d",
+        "outer_graph": 35,
+        "residual_graph": 35
+      },
+      "upstream": {
+        "ms": 3842.080778995296,
+        "frames": 35,
+        "samples": 67200,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "ea5773144772e3971de31bc8f6dc0246e2d7bac0684188fadf3cef158095ed7a",
+        "waveform": "3ba7be8755b63443cebb302ce8058d178a548807ce2067eb6adcce8a14234ab9",
+        "rng": "e5c01ee1e151894e63bf241b1edfb1e8abdf9fdbfc667f5545627ca43d0be88d",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 0,
+      "prompt": [
+        "English",
+        "Aiden",
+        "Wait, did you say fifteen or fifty?"
+      ],
+      "segmented": {
+        "ms": 609.7922289991402,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3efe76dd54e0f7e50b03bc53dfd74b493c6bef6cb96b7afefc9149d625808047",
+        "waveform": "20dee39156aafb52c52c375b11b504289ef9bb3bd9a07024a9f8c2b0ebef75d1",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 24,
+        "residual_graph": 24
+      },
+      "upstream": {
+        "ms": 2623.692809000204,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3efe76dd54e0f7e50b03bc53dfd74b493c6bef6cb96b7afefc9149d625808047",
+        "waveform": "20dee39156aafb52c52c375b11b504289ef9bb3bd9a07024a9f8c2b0ebef75d1",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1027.0923210046021,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3efe76dd54e0f7e50b03bc53dfd74b493c6bef6cb96b7afefc9149d625808047",
+        "waveform": "20dee39156aafb52c52c375b11b504289ef9bb3bd9a07024a9f8c2b0ebef75d1",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 0,
+        "residual_graph": 24
+      }
+    },
+    {
+      "seed": 0,
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "红灯停，绿灯行。"
+      ],
+      "upstream": {
+        "ms": 2454.671130995848,
+        "frames": 22,
+        "samples": 42240,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d76d216feaba26b2a89a8e779a00adab4f87ba54d447dfd8a998a8e85d22dbe8",
+        "waveform": "cddec96628f1a8757a4b56c5065549ce1417d58e27e9eac97dc9fc6c9ab1e087",
+        "rng": "3c98aa6fc68e8fe8d2c2c4a2aa604e62a9bb993c08be351c27524321d2aa5e86",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 949.0972599960514,
+        "frames": 22,
+        "samples": 42240,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d76d216feaba26b2a89a8e779a00adab4f87ba54d447dfd8a998a8e85d22dbe8",
+        "waveform": "cddec96628f1a8757a4b56c5065549ce1417d58e27e9eac97dc9fc6c9ab1e087",
+        "rng": "3c98aa6fc68e8fe8d2c2c4a2aa604e62a9bb993c08be351c27524321d2aa5e86",
+        "outer_graph": 0,
+        "residual_graph": 22
+      },
+      "segmented": {
+        "ms": 532.0083780025016,
+        "frames": 22,
+        "samples": 42240,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d76d216feaba26b2a89a8e779a00adab4f87ba54d447dfd8a998a8e85d22dbe8",
+        "waveform": "cddec96628f1a8757a4b56c5065549ce1417d58e27e9eac97dc9fc6c9ab1e087",
+        "rng": "3c98aa6fc68e8fe8d2c2c4a2aa604e62a9bb993c08be351c27524321d2aa5e86",
+        "outer_graph": 22,
+        "residual_graph": 22
+      }
+    },
+    {
+      "seed": 0,
+      "prompt": [
+        "English",
+        "Ryan",
+        "I counted three, two, one, and then we jumped."
+      ],
+      "residual": {
+        "ms": 2815.7075550043373,
+        "frames": 67,
+        "samples": 128640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5559650b00bde4d427e25c792d06898255b779af360b5dbbaced50d41e0b67c8",
+        "waveform": "1835840063a2a6693c29d2af1511a8d7dfec44c03d01593caf5a6aa1551e627c",
+        "rng": "69ff6eacbbcf20ad98f0fe35f62afca1b058724912ad1e79fea5125de8162575",
+        "outer_graph": 0,
+        "residual_graph": 67
+      },
+      "segmented": {
+        "ms": 1515.7192219994613,
+        "frames": 67,
+        "samples": 128640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5559650b00bde4d427e25c792d06898255b779af360b5dbbaced50d41e0b67c8",
+        "waveform": "1835840063a2a6693c29d2af1511a8d7dfec44c03d01593caf5a6aa1551e627c",
+        "rng": "69ff6eacbbcf20ad98f0fe35f62afca1b058724912ad1e79fea5125de8162575",
+        "outer_graph": 67,
+        "residual_graph": 67
+      },
+      "upstream": {
+        "ms": 7301.170851002098,
+        "frames": 67,
+        "samples": 128640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5559650b00bde4d427e25c792d06898255b779af360b5dbbaced50d41e0b67c8",
+        "waveform": "1835840063a2a6693c29d2af1511a8d7dfec44c03d01593caf5a6aa1551e627c",
+        "rng": "69ff6eacbbcf20ad98f0fe35f62afca1b058724912ad1e79fea5125de8162575",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 0,
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "明天上午十点半开会。"
+      ],
+      "segmented": {
+        "ms": 579.1156150007737,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "02c4bc3209cbcaddf2cae6d32615921856be58fc71040f32b9dc904a7ba8b727",
+        "waveform": "ee34ec427f6c9da901766828293a09a1d3de35378b802ad3828458733c1bd9d0",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 24,
+        "residual_graph": 24
+      },
+      "upstream": {
+        "ms": 2646.9535029973486,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "02c4bc3209cbcaddf2cae6d32615921856be58fc71040f32b9dc904a7ba8b727",
+        "waveform": "ee34ec427f6c9da901766828293a09a1d3de35378b802ad3828458733c1bd9d0",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1029.1898759969627,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "02c4bc3209cbcaddf2cae6d32615921856be58fc71040f32b9dc904a7ba8b727",
+        "waveform": "ee34ec427f6c9da901766828293a09a1d3de35378b802ad3828458733c1bd9d0",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 0,
+        "residual_graph": 24
+      }
+    },
+    {
+      "seed": 0,
+      "prompt": [
+        "English",
+        "Aiden",
+        "A quiet river runs behind the school."
+      ],
+      "upstream": {
+        "ms": 3084.765124003752,
+        "frames": 28,
+        "samples": 53760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "8daeb6c9a53bfb42def740b9bf7adc88666d54909d68486029b03e81c6e74456",
+        "waveform": "b1571fac51fd987a97ce7a180b83939230f51efdf630fc7d561b0bc6a68bea62",
+        "rng": "9a4be71738e38ae4930ac0d1385670a1c06117e6be28fa9fb3db026167fda87d",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1192.5088739953935,
+        "frames": 28,
+        "samples": 53760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "8daeb6c9a53bfb42def740b9bf7adc88666d54909d68486029b03e81c6e74456",
+        "waveform": "b1571fac51fd987a97ce7a180b83939230f51efdf630fc7d561b0bc6a68bea62",
+        "rng": "9a4be71738e38ae4930ac0d1385670a1c06117e6be28fa9fb3db026167fda87d",
+        "outer_graph": 0,
+        "residual_graph": 28
+      },
+      "segmented": {
+        "ms": 661.2928920003469,
+        "frames": 28,
+        "samples": 53760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "8daeb6c9a53bfb42def740b9bf7adc88666d54909d68486029b03e81c6e74456",
+        "waveform": "b1571fac51fd987a97ce7a180b83939230f51efdf630fc7d561b0bc6a68bea62",
+        "rng": "9a4be71738e38ae4930ac0d1385670a1c06117e6be28fa9fb3db026167fda87d",
+        "outer_graph": 28,
+        "residual_graph": 28
+      }
+    },
+    {
+      "seed": 0,
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "你能再慢一点说吗？"
+      ],
+      "residual": {
+        "ms": 1045.3013489968725,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "969c9c9df3131ef6ab869ac54c80247e577b3ab3a77867ddc266df4b9d2b3452",
+        "waveform": "d2514f085d177d5d65e6585f0823195fe13a8c4c2b8ca522cbd538dac38742f7",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 0,
+        "residual_graph": 24
+      },
+      "segmented": {
+        "ms": 574.723220001033,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "969c9c9df3131ef6ab869ac54c80247e577b3ab3a77867ddc266df4b9d2b3452",
+        "waveform": "d2514f085d177d5d65e6585f0823195fe13a8c4c2b8ca522cbd538dac38742f7",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 24,
+        "residual_graph": 24
+      },
+      "upstream": {
+        "ms": 2649.34877599444,
+        "frames": 24,
+        "samples": 46080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "969c9c9df3131ef6ab869ac54c80247e577b3ab3a77867ddc266df4b9d2b3452",
+        "waveform": "d2514f085d177d5d65e6585f0823195fe13a8c4c2b8ca522cbd538dac38742f7",
+        "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "English",
+        "Ryan",
+        "The last train leaves at nine."
+      ],
+      "residual": {
+        "ms": 1521.0222349996911,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "dff480a6fce2a81492caeb2fdb581ae74224f17a3ecb3c235331fe9eb17b089a",
+        "waveform": "f6b891ff7143a59ece3bd4fb5e88ba60c79cf20e71782e6794526fda482a6440",
+        "rng": "f3bbb85e7d36d22a8037084802fa6bd0347a822a8e9f27a59ce2a4cf30fad861",
+        "outer_graph": 0,
+        "residual_graph": 36
+      },
+      "segmented": {
+        "ms": 835.4466220043832,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "dff480a6fce2a81492caeb2fdb581ae74224f17a3ecb3c235331fe9eb17b089a",
+        "waveform": "f6b891ff7143a59ece3bd4fb5e88ba60c79cf20e71782e6794526fda482a6440",
+        "rng": "f3bbb85e7d36d22a8037084802fa6bd0347a822a8e9f27a59ce2a4cf30fad861",
+        "outer_graph": 36,
+        "residual_graph": 36
+      },
+      "upstream": {
+        "ms": 3943.192328995792,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "dff480a6fce2a81492caeb2fdb581ae74224f17a3ecb3c235331fe9eb17b089a",
+        "waveform": "f6b891ff7143a59ece3bd4fb5e88ba60c79cf20e71782e6794526fda482a6440",
+        "rng": "f3bbb85e7d36d22a8037084802fa6bd0347a822a8e9f27a59ce2a4cf30fad861",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "窗外下雨了，别忘了带伞。"
+      ],
+      "segmented": {
+        "ms": 822.7046969986986,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5cd0f9d6ba8dc9e0a1b8d20d9bea1d6588a591f9cf0ff90b13e8c989e515da5b",
+        "waveform": "00df9682ab66f8325b4a1d873e2840a8dbdb4aff07c42f766f730fc85b6ee453",
+        "rng": "6e3d3108d4df5c104b2176c33e004ab78a0b0c2b31d9ed8c64b95834d71e0144",
+        "outer_graph": 34,
+        "residual_graph": 34
+      },
+      "upstream": {
+        "ms": 3738.03026600217,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5cd0f9d6ba8dc9e0a1b8d20d9bea1d6588a591f9cf0ff90b13e8c989e515da5b",
+        "waveform": "00df9682ab66f8325b4a1d873e2840a8dbdb4aff07c42f766f730fc85b6ee453",
+        "rng": "6e3d3108d4df5c104b2176c33e004ab78a0b0c2b31d9ed8c64b95834d71e0144",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1437.4161910018302,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5cd0f9d6ba8dc9e0a1b8d20d9bea1d6588a591f9cf0ff90b13e8c989e515da5b",
+        "waveform": "00df9682ab66f8325b4a1d873e2840a8dbdb4aff07c42f766f730fc85b6ee453",
+        "rng": "6e3d3108d4df5c104b2176c33e004ab78a0b0c2b31d9ed8c64b95834d71e0144",
+        "outer_graph": 0,
+        "residual_graph": 34
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "English",
+        "Aiden",
+        "Wait, did you say fifteen or fifty?"
+      ],
+      "upstream": {
+        "ms": 4170.522829997935,
+        "frames": 38,
+        "samples": 72960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "561493abf526b188bd27112317cd2173bf183b9504bc6e82c603b8821aa33c8e",
+        "waveform": "0c86d6e8111a2e61ee82eb0a8f4a6ac59fb062fb208b12c0c13d27573032a748",
+        "rng": "0832dd88ee36a93be306d382ddc4a885205f613834874c964a3e9e38f8629904",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1597.8312920051394,
+        "frames": 38,
+        "samples": 72960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "561493abf526b188bd27112317cd2173bf183b9504bc6e82c603b8821aa33c8e",
+        "waveform": "0c86d6e8111a2e61ee82eb0a8f4a6ac59fb062fb208b12c0c13d27573032a748",
+        "rng": "0832dd88ee36a93be306d382ddc4a885205f613834874c964a3e9e38f8629904",
+        "outer_graph": 0,
+        "residual_graph": 38
+      },
+      "segmented": {
+        "ms": 878.6688040054287,
+        "frames": 38,
+        "samples": 72960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "561493abf526b188bd27112317cd2173bf183b9504bc6e82c603b8821aa33c8e",
+        "waveform": "0c86d6e8111a2e61ee82eb0a8f4a6ac59fb062fb208b12c0c13d27573032a748",
+        "rng": "0832dd88ee36a93be306d382ddc4a885205f613834874c964a3e9e38f8629904",
+        "outer_graph": 38,
+        "residual_graph": 38
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "红灯停，绿灯行。"
+      ],
+      "residual": {
+        "ms": 938.7619659974007,
+        "frames": 21,
+        "samples": 40320,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "f1448f261cbce709e7d9027c21dd8d637f4dc833b397fd381a82cc5a51e19f62",
+        "waveform": "3423a65a3051f169da8fc7ee1670ce8478dea628b16ebb90518f8d7735455832",
+        "rng": "08088db632eb528f939eb3f1d24fd2150b60252dc0ba7842801dc37254fd184e",
+        "outer_graph": 0,
+        "residual_graph": 21
+      },
+      "segmented": {
+        "ms": 510.59765300306026,
+        "frames": 21,
+        "samples": 40320,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "f1448f261cbce709e7d9027c21dd8d637f4dc833b397fd381a82cc5a51e19f62",
+        "waveform": "3423a65a3051f169da8fc7ee1670ce8478dea628b16ebb90518f8d7735455832",
+        "rng": "08088db632eb528f939eb3f1d24fd2150b60252dc0ba7842801dc37254fd184e",
+        "outer_graph": 21,
+        "residual_graph": 21
+      },
+      "upstream": {
+        "ms": 2305.645669999649,
+        "frames": 21,
+        "samples": 40320,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "f1448f261cbce709e7d9027c21dd8d637f4dc833b397fd381a82cc5a51e19f62",
+        "waveform": "3423a65a3051f169da8fc7ee1670ce8478dea628b16ebb90518f8d7735455832",
+        "rng": "08088db632eb528f939eb3f1d24fd2150b60252dc0ba7842801dc37254fd184e",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "English",
+        "Ryan",
+        "I counted three, two, one, and then we jumped."
+      ],
+      "segmented": {
+        "ms": 1884.5275630010292,
+        "frames": 83,
+        "samples": 159360,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d72f0cc52f0d864f40efaf2156c490c83478939ab260337f8828fbd1bd0e370a",
+        "waveform": "acba9f29e82f29352fb941426ec79b7ba044c1714e779221b0ecde305a16509b",
+        "rng": "df433bf38a64e81dfff89e89714d0d0f77fb02dc3dbca3690c9240112b2d8ef8",
+        "outer_graph": 83,
+        "residual_graph": 83
+      },
+      "upstream": {
+        "ms": 9019.062117993599,
+        "frames": 83,
+        "samples": 159360,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d72f0cc52f0d864f40efaf2156c490c83478939ab260337f8828fbd1bd0e370a",
+        "waveform": "acba9f29e82f29352fb941426ec79b7ba044c1714e779221b0ecde305a16509b",
+        "rng": "df433bf38a64e81dfff89e89714d0d0f77fb02dc3dbca3690c9240112b2d8ef8",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 3443.426999998337,
+        "frames": 83,
+        "samples": 159360,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d72f0cc52f0d864f40efaf2156c490c83478939ab260337f8828fbd1bd0e370a",
+        "waveform": "acba9f29e82f29352fb941426ec79b7ba044c1714e779221b0ecde305a16509b",
+        "rng": "df433bf38a64e81dfff89e89714d0d0f77fb02dc3dbca3690c9240112b2d8ef8",
+        "outer_graph": 0,
+        "residual_graph": 83
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "明天上午十点半开会。"
+      ],
+      "upstream": {
+        "ms": 2417.218549999234,
+        "frames": 22,
+        "samples": 42240,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "9e5156c7ab6b09fa69d135c2c1388b8a36bda1c9e946dbff475698ea059d2f90",
+        "waveform": "738f31ace358cdc6169f59109d2105a4e18f11884e58c45ebeb071b31c3cda00",
+        "rng": "2ffdd9b7c06cf6df4b9f77c9c1bb2e4b0798f34e3f878028834c0efd1dcbe076",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 949.6239040017826,
+        "frames": 22,
+        "samples": 42240,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "9e5156c7ab6b09fa69d135c2c1388b8a36bda1c9e946dbff475698ea059d2f90",
+        "waveform": "738f31ace358cdc6169f59109d2105a4e18f11884e58c45ebeb071b31c3cda00",
+        "rng": "2ffdd9b7c06cf6df4b9f77c9c1bb2e4b0798f34e3f878028834c0efd1dcbe076",
+        "outer_graph": 0,
+        "residual_graph": 22
+      },
+      "segmented": {
+        "ms": 532.8585030001705,
+        "frames": 22,
+        "samples": 42240,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "9e5156c7ab6b09fa69d135c2c1388b8a36bda1c9e946dbff475698ea059d2f90",
+        "waveform": "738f31ace358cdc6169f59109d2105a4e18f11884e58c45ebeb071b31c3cda00",
+        "rng": "2ffdd9b7c06cf6df4b9f77c9c1bb2e4b0798f34e3f878028834c0efd1dcbe076",
+        "outer_graph": 22,
+        "residual_graph": 22
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "English",
+        "Aiden",
+        "A quiet river runs behind the school."
+      ],
+      "residual": {
+        "ms": 1201.8668130040169,
+        "frames": 28,
+        "samples": 53760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3360812bd9133da1b1eaac3bd150a7688e23242fb44fb65c8d56d2119cdf9593",
+        "waveform": "4a330a2745648a1ff688d4cf2f931ec1f4b6428ef8a0b6e5b44da002310a5cca",
+        "rng": "084e4af9830c425b784eb6ad535fed1ada85c9ede62f839cdbc9d39d50667522",
+        "outer_graph": 0,
+        "residual_graph": 28
+      },
+      "segmented": {
+        "ms": 663.224021998758,
+        "frames": 28,
+        "samples": 53760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3360812bd9133da1b1eaac3bd150a7688e23242fb44fb65c8d56d2119cdf9593",
+        "waveform": "4a330a2745648a1ff688d4cf2f931ec1f4b6428ef8a0b6e5b44da002310a5cca",
+        "rng": "084e4af9830c425b784eb6ad535fed1ada85c9ede62f839cdbc9d39d50667522",
+        "outer_graph": 28,
+        "residual_graph": 28
+      },
+      "upstream": {
+        "ms": 3087.983143996098,
+        "frames": 28,
+        "samples": 53760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3360812bd9133da1b1eaac3bd150a7688e23242fb44fb65c8d56d2119cdf9593",
+        "waveform": "4a330a2745648a1ff688d4cf2f931ec1f4b6428ef8a0b6e5b44da002310a5cca",
+        "rng": "084e4af9830c425b784eb6ad535fed1ada85c9ede62f839cdbc9d39d50667522",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 1,
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "你能再慢一点说吗？"
+      ],
+      "segmented": {
+        "ms": 499.1579159977846,
+        "frames": 19,
+        "samples": 36480,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "ba78153dbd2ade674f462a13c11ebc36af3829cf6e11933d00478d2b7e4e9cb5",
+        "waveform": "db8959df6e4bbf7bbd67e20e239e8887fcec7f5b0475c37e4c01c435cb654a57",
+        "rng": "1c661a9beb5600b8b763e658818bb78977ee3291e36b49052499d3c15c724997",
+        "outer_graph": 19,
+        "residual_graph": 19
+      },
+      "upstream": {
+        "ms": 2111.8375470032333,
+        "frames": 19,
+        "samples": 36480,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "ba78153dbd2ade674f462a13c11ebc36af3829cf6e11933d00478d2b7e4e9cb5",
+        "waveform": "db8959df6e4bbf7bbd67e20e239e8887fcec7f5b0475c37e4c01c435cb654a57",
+        "rng": "1c661a9beb5600b8b763e658818bb78977ee3291e36b49052499d3c15c724997",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 828.2904070001678,
+        "frames": 19,
+        "samples": 36480,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "ba78153dbd2ade674f462a13c11ebc36af3829cf6e11933d00478d2b7e4e9cb5",
+        "waveform": "db8959df6e4bbf7bbd67e20e239e8887fcec7f5b0475c37e4c01c435cb654a57",
+        "rng": "1c661a9beb5600b8b763e658818bb78977ee3291e36b49052499d3c15c724997",
+        "outer_graph": 0,
+        "residual_graph": 19
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "English",
+        "Ryan",
+        "The last train leaves at nine."
+      ],
+      "segmented": {
+        "ms": 670.8948369996506,
+        "frames": 27,
+        "samples": 51840,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d988ff79e825607411f20387d4fc49069d4fcd8cde204d054e9cd95e0b76904f",
+        "waveform": "f216680165ac900b7767453105b5dfc874dbc753e5b6c41423c077a7f4bcaaee",
+        "rng": "60e73a7c646f194a070ffdef92e81c1486aecb1c4147ea0f4daed15a9b287732",
+        "outer_graph": 27,
+        "residual_graph": 27
+      },
+      "upstream": {
+        "ms": 2966.3544409995666,
+        "frames": 27,
+        "samples": 51840,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d988ff79e825607411f20387d4fc49069d4fcd8cde204d054e9cd95e0b76904f",
+        "waveform": "f216680165ac900b7767453105b5dfc874dbc753e5b6c41423c077a7f4bcaaee",
+        "rng": "60e73a7c646f194a070ffdef92e81c1486aecb1c4147ea0f4daed15a9b287732",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1150.8238809983595,
+        "frames": 27,
+        "samples": 51840,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d988ff79e825607411f20387d4fc49069d4fcd8cde204d054e9cd95e0b76904f",
+        "waveform": "f216680165ac900b7767453105b5dfc874dbc753e5b6c41423c077a7f4bcaaee",
+        "rng": "60e73a7c646f194a070ffdef92e81c1486aecb1c4147ea0f4daed15a9b287732",
+        "outer_graph": 0,
+        "residual_graph": 27
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "窗外下雨了，别忘了带伞。"
+      ],
+      "upstream": {
+        "ms": 3727.0010510037537,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "df5f7fd977e1431eb9af410c7219dac6a4af4da27c3f1ccf783856dae48bb3d3",
+        "waveform": "45249453230fc0938dfb27083623c5bdf4ed0d0cc89a851bd9461e3b69344fb8",
+        "rng": "82852291c2f900720ce2c7ada578c98097402326fd35a379c8fac470e5d21094",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1440.9861829990405,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "df5f7fd977e1431eb9af410c7219dac6a4af4da27c3f1ccf783856dae48bb3d3",
+        "waveform": "45249453230fc0938dfb27083623c5bdf4ed0d0cc89a851bd9461e3b69344fb8",
+        "rng": "82852291c2f900720ce2c7ada578c98097402326fd35a379c8fac470e5d21094",
+        "outer_graph": 0,
+        "residual_graph": 34
+      },
+      "segmented": {
+        "ms": 792.8237480009557,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "df5f7fd977e1431eb9af410c7219dac6a4af4da27c3f1ccf783856dae48bb3d3",
+        "waveform": "45249453230fc0938dfb27083623c5bdf4ed0d0cc89a851bd9461e3b69344fb8",
+        "rng": "82852291c2f900720ce2c7ada578c98097402326fd35a379c8fac470e5d21094",
+        "outer_graph": 34,
+        "residual_graph": 34
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "English",
+        "Aiden",
+        "Wait, did you say fifteen or fifty?"
+      ],
+      "residual": {
+        "ms": 1266.2343209958635,
+        "frames": 29,
+        "samples": 55680,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "4bdac60b5f0b197d6a4319f3faa1d3df59e4c8143187817781ae1c9078f19efa",
+        "waveform": "80b847f56cdce283c6b1adebfb986574505281331945c1e0e39445e3fc66267b",
+        "rng": "5ec463c3ee54c69af72de2c0bc5226884522d4474a725e62d1dfa76776f89a28",
+        "outer_graph": 0,
+        "residual_graph": 29
+      },
+      "segmented": {
+        "ms": 685.4666350045591,
+        "frames": 29,
+        "samples": 55680,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "4bdac60b5f0b197d6a4319f3faa1d3df59e4c8143187817781ae1c9078f19efa",
+        "waveform": "80b847f56cdce283c6b1adebfb986574505281331945c1e0e39445e3fc66267b",
+        "rng": "5ec463c3ee54c69af72de2c0bc5226884522d4474a725e62d1dfa76776f89a28",
+        "outer_graph": 29,
+        "residual_graph": 29
+      },
+      "upstream": {
+        "ms": 3181.0619460011367,
+        "frames": 29,
+        "samples": 55680,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "4bdac60b5f0b197d6a4319f3faa1d3df59e4c8143187817781ae1c9078f19efa",
+        "waveform": "80b847f56cdce283c6b1adebfb986574505281331945c1e0e39445e3fc66267b",
+        "rng": "5ec463c3ee54c69af72de2c0bc5226884522d4474a725e62d1dfa76776f89a28",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "红灯停，绿灯行。"
+      ],
+      "segmented": {
+        "ms": 514.5414240032551,
+        "frames": 21,
+        "samples": 40320,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "79eb43a8356e2c5dd54fbcc049c0b45aff990383753ef8e5b718d750e8031f47",
+        "waveform": "8fd68f190ac9f690b48e356888b04735199ffcdff53f4d20eb9191582b0958a1",
+        "rng": "67c1193bfe4affa105a70144bc79676f525a23dd13d473efb22522b437848b6b",
+        "outer_graph": 21,
+        "residual_graph": 21
+      },
+      "upstream": {
+        "ms": 2316.7328069976065,
+        "frames": 21,
+        "samples": 40320,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "79eb43a8356e2c5dd54fbcc049c0b45aff990383753ef8e5b718d750e8031f47",
+        "waveform": "8fd68f190ac9f690b48e356888b04735199ffcdff53f4d20eb9191582b0958a1",
+        "rng": "67c1193bfe4affa105a70144bc79676f525a23dd13d473efb22522b437848b6b",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 908.3185150011559,
+        "frames": 21,
+        "samples": 40320,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "79eb43a8356e2c5dd54fbcc049c0b45aff990383753ef8e5b718d750e8031f47",
+        "waveform": "8fd68f190ac9f690b48e356888b04735199ffcdff53f4d20eb9191582b0958a1",
+        "rng": "67c1193bfe4affa105a70144bc79676f525a23dd13d473efb22522b437848b6b",
+        "outer_graph": 0,
+        "residual_graph": 21
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "English",
+        "Ryan",
+        "I counted three, two, one, and then we jumped."
+      ],
+      "upstream": {
+        "ms": 10509.032128997205,
+        "frames": 96,
+        "samples": 184320,
+        "rate": 24000,
+        "capped": true,
+        "last_id": 350,
+        "stop": "limit",
+        "codes": "35784ded956465ed1ccc4d33812b8497a5dccf30800a8d46e2bc94ff256f0a49",
+        "waveform": "8757952bd296ea43f13df816b4778adbbf6b1078eddecf0604398c614cb2bca6",
+        "rng": "b99f0e6ea67b38f1b214a3ac2aa50f24490067a43e0339b298a86dd7ccb9ea98",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 3976.49467500014,
+        "frames": 96,
+        "samples": 184320,
+        "rate": 24000,
+        "capped": true,
+        "last_id": 350,
+        "stop": "limit",
+        "codes": "35784ded956465ed1ccc4d33812b8497a5dccf30800a8d46e2bc94ff256f0a49",
+        "waveform": "8757952bd296ea43f13df816b4778adbbf6b1078eddecf0604398c614cb2bca6",
+        "rng": "b99f0e6ea67b38f1b214a3ac2aa50f24490067a43e0339b298a86dd7ccb9ea98",
+        "outer_graph": 0,
+        "residual_graph": 96
+      },
+      "segmented": {
+        "ms": 2151.883717997407,
+        "frames": 96,
+        "samples": 184320,
+        "rate": 24000,
+        "capped": true,
+        "last_id": 350,
+        "stop": "limit",
+        "codes": "35784ded956465ed1ccc4d33812b8497a5dccf30800a8d46e2bc94ff256f0a49",
+        "waveform": "8757952bd296ea43f13df816b4778adbbf6b1078eddecf0604398c614cb2bca6",
+        "rng": "b99f0e6ea67b38f1b214a3ac2aa50f24490067a43e0339b298a86dd7ccb9ea98",
+        "outer_graph": 96,
+        "residual_graph": 96
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "明天上午十点半开会。"
+      ],
+      "residual": {
+        "ms": 1135.4949450033018,
+        "frames": 26,
+        "samples": 49920,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "bca0e45b2cf183ffe46fdea2ef431f8962e294f1fc910aac7b0a5972ce60a6a2",
+        "waveform": "e56534812613c15015fd126dc0bc958ddaec261704eebc3799f4f1ee717c51a7",
+        "rng": "92e0f6a1fb70f2d7eea8b3cc12403b5205c77c5e7d57ed0a4689e80eec0d546d",
+        "outer_graph": 0,
+        "residual_graph": 26
+      },
+      "segmented": {
+        "ms": 619.3778660017415,
+        "frames": 26,
+        "samples": 49920,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "bca0e45b2cf183ffe46fdea2ef431f8962e294f1fc910aac7b0a5972ce60a6a2",
+        "waveform": "e56534812613c15015fd126dc0bc958ddaec261704eebc3799f4f1ee717c51a7",
+        "rng": "92e0f6a1fb70f2d7eea8b3cc12403b5205c77c5e7d57ed0a4689e80eec0d546d",
+        "outer_graph": 26,
+        "residual_graph": 26
+      },
+      "upstream": {
+        "ms": 2859.0259330012486,
+        "frames": 26,
+        "samples": 49920,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "bca0e45b2cf183ffe46fdea2ef431f8962e294f1fc910aac7b0a5972ce60a6a2",
+        "waveform": "e56534812613c15015fd126dc0bc958ddaec261704eebc3799f4f1ee717c51a7",
+        "rng": "92e0f6a1fb70f2d7eea8b3cc12403b5205c77c5e7d57ed0a4689e80eec0d546d",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "English",
+        "Aiden",
+        "A quiet river runs behind the school."
+      ],
+      "segmented": {
+        "ms": 644.1973189939745,
+        "frames": 27,
+        "samples": 51840,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "82275ecd66a18413778484739ee53df580e799d6c09de32b59065766caddb404",
+        "waveform": "3a3f1c01a61873f5455adab32dbb93ed86c5765e1a29fdf627b590e06e235826",
+        "rng": "60e73a7c646f194a070ffdef92e81c1486aecb1c4147ea0f4daed15a9b287732",
+        "outer_graph": 27,
+        "residual_graph": 27
+      },
+      "upstream": {
+        "ms": 2968.8574920000974,
+        "frames": 27,
+        "samples": 51840,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "82275ecd66a18413778484739ee53df580e799d6c09de32b59065766caddb404",
+        "waveform": "3a3f1c01a61873f5455adab32dbb93ed86c5765e1a29fdf627b590e06e235826",
+        "rng": "60e73a7c646f194a070ffdef92e81c1486aecb1c4147ea0f4daed15a9b287732",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1151.721935995738,
+        "frames": 27,
+        "samples": 51840,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "82275ecd66a18413778484739ee53df580e799d6c09de32b59065766caddb404",
+        "waveform": "3a3f1c01a61873f5455adab32dbb93ed86c5765e1a29fdf627b590e06e235826",
+        "rng": "60e73a7c646f194a070ffdef92e81c1486aecb1c4147ea0f4daed15a9b287732",
+        "outer_graph": 0,
+        "residual_graph": 27
+      }
+    },
+    {
+      "seed": 2,
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "你能再慢一点说吗？"
+      ],
+      "upstream": {
+        "ms": 1895.5714000039734,
+        "frames": 17,
+        "samples": 32640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "107b4f7180c97eddedeac4ea6e1760b57462a67cb39add69a4854ccd696efdfc",
+        "waveform": "74f3f7bdf708d1d12887369979e85dbc5a911bb9b837183a823cd65cac275b9a",
+        "rng": "fbdbc55c10a039456b64e6e2f51b415d9c8f4e20e0d43a8f5c3e07f1d82589ec",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 750.1879229967017,
+        "frames": 17,
+        "samples": 32640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "107b4f7180c97eddedeac4ea6e1760b57462a67cb39add69a4854ccd696efdfc",
+        "waveform": "74f3f7bdf708d1d12887369979e85dbc5a911bb9b837183a823cd65cac275b9a",
+        "rng": "fbdbc55c10a039456b64e6e2f51b415d9c8f4e20e0d43a8f5c3e07f1d82589ec",
+        "outer_graph": 0,
+        "residual_graph": 17
+      },
+      "segmented": {
+        "ms": 423.6711730045499,
+        "frames": 17,
+        "samples": 32640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "107b4f7180c97eddedeac4ea6e1760b57462a67cb39add69a4854ccd696efdfc",
+        "waveform": "74f3f7bdf708d1d12887369979e85dbc5a911bb9b837183a823cd65cac275b9a",
+        "rng": "fbdbc55c10a039456b64e6e2f51b415d9c8f4e20e0d43a8f5c3e07f1d82589ec",
+        "outer_graph": 17,
+        "residual_graph": 17
+      }
+    }
+  ],
+  "warmup": [
+    {
+      "mode": "upstream",
+      "ms": 4050.9077410024474,
+      "frames": 32,
+      "samples": 61440,
+      "rate": 24000,
+      "capped": false,
+      "last_id": 2150,
+      "stop": "eos",
+      "codes": "6a4e8915bdfefe5d3dd0643469363724b71ea277483f871f430cf5a9e1934611",
+      "waveform": "b20cee22df1bcf13ae20b6ab342c1d24cad262989978d2d27b6a7dc6d78c761a",
+      "rng": "87b35e5b4097b0e630f3734422928af446f9c1c26b56b4307496606b2588f628",
+      "outer_graph": 0,
+      "residual_graph": 0
+    },
+    {
+      "mode": "residual",
+      "ms": 1842.0082519951393,
+      "frames": 32,
+      "samples": 61440,
+      "rate": 24000,
+      "capped": false,
+      "last_id": 2150,
+      "stop": "eos",
+      "codes": "6a4e8915bdfefe5d3dd0643469363724b71ea277483f871f430cf5a9e1934611",
+      "waveform": "b20cee22df1bcf13ae20b6ab342c1d24cad262989978d2d27b6a7dc6d78c761a",
+      "rng": "87b35e5b4097b0e630f3734422928af446f9c1c26b56b4307496606b2588f628",
+      "outer_graph": 0,
+      "residual_graph": 32
+    },
+    {
+      "mode": "segmented",
+      "ms": 4823.214278003434,
+      "frames": 32,
+      "samples": 61440,
+      "rate": 24000,
+      "capped": false,
+      "last_id": 2150,
+      "stop": "eos",
+      "codes": "6a4e8915bdfefe5d3dd0643469363724b71ea277483f871f430cf5a9e1934611",
+      "waveform": "b20cee22df1bcf13ae20b6ab342c1d24cad262989978d2d27b6a7dc6d78c761a",
+      "rng": "87b35e5b4097b0e630f3734422928af446f9c1c26b56b4307496606b2588f628",
+      "outer_graph": 32,
+      "residual_graph": 32
+    }
+  ]
+}

@@ -1,0 +1,2553 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.11.0",
+  "weights": "0e2b03e6a19cdfa0ba7eb0df8831ab181622934b37a345f7688bdf3a9bad6884",
+  "runs": [
+    {
+      "seed": 0,
+      "ids": [
+        251242,
+        249851,
+        250764,
+        250033,
+        251110,
+        248783,
+        250823,
+        251587,
+        250859,
+        250600,
+        250854,
+        250177,
+        251978,
+        249849,
+        248231,
+        250298,
+        249771,
+        250508,
+        249139,
+        251624,
+        250323,
+        251495,
+        250830,
+        248954,
+        248367,
+        251368,
+        250409,
+        251132,
+        250569,
+        248430,
+        251313,
+        250240,
+        250307,
+        250137,
+        248310,
+        248285,
+        250398,
+        248843,
+        248992,
+        249341,
+        249342,
+        249832,
+        249265,
+        250504,
+        251014
+      ],
+      "measurements": [
+        {
+          "ar": {
+            "ms": 188.06619799579494,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 179.01521799649345,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 151.90840199647937,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 43.025083003158215,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 44.01288599910913,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          }
+        },
+        {
+          "ar_triton": {
+            "ms": 181.037058995571,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 151.04660699580563,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 42.60774000431411,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 43.934058005106635,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 187.44558499747654,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          }
+        },
+        {
+          "stock": {
+            "ms": 151.2656170016271,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 42.453672002011444,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 44.439987002988346,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 185.82576799963135,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 179.98386600083904,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          }
+        },
+        {
+          "block_triton": {
+            "ms": 42.25840699655237,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 43.635508001898415,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 185.93966299522435,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 179.18587000167463,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 151.8022550008027,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          }
+        },
+        {
+          "replay": {
+            "ms": 43.883343001652975,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 186.9434359978186,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 179.20155100000557,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 151.11333400272997,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 42.656382000132,
+            "top": [
+              95726,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              249556,
+              251202
+            ]
+          }
+        }
+      ],
+      "diagnostic": [
+        {
+          "layer": 0,
+          "projection_differences": 15915,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.012087225914001465,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 1,
+          "projection_differences": 15306,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.015625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0022806376218795776,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 2,
+          "projection_differences": 15191,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.015625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0011968091130256653,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 4,
+          "projection_differences": 15630,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.03125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.001398235559463501,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 5,
+          "projection_differences": 15704,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.03125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0006934162229299545,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 6,
+          "projection_differences": 15426,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.03125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.002641543745994568,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 8,
+          "projection_differences": 14515,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.09375,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0021719038486480713,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 9,
+          "projection_differences": 15369,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0007219519466161728,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 10,
+          "projection_differences": 15136,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.004629254341125488,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 12,
+          "projection_differences": 15353,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.000989481806755066,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 13,
+          "projection_differences": 15295,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0011368393898010254,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 14,
+          "projection_differences": 14674,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.005538463592529297,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 16,
+          "projection_differences": 15170,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.001212388277053833,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 17,
+          "projection_differences": 15278,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0023637115955352783,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 18,
+          "projection_differences": 15098,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.001983359456062317,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 20,
+          "projection_differences": 14906,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0030098408460617065,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 21,
+          "projection_differences": 14521,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.007558971643447876,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 22,
+          "projection_differences": 15300,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0703125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0026391595602035522,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 24,
+          "projection_differences": 14287,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.078125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0030722320079803467,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 25,
+          "projection_differences": 14499,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.09375,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.007965683937072754,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 26,
+          "projection_differences": 14901,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.004763364791870117,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 28,
+          "projection_differences": 14225,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.1875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0048980712890625,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 29,
+          "projection_differences": 14887,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.009142369031906128,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 30,
+          "projection_differences": 13813,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.002768903970718384,
+            "replay": 0.0
+          }
+        }
+      ],
+      "partial": {
+        "cut": 2,
+        "variants": {
+          "snapshots": {
+            "vs_serial": {
+              "conv": 0.15625,
+              "state": 0.00854790210723877,
+              "k": 0.09375,
+              "v": 0.5
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          },
+          "replay": {
+            "vs_serial": {
+              "conv": 0.15625,
+              "state": 0.00854790210723877,
+              "k": 0.09375,
+              "v": 0.5
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          },
+          "journal": {
+            "vs_serial": {
+              "conv": 0.15625,
+              "state": 0.00854790210723877,
+              "k": 0.09375,
+              "v": 0.5
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "ids": [
+        251729,
+        250366,
+        249663,
+        249464,
+        250960,
+        249827,
+        249889,
+        249082,
+        250251,
+        249605,
+        249486,
+        251894,
+        250786,
+        249275,
+        250606,
+        249181,
+        251399,
+        249479,
+        249336,
+        248110,
+        248601,
+        250011,
+        251562,
+        249545,
+        250229,
+        248271,
+        250601,
+        249512,
+        249720,
+        248311,
+        251282,
+        250351,
+        251953,
+        250729,
+        249927,
+        251050,
+        250984,
+        252104,
+        249641,
+        249863,
+        249106,
+        250398,
+        250520,
+        248490,
+        248279
+      ],
+      "measurements": [
+        {
+          "ar": {
+            "ms": 186.6245500059449,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251202,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 181.1993080045795,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 152.9919289969257,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 43.099314003484324,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 44.074751996959094,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          }
+        },
+        {
+          "ar_triton": {
+            "ms": 179.9874770003953,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 151.7535559978569,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 42.907194001600146,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 43.90117699949769,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 186.17143299343297,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251202,
+              251202
+            ]
+          }
+        },
+        {
+          "stock": {
+            "ms": 152.72510999784572,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 43.13095299585257,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 43.91752799710957,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 188.40644499869086,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251202,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 181.45083199488,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          }
+        },
+        {
+          "block_triton": {
+            "ms": 42.931900003168266,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "replay": {
+            "ms": 44.309031996817794,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 187.9996409988962,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251202,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 181.5959150044364,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 151.7707410021103,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          }
+        },
+        {
+          "replay": {
+            "ms": 44.04041999805486,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "ar": {
+            "ms": 187.80545800109394,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251202,
+              251202
+            ]
+          },
+          "ar_triton": {
+            "ms": 179.82778000441613,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "stock": {
+            "ms": 151.75061299669323,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          },
+          "block_triton": {
+            "ms": 42.984438994608354,
+            "top": [
+              271,
+              271,
+              271,
+              271,
+              271
+            ],
+            "action_top": [
+              251202,
+              251418,
+              251202,
+              251764,
+              251202
+            ]
+          }
+        }
+      ],
+      "diagnostic": [
+        {
+          "layer": 0,
+          "projection_differences": 15117,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.014905929565429688,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 1,
+          "projection_differences": 15304,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.03125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0013314634561538696,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 2,
+          "projection_differences": 15471,
+          "projection_max": 0.015625,
+          "conv_states": {
+            "serial": 0.01953125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0012031644582748413,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 4,
+          "projection_differences": 15519,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.0390625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0010352358222007751,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 5,
+          "projection_differences": 15638,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.03515625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0009247660636901855,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 6,
+          "projection_differences": 15340,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.004229545593261719,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 8,
+          "projection_differences": 14556,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.005219697952270508,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 9,
+          "projection_differences": 15437,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.078125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.001758631318807602,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 10,
+          "projection_differences": 15607,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0038516633212566376,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 12,
+          "projection_differences": 15505,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0013688504695892334,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 13,
+          "projection_differences": 15255,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0019707977771759033,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 14,
+          "projection_differences": 14857,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0033037513494491577,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 16,
+          "projection_differences": 15390,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.002087954431772232,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 17,
+          "projection_differences": 15369,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0020906925201416016,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 18,
+          "projection_differences": 15343,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.0703125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.002745784819126129,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 20,
+          "projection_differences": 14802,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.007827281951904297,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 21,
+          "projection_differences": 14801,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.004623085260391235,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 22,
+          "projection_differences": 15386,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.099609375,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.002121441066265106,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 24,
+          "projection_differences": 14642,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.09375,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.003942012786865234,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 25,
+          "projection_differences": 14815,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.15625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.006778061389923096,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 26,
+          "projection_differences": 15025,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.00464552640914917,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 28,
+          "projection_differences": 14314,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.25,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.007133364677429199,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 29,
+          "projection_differences": 15022,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.078125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.00828617811203003,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 30,
+          "projection_differences": 13982,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.00269472599029541,
+            "replay": 0.0
+          }
+        }
+      ],
+      "partial": {
+        "cut": 2,
+        "variants": {
+          "snapshots": {
+            "vs_serial": {
+              "conv": 0.25,
+              "state": 0.010753512382507324,
+              "k": 0.09375,
+              "v": 0.25
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          },
+          "replay": {
+            "vs_serial": {
+              "conv": 0.25,
+              "state": 0.010753512382507324,
+              "k": 0.09375,
+              "v": 0.25
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          },
+          "journal": {
+            "vs_serial": {
+              "conv": 0.25,
+              "state": 0.010753512382507324,
+              "k": 0.09375,
+              "v": 0.25
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "ids": [
+        248176,
+        249231,
+        250246,
+        250379,
+        248749,
+        248677,
+        250304,
+        249981,
+        248970,
+        250094,
+        249746,
+        249951,
+        250546,
+        249964,
+        250112,
+        249943,
+        249826,
+        250433,
+        248990,
+        248303,
+        250657,
+        248350,
+        250883,
+        249335,
+        248605,
+        248310,
+        248406,
+        248133,
+        249454,
+        249743,
+        250201,
+        248360,
+        248646,
+        248935,
+        249197,
+        249246,
+        248986,
+        251582,
+        248650,
+        250450,
+        248296,
+        251017,
+        249352,
+        248309,
+        248472
+      ],
+      "measurements": [
+        {
+          "ar": {
+            "ms": 188.40105799608864,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar_triton": {
+            "ms": 182.12734499684302,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              250643,
+              250643
+            ]
+          },
+          "stock": {
+            "ms": 151.86502000142355,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "block_triton": {
+            "ms": 42.48124700097833,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "replay": {
+            "ms": 43.41572799603455,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          }
+        },
+        {
+          "ar_triton": {
+            "ms": 179.4521280025947,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              250643,
+              250643
+            ]
+          },
+          "stock": {
+            "ms": 151.76836000318872,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "block_triton": {
+            "ms": 42.67892599455081,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "replay": {
+            "ms": 43.93112499383278,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar": {
+            "ms": 188.79120200290345,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          }
+        },
+        {
+          "stock": {
+            "ms": 153.82473600038793,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "block_triton": {
+            "ms": 42.85562800214393,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "replay": {
+            "ms": 43.96812499908265,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar": {
+            "ms": 192.80825399619061,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar_triton": {
+            "ms": 179.71607399522327,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              250643,
+              250643
+            ]
+          }
+        },
+        {
+          "block_triton": {
+            "ms": 42.66678500425769,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "replay": {
+            "ms": 44.065187001251616,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar": {
+            "ms": 188.2940299983602,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar_triton": {
+            "ms": 181.1645710040466,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              250643,
+              250643
+            ]
+          },
+          "stock": {
+            "ms": 151.73520800453844,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          }
+        },
+        {
+          "replay": {
+            "ms": 43.99070799991023,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar": {
+            "ms": 188.44493300275644,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "ar_triton": {
+            "ms": 179.41080399759812,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              250643,
+              250643
+            ]
+          },
+          "stock": {
+            "ms": 152.34064499964006,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          },
+          "block_triton": {
+            "ms": 42.77865499898326,
+            "top": [
+              271,
+              95726,
+              95726,
+              95726,
+              95726
+            ],
+            "action_top": [
+              251202,
+              251202,
+              251202,
+              251202,
+              250643
+            ]
+          }
+        }
+      ],
+      "diagnostic": [
+        {
+          "layer": 0,
+          "projection_differences": 14902,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.02915191650390625,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 1,
+          "projection_differences": 15345,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.0625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0014787614345550537,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 2,
+          "projection_differences": 15582,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.046875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0008462071418762207,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 4,
+          "projection_differences": 15619,
+          "projection_max": 0.015625,
+          "conv_states": {
+            "serial": 0.078125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.00136551633477211,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 5,
+          "projection_differences": 15670,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.140625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0019459426403045654,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 6,
+          "projection_differences": 15310,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.1015625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.005376413464546204,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 8,
+          "projection_differences": 14696,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.25,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.012149423360824585,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 9,
+          "projection_differences": 15478,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.20703125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0038545727729797363,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 10,
+          "projection_differences": 15259,
+          "projection_max": 0.03125,
+          "conv_states": {
+            "serial": 0.1875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.009476795792579651,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 12,
+          "projection_differences": 15612,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0020839273929595947,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 13,
+          "projection_differences": 14997,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.15625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.00475485622882843,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 14,
+          "projection_differences": 14751,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.1875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.012524187564849854,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 16,
+          "projection_differences": 15127,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.125,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0024423599243164062,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 17,
+          "projection_differences": 15216,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.1875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.003554902970790863,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 18,
+          "projection_differences": 15125,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.140625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.0029066959396004677,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 20,
+          "projection_differences": 14928,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.1875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.010660529136657715,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 21,
+          "projection_differences": 14861,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.21875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.007148817181587219,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 22,
+          "projection_differences": 15267,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.1640625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.008709356188774109,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 24,
+          "projection_differences": 14467,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.1875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.006433248519897461,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 25,
+          "projection_differences": 14573,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.25,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.017399996519088745,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 26,
+          "projection_differences": 14768,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.21875,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.013586118817329407,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 28,
+          "projection_differences": 14443,
+          "projection_max": 0.25,
+          "conv_states": {
+            "serial": 0.25,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.00761665403842926,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 29,
+          "projection_differences": 14609,
+          "projection_max": 0.0625,
+          "conv_states": {
+            "serial": 0.2265625,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.03331953287124634,
+            "replay": 0.0
+          }
+        },
+        {
+          "layer": 30,
+          "projection_differences": 14046,
+          "projection_max": 0.125,
+          "conv_states": {
+            "serial": 0.25,
+            "replay": 0.0
+          },
+          "recurrent_states": {
+            "serial": 0.004522114992141724,
+            "replay": 0.0
+          }
+        }
+      ],
+      "partial": {
+        "cut": 2,
+        "variants": {
+          "snapshots": {
+            "vs_serial": {
+              "conv": 0.25,
+              "state": 0.015840768814086914,
+              "k": 0.2421875,
+              "v": 0.25
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          },
+          "replay": {
+            "vs_serial": {
+              "conv": 0.25,
+              "state": 0.015840768814086914,
+              "k": 0.2421875,
+              "v": 0.25
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          },
+          "journal": {
+            "vs_serial": {
+              "conv": 0.25,
+              "state": 0.015840768814086914,
+              "k": 0.2421875,
+              "v": 0.25
+            },
+            "vs_snapshot": {
+              "conv": 0.0,
+              "state": 0.0,
+              "k": 0.0,
+              "v": 0.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

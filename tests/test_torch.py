@@ -117,7 +117,7 @@ def test_cuda(mode):
     torch.testing.assert_close(v.state.cpu(), end)
 
 
-def test_other_sampling_presets_delegate():
+def test_cpu_delegation_is_observable():
     from pulsespec.rvq import residual_graph
 
     class Predictor:
@@ -141,7 +141,7 @@ def test_other_sampling_presets_delegate():
             output_hidden_states=True,
             return_dict_in_generate=True,
         )
-        assert value == 0.7 and not calls
+        assert value == 0.7 and calls["fallbacks"] == 1
 
 
 def test_nonfinite_second_comparison():
@@ -153,3 +153,35 @@ def test_nonfinite_second_comparison():
     for value in (float("nan"), float("inf")):
         with pytest.raises(ValueError, match="nonfinite"):
             max(err(clean, clean), err(clean, torch.tensor([value])))
+
+
+@pytest.mark.parametrize(
+    "params", [(0.7, 20, 0.85), (1.0, 0, 1.0), (1.15, 0, 0.92), (0.5, 1, 1.0), (0.9, 3000, 0.0)]
+)
+def test_sampling_filters_match_transformers(params):
+    pytest.importorskip("transformers")
+    from transformers import TemperatureLogitsWarper, TopKLogitsWarper, TopPLogitsWarper
+
+    from pulsespec.rvq import filter_logits
+
+    t, k, p = params
+    # Ties near the top-k boundary expose rank-based clipping bugs.
+    logits = torch.randint(-5, 5, (2, 2048)).bfloat16()
+    gold = TemperatureLogitsWarper(t)(None, logits.float())
+    if k:
+        gold = TopKLogitsWarper(k)(None, gold)
+    if p < 1:
+        gold = TopPLogitsWarper(p)(None, gold)
+    assert torch.equal(gold, filter_logits(logits, t, k, p))
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA only")
+def test_triton_advance():
+    from pulsespec.triton_gdn import Verifier
+
+    s, d, c = inputs()
+    golden, final = reference(s, d, c.fill_(4))
+    worker = Verifier(s.cuda(), Block(*(x.cuda() for x in d)))
+    y = worker.advance_()
+    torch.testing.assert_close(y.cpu(), golden)
+    torch.testing.assert_close(worker.state.cpu(), final)

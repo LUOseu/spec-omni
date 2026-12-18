@@ -1,0 +1,7 @@
+{
+  "date":"2026-12-19","version":"0.2.0","auditor":"isolated same-family reviewer",
+  "cross_family":false,"overall_verdict":"pass","integrity_status":"pass","accelerator_replication":false,
+  "records":30,"prior_verdict":"warn",
+  "checks":{"provenance":"qualified software and analytic controls","normalization":"pass","record_existence":"pass","dead_code":"pass","scope":"limited to measured fixtures","eval_type":["synthetic_proxy","self_supervised_proxy","simulation_only"]},
+  "claims":[{"id":"speech","impact":"supported for observed pairs"},{"id":"LUT","impact":"non-rejection on tested laws only"},{"id":"Ora","impact":"no end-to-end serial parity or real-time control claim"}]
+}

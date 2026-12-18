@@ -4,25 +4,37 @@ The graph changes dispatch only. The optional block verifier changes query
 shapes, so compare it separately against serial greedy decoding.
 """
 
+import math
+from collections import OrderedDict
 from contextlib import contextmanager
 from types import SimpleNamespace
 
 import torch
 
 
-def serial(predictor, inputs, *, sample=False):
-    """Use the predictor's own cached forward for all residuals.
+def filter_logits(logits, temperature, top_k, top_p):
+    """Match Transformers 4.57.3 warper order, ties and ascending tail cutoff."""
+    scores = logits.float()
+    if temperature != 1.0:
+        scores = scores / temperature
+    if top_k:
+        cutoff = torch.topk(scores, min(top_k, scores.shape[-1])).values[:, -1:]
+        scores = scores.masked_fill(scores < cutoff, -torch.inf)
+    if top_p < 1.0:
+        values, indices = torch.sort(scores, descending=False)
+        remove = values.softmax(dim=-1).cumsum(dim=-1) <= (1.0 - top_p)
+        remove[..., -1:] = False
+        scores = scores.masked_fill(remove.scatter(1, indices, remove), -torch.inf)
+    return scores
 
-    Sampling implements the pinned CustomVoice defaults: temperature .9,
-    top-k 50 (including ties), top-p 1 and no repetition penalty in this head.
-    """
+
+def serial(predictor, inputs, *, sample=False, temperature=0.9, top_k=50, top_p=1.0):
+    """Use the predictor's own cached forward for all residuals."""
 
     def select(logits):
         if not sample:
             return logits[:, -1:].argmax(-1)
-        scores = logits[:, -1, :].float() / 0.9
-        cutoff = torch.topk(scores, 50).values[:, -1:]
-        scores = scores.masked_fill(scores < cutoff, -torch.inf)
+        scores = filter_logits(logits[:, -1, :], temperature, top_k, top_p)
         return torch.multinomial(scores.softmax(-1), num_samples=1)
 
     outputs = predictor(inputs_embeds=inputs, use_cache=True, return_dict=True)
@@ -98,55 +110,100 @@ class Captured:
                 raise ValueError("graph input shape, dtype or device changed")
             dst.copy_(src)
         self.graph.replay()
+        if isinstance(self.out, tuple):
+            return tuple(y.clone() for y in self.out)
         return self.out.clone()
 
 
 @contextmanager
-def residual_graph(talker, *, sample=False):
-    """Temporarily accelerate the internal qwen-tts residual generation call.
+def residual_graph(talker, *, sample=False, max_graphs=4, strict=False):
+    """Capture cached residuals for a single private CustomVoice talker.
 
-    Use a private, frozen, eval-mode talker in inference_mode. Only the exact
-    internal call is intercepted. Set sample=True for the default sampled
-    CustomVoice preset. All other sampling parameters delegate to upstream.
-    Not thread safe. Do not mutate/replace the weights while active.
+    Captures are keyed by the exact sampler tuple to preserve the same scalar
+    arithmetic and RNG offsets as eager generation. LRU eviction bounds memory.
+    Unsupported calls delegate with an observable counter or fail in strict mode.
     """
     predictor = talker.code_predictor
     if predictor.training or not torch.is_inference_mode_enabled():
         raise RuntimeError("requires eval() and torch.inference_mode()")
+    if type(max_graphs) is not int or max_graphs < 1 or type(sample) is not bool:
+        raise ValueError("use positive integer max_graphs and boolean sample")
     original = predictor.generate
     previous = vars(predictor).get("generate")
     cache = {}
+    graphs = OrderedDict()
+    allowed = {
+        "inputs_embeds",
+        "max_new_tokens",
+        "do_sample",
+        "top_p",
+        "top_k",
+        "temperature",
+        "output_hidden_states",
+        "return_dict_in_generate",
+    }
 
     def generate(*args, **kw):
+        def delegate(reason):
+            if strict:
+                raise ValueError(f"residual_graph: {reason}")
+            cache["fallbacks"] = cache.get("fallbacks", 0) + 1
+            cache["last_fallback"] = reason
+            return original(*args, **kw)
+
         x = kw.get("inputs_embeds")
-        allowed = {
-            "inputs_embeds",
-            "max_new_tokens",
-            "do_sample",
-            "top_p",
-            "top_k",
-            "temperature",
-            "output_hidden_states",
-            "return_dict_in_generate",
-        }
         if (
             args
             or set(kw) != allowed
             or kw.get("do_sample") is not sample
-            or (sample and (kw["temperature"], kw["top_k"], kw["top_p"]) != (0.9, 50, 1.0))
             or not kw["return_dict_in_generate"]
             or kw["max_new_tokens"] != len(predictor.lm_head)
-            or x is None
-            or not x.is_cuda
-            or x.shape[:2] != (1, 2)
         ):
-            return original(*args, **kw)
-        if "decode" not in cache:
-            # Warm-up runs must not consume the request's random stream.
-            with torch.random.fork_rng(devices=[x.device.index], enabled=sample):
-                cache["decode"] = Captured(lambda data: serial(predictor, data, sample=sample), x)
+            return delegate("unsupported generation contract")
+        if not isinstance(x, torch.Tensor) or not x.is_cuda or x.ndim != 3 or x.shape[:2] != (1, 2):
+            return delegate("expected one CUDA frame")
+        key = (kw["temperature"], kw["top_k"], kw["top_p"]) if sample else ()
+        if sample:
+            temp, k, p = key
+            if (
+                type(temp) not in (int, float)
+                or not math.isfinite(temp)
+                or temp <= 0
+                or type(k) is not int
+                or k < 0
+                or type(p) not in (int, float)
+                or not 0 <= p <= 1
+            ):
+                return delegate("invalid sampling parameters")
+        if key not in graphs:
+            # Backwards compatibility for callers reusing a default capture.
+            if not graphs and "decode" in cache and key in ((), (0.9, 50, 1.0)):
+                graphs[key] = cache["decode"]
+            else:
+                if len(graphs) >= max_graphs:
+                    graphs.popitem(last=False)
+                    cache["evictions"] = cache.get("evictions", 0) + 1
+
+                def run(data):
+                    return serial(
+                        predictor,
+                        data,
+                        sample=sample,
+                        **dict(
+                            zip(("temperature", "top_k", "top_p"), key, strict=True)
+                            if sample
+                            else []
+                        ),
+                    )
+
+                with torch.random.fork_rng(devices=[x.device.index], enabled=sample):
+                    graphs[key] = Captured(run, x)
+                cache["captures"] = cache.get("captures", 0) + 1
+        graphs.move_to_end(key)
         cache["calls"] = cache.get("calls", 0) + 1
-        return SimpleNamespace(sequences=cache["decode"](x))
+        cache["decode"] = graphs[key]
+        cache["active"] = len(graphs)
+        return SimpleNamespace(sequences=graphs[key](x))
 
     predictor.generate = generate
     try:

@@ -1,0 +1,1060 @@
+{
+  "weights": "bc3c7e785eb961179c25450d1acff03f839e0002f2f3a5aeb67b5735c0fa2adb",
+  "codec_weights": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 3090",
+  "model": "0b6",
+  "qwen_tts": "0.1.1",
+  "transformers": "4.57.3",
+  "limit": 192,
+  "pairs": [
+    {
+      "seed": 11,
+      "prompt": [
+        "Japanese",
+        "Ono_Anna",
+        "次の電車は午後三時に出発します。"
+      ],
+      "segmented": {
+        "ms": 1184.3749230029061,
+        "frames": 63,
+        "samples": 120960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "39be4ece639e50be083b1070f92e1ee2c57be6561fe9e1427c22153a9c1148b7",
+        "waveform": "b2229bafcf37c774e18ca6d30b56e700d1da04531b5134410a11966115f98e9a",
+        "rng": "54623c7a50a3b13c066a60ff0495b70058107e727b4b0f1879d75bc32b4eb14b",
+        "outer_graph": 63,
+        "residual_graph": 63
+      },
+      "upstream": {
+        "ms": 5976.473202987108,
+        "frames": 63,
+        "samples": 120960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "39be4ece639e50be083b1070f92e1ee2c57be6561fe9e1427c22153a9c1148b7",
+        "waveform": "b2229bafcf37c774e18ca6d30b56e700d1da04531b5134410a11966115f98e9a",
+        "rng": "54623c7a50a3b13c066a60ff0495b70058107e727b4b0f1879d75bc32b4eb14b",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 2355.8548380387947,
+        "frames": 63,
+        "samples": 120960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "39be4ece639e50be083b1070f92e1ee2c57be6561fe9e1427c22153a9c1148b7",
+        "waveform": "b2229bafcf37c774e18ca6d30b56e700d1da04531b5134410a11966115f98e9a",
+        "rng": "54623c7a50a3b13c066a60ff0495b70058107e727b4b0f1879d75bc32b4eb14b",
+        "outer_graph": 0,
+        "residual_graph": 63
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "Korean",
+        "Sohee",
+        "오늘은 산책하기 좋은 날씨예요."
+      ],
+      "upstream": {
+        "ms": 5044.634813035373,
+        "frames": 53,
+        "samples": 101760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3ad5fe1a6a09cc8c9f697c62d959f3572072f61bdf5261e13d154f1a9105bc1b",
+        "waveform": "e0d23239bf1048af1cc7e525e4b6b403ecb895b8ebb22579cb8b5076e71cd6ed",
+        "rng": "a727c71e26d907a9595b14d903fbc226d48020de57b687ef8d7efb8696d9100f",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1976.9490900216624,
+        "frames": 53,
+        "samples": 101760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3ad5fe1a6a09cc8c9f697c62d959f3572072f61bdf5261e13d154f1a9105bc1b",
+        "waveform": "e0d23239bf1048af1cc7e525e4b6b403ecb895b8ebb22579cb8b5076e71cd6ed",
+        "rng": "a727c71e26d907a9595b14d903fbc226d48020de57b687ef8d7efb8696d9100f",
+        "outer_graph": 0,
+        "residual_graph": 53
+      },
+      "segmented": {
+        "ms": 987.7857880201191,
+        "frames": 53,
+        "samples": 101760,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3ad5fe1a6a09cc8c9f697c62d959f3572072f61bdf5261e13d154f1a9105bc1b",
+        "waveform": "e0d23239bf1048af1cc7e525e4b6b403ecb895b8ebb22579cb8b5076e71cd6ed",
+        "rng": "a727c71e26d907a9595b14d903fbc226d48020de57b687ef8d7efb8696d9100f",
+        "outer_graph": 53,
+        "residual_graph": 53
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "Spanish",
+        "Ryan",
+        "¿Puedes abrir la ventana antes de salir?"
+      ],
+      "residual": {
+        "ms": 1574.5389660005458,
+        "frames": 42,
+        "samples": 80640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "089df0c3ceb75b5f385d69c45e3df01826c313e0f8d57019ecdb856cd9a1cdc8",
+        "waveform": "acdf4fbdd47332f7a7e82fc4e63a61d2f9d4e9ab076c5a4f5419573d032ef8cd",
+        "rng": "873e94c3227bb9bb064512ea6bcde2737b842ea97cb40984e4152065ba69fe36",
+        "outer_graph": 0,
+        "residual_graph": 42
+      },
+      "segmented": {
+        "ms": 790.4791649780236,
+        "frames": 42,
+        "samples": 80640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "089df0c3ceb75b5f385d69c45e3df01826c313e0f8d57019ecdb856cd9a1cdc8",
+        "waveform": "acdf4fbdd47332f7a7e82fc4e63a61d2f9d4e9ab076c5a4f5419573d032ef8cd",
+        "rng": "873e94c3227bb9bb064512ea6bcde2737b842ea97cb40984e4152065ba69fe36",
+        "outer_graph": 42,
+        "residual_graph": 42
+      },
+      "upstream": {
+        "ms": 3972.0998459961265,
+        "frames": 42,
+        "samples": 80640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "089df0c3ceb75b5f385d69c45e3df01826c313e0f8d57019ecdb856cd9a1cdc8",
+        "waveform": "acdf4fbdd47332f7a7e82fc4e63a61d2f9d4e9ab076c5a4f5419573d032ef8cd",
+        "rng": "873e94c3227bb9bb064512ea6bcde2737b842ea97cb40984e4152065ba69fe36",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "French",
+        "Aiden",
+        "Les enfants lisent un livre près de la fenêtre."
+      ],
+      "segmented": {
+        "ms": 664.6621800027788,
+        "frames": 32,
+        "samples": 61440,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "4401d14612c6ad7e4b1fab13c28f44f595a55255982a69a77064c7538ccafa6f",
+        "waveform": "a34c76b18ce570f91304eba92beda052e82bcc5f81879d04bb172533e3a3f25a",
+        "rng": "659fac814345598107f9adc5c7589c2a3500e88a74b1647fc48b10849ae9c2b3",
+        "outer_graph": 32,
+        "residual_graph": 32
+      },
+      "upstream": {
+        "ms": 3034.396775998175,
+        "frames": 32,
+        "samples": 61440,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "4401d14612c6ad7e4b1fab13c28f44f595a55255982a69a77064c7538ccafa6f",
+        "waveform": "a34c76b18ce570f91304eba92beda052e82bcc5f81879d04bb172533e3a3f25a",
+        "rng": "659fac814345598107f9adc5c7589c2a3500e88a74b1647fc48b10849ae9c2b3",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1203.7273439927958,
+        "frames": 32,
+        "samples": 61440,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "4401d14612c6ad7e4b1fab13c28f44f595a55255982a69a77064c7538ccafa6f",
+        "waveform": "a34c76b18ce570f91304eba92beda052e82bcc5f81879d04bb172533e3a3f25a",
+        "rng": "659fac814345598107f9adc5c7589c2a3500e88a74b1647fc48b10849ae9c2b3",
+        "outer_graph": 0,
+        "residual_graph": 32
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "German",
+        "Serena",
+        "Der nächste Zug kommt in zehn Minuten."
+      ],
+      "upstream": {
+        "ms": 3523.5482350108214,
+        "frames": 37,
+        "samples": 71040,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "a6fb3d617d6242993ea329da34fb0d9602cc1e14fceb158ef3cc143ed9b636eb",
+        "waveform": "c674b9afe2d581698960d0d40eb83275b3aac1365d15fc93513f4a6b8caf7e8f",
+        "rng": "dc9051371643600b0fbcbfd8b4e73476fda1732ed9d873938b8ba3b9e343e682",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1381.9931320031174,
+        "frames": 37,
+        "samples": 71040,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "a6fb3d617d6242993ea329da34fb0d9602cc1e14fceb158ef3cc143ed9b636eb",
+        "waveform": "c674b9afe2d581698960d0d40eb83275b3aac1365d15fc93513f4a6b8caf7e8f",
+        "rng": "dc9051371643600b0fbcbfd8b4e73476fda1732ed9d873938b8ba3b9e343e682",
+        "outer_graph": 0,
+        "residual_graph": 37
+      },
+      "segmented": {
+        "ms": 701.8608939833939,
+        "frames": 37,
+        "samples": 71040,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "a6fb3d617d6242993ea329da34fb0d9602cc1e14fceb158ef3cc143ed9b636eb",
+        "waveform": "c674b9afe2d581698960d0d40eb83275b3aac1365d15fc93513f4a6b8caf7e8f",
+        "rng": "dc9051371643600b0fbcbfd8b4e73476fda1732ed9d873938b8ba3b9e343e682",
+        "outer_graph": 37,
+        "residual_graph": 37
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "Italian",
+        "Vivian",
+        "La libreria apre alle nove del mattino."
+      ],
+      "residual": {
+        "ms": 1617.6971140084788,
+        "frames": 43,
+        "samples": 82560,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3be18d8830a2dc600fc2ab950982f597423d0668d44cd67949848a19c374ab9c",
+        "waveform": "738c764f9a83049ba94f48c34d9c1ff36fdcafcccf279a15b91803b324799f9e",
+        "rng": "7fe0a86dcf742dd864a74a0719c0ec9ef9aaf91399480ae8cbbc69d3d164408e",
+        "outer_graph": 0,
+        "residual_graph": 43
+      },
+      "segmented": {
+        "ms": 808.6865340010263,
+        "frames": 43,
+        "samples": 82560,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3be18d8830a2dc600fc2ab950982f597423d0668d44cd67949848a19c374ab9c",
+        "waveform": "738c764f9a83049ba94f48c34d9c1ff36fdcafcccf279a15b91803b324799f9e",
+        "rng": "7fe0a86dcf742dd864a74a0719c0ec9ef9aaf91399480ae8cbbc69d3d164408e",
+        "outer_graph": 43,
+        "residual_graph": 43
+      },
+      "upstream": {
+        "ms": 4062.258446996566,
+        "frames": 43,
+        "samples": 82560,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "3be18d8830a2dc600fc2ab950982f597423d0668d44cd67949848a19c374ab9c",
+        "waveform": "738c764f9a83049ba94f48c34d9c1ff36fdcafcccf279a15b91803b324799f9e",
+        "rng": "7fe0a86dcf742dd864a74a0719c0ec9ef9aaf91399480ae8cbbc69d3d164408e",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "Portuguese",
+        "Aiden",
+        "Hoje vamos caminhar até o rio."
+      ],
+      "segmented": {
+        "ms": 882.3811339680105,
+        "frames": 44,
+        "samples": 84480,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "2e3d35c7e8de386cfc17d6581f8a3e619cf9ddc311008e611b55678123677182",
+        "waveform": "87cb655857b69c8120060f742631d0cf139f017a8214580744f02aaea07af375",
+        "rng": "0fd4132328219fee39387c15bfbeb96a264f0374a969f24c01ae5e4f13f4ee14",
+        "outer_graph": 44,
+        "residual_graph": 44
+      },
+      "upstream": {
+        "ms": 4163.332365977112,
+        "frames": 44,
+        "samples": 84480,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "2e3d35c7e8de386cfc17d6581f8a3e619cf9ddc311008e611b55678123677182",
+        "waveform": "87cb655857b69c8120060f742631d0cf139f017a8214580744f02aaea07af375",
+        "rng": "0fd4132328219fee39387c15bfbeb96a264f0374a969f24c01ae5e4f13f4ee14",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1641.6835500276648,
+        "frames": 44,
+        "samples": 84480,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "2e3d35c7e8de386cfc17d6581f8a3e619cf9ddc311008e611b55678123677182",
+        "waveform": "87cb655857b69c8120060f742631d0cf139f017a8214580744f02aaea07af375",
+        "rng": "0fd4132328219fee39387c15bfbeb96a264f0374a969f24c01ae5e4f13f4ee14",
+        "outer_graph": 0,
+        "residual_graph": 44
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "Russian",
+        "Ryan",
+        "Вечером мы пойдём в библиотеку."
+      ],
+      "upstream": {
+        "ms": 4697.53916800255,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "6451a440e84181a0dd202b88cf9630035a67cfcddfaae1ab31f5c62de6e2e258",
+        "waveform": "1757a6e5c8227b81468e7fcc3ca4ea57e976c566265efed5651ea603c554b2a7",
+        "rng": "082e2765b67be1fa245d8518721f71972f3cf6dd18ee3ddbbbd51e91c6774c6f",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1812.355556001421,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "6451a440e84181a0dd202b88cf9630035a67cfcddfaae1ab31f5c62de6e2e258",
+        "waveform": "1757a6e5c8227b81468e7fcc3ca4ea57e976c566265efed5651ea603c554b2a7",
+        "rng": "082e2765b67be1fa245d8518721f71972f3cf6dd18ee3ddbbbd51e91c6774c6f",
+        "outer_graph": 0,
+        "residual_graph": 49
+      },
+      "segmented": {
+        "ms": 915.9916709759273,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "6451a440e84181a0dd202b88cf9630035a67cfcddfaae1ab31f5c62de6e2e258",
+        "waveform": "1757a6e5c8227b81468e7fcc3ca4ea57e976c566265efed5651ea603c554b2a7",
+        "rng": "082e2765b67be1fa245d8518721f71972f3cf6dd18ee3ddbbbd51e91c6774c6f",
+        "outer_graph": 49,
+        "residual_graph": 49
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "English",
+        "Aiden",
+        "As the lights came on across the harbor, we folded up the old paper map, waved to the last ferry, and walked back through the narrow streets to the station."
+      ],
+      "residual": {
+        "ms": 6465.118833002634,
+        "frames": 123,
+        "samples": 236160,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "c0de00f750c1d963c53e88a457764fa50b89975b12b504e69c4bfbea062ed959",
+        "waveform": "b405b1e1952a8e692b684afaea5834d203899d9001304181f273d979e8f54109",
+        "rng": "c3be0eb51b26cd09c070b019754b877c508024478558750f92317f17d977b57f",
+        "outer_graph": 0,
+        "residual_graph": 123
+      },
+      "segmented": {
+        "ms": 2247.461830964312,
+        "frames": 123,
+        "samples": 236160,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "c0de00f750c1d963c53e88a457764fa50b89975b12b504e69c4bfbea062ed959",
+        "waveform": "b405b1e1952a8e692b684afaea5834d203899d9001304181f273d979e8f54109",
+        "rng": "c3be0eb51b26cd09c070b019754b877c508024478558750f92317f17d977b57f",
+        "outer_graph": 123,
+        "residual_graph": 123
+      },
+      "upstream": {
+        "ms": 11504.161593038589,
+        "frames": 123,
+        "samples": 236160,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "c0de00f750c1d963c53e88a457764fa50b89975b12b504e69c4bfbea062ed959",
+        "waveform": "b405b1e1952a8e692b684afaea5834d203899d9001304181f273d979e8f54109",
+        "rng": "c3be0eb51b26cd09c070b019754b877c508024478558750f92317f17d977b57f",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 11,
+      "prompt": [
+        "Chinese",
+        "Uncle_Fu",
+        "雨停以后，我们沿着河边的小路慢慢走回车站，路灯刚刚亮起，卖栗子的摊位已经排起了长队。"
+      ],
+      "segmented": {
+        "ms": 3727.4242590065114,
+        "frames": 134,
+        "samples": 257280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5b2e7a5e17f3968b75b90787e0f6785c442d1612cf2e1954bf8420198c21cecd",
+        "waveform": "a9235a11063619de8392c01220eeaea1db7bfd6c2954ce419bb0a4d4a5aa5bb7",
+        "rng": "b0f60ad5c03513c1d84227f24223c5d8f6f14715f36543c02f378f6c5f1449fb",
+        "outer_graph": 134,
+        "residual_graph": 134
+      },
+      "upstream": {
+        "ms": 12684.864363982342,
+        "frames": 134,
+        "samples": 257280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5b2e7a5e17f3968b75b90787e0f6785c442d1612cf2e1954bf8420198c21cecd",
+        "waveform": "a9235a11063619de8392c01220eeaea1db7bfd6c2954ce419bb0a4d4a5aa5bb7",
+        "rng": "b0f60ad5c03513c1d84227f24223c5d8f6f14715f36543c02f378f6c5f1449fb",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 5015.301442996133,
+        "frames": 134,
+        "samples": 257280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5b2e7a5e17f3968b75b90787e0f6785c442d1612cf2e1954bf8420198c21cecd",
+        "waveform": "a9235a11063619de8392c01220eeaea1db7bfd6c2954ce419bb0a4d4a5aa5bb7",
+        "rng": "b0f60ad5c03513c1d84227f24223c5d8f6f14715f36543c02f378f6c5f1449fb",
+        "outer_graph": 0,
+        "residual_graph": 134
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "Japanese",
+        "Ono_Anna",
+        "次の電車は午後三時に出発します。"
+      ],
+      "segmented": {
+        "ms": 923.5105749685317,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "87f1d8cfec154ffe7a77df9c53bb7764f271544beaa52d07ea261fdc5dfe6420",
+        "waveform": "d4568959c6bbd7f769b10febe665b1cecbb2c45152f86add108a3ed434cef1b5",
+        "rng": "ff676a23060b29c375d27d8f8677bbde04643030bad5e20a8af62ea51e253b3f",
+        "outer_graph": 49,
+        "residual_graph": 49
+      },
+      "upstream": {
+        "ms": 4663.9525659848005,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "87f1d8cfec154ffe7a77df9c53bb7764f271544beaa52d07ea261fdc5dfe6420",
+        "waveform": "d4568959c6bbd7f769b10febe665b1cecbb2c45152f86add108a3ed434cef1b5",
+        "rng": "ff676a23060b29c375d27d8f8677bbde04643030bad5e20a8af62ea51e253b3f",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1814.1540540382266,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "87f1d8cfec154ffe7a77df9c53bb7764f271544beaa52d07ea261fdc5dfe6420",
+        "waveform": "d4568959c6bbd7f769b10febe665b1cecbb2c45152f86add108a3ed434cef1b5",
+        "rng": "ff676a23060b29c375d27d8f8677bbde04643030bad5e20a8af62ea51e253b3f",
+        "outer_graph": 0,
+        "residual_graph": 49
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "Korean",
+        "Sohee",
+        "오늘은 산책하기 좋은 날씨예요."
+      ],
+      "upstream": {
+        "ms": 5921.547808975447,
+        "frames": 63,
+        "samples": 120960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d3d015a12a2d6120a93b68c1f146bae3f9830c8661cbb4ca347ce596d88af17a",
+        "waveform": "b6af78f4880aed930fd7f4bd17746c8d3dc0493d56cd465d0010a9eca4d10782",
+        "rng": "635dc217ccddb72851c683343094bdf5029d7b2838146ba6e6ef800e9541142c",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 2341.212020954117,
+        "frames": 63,
+        "samples": 120960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d3d015a12a2d6120a93b68c1f146bae3f9830c8661cbb4ca347ce596d88af17a",
+        "waveform": "b6af78f4880aed930fd7f4bd17746c8d3dc0493d56cd465d0010a9eca4d10782",
+        "rng": "635dc217ccddb72851c683343094bdf5029d7b2838146ba6e6ef800e9541142c",
+        "outer_graph": 0,
+        "residual_graph": 63
+      },
+      "segmented": {
+        "ms": 1164.8552429978736,
+        "frames": 63,
+        "samples": 120960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d3d015a12a2d6120a93b68c1f146bae3f9830c8661cbb4ca347ce596d88af17a",
+        "waveform": "b6af78f4880aed930fd7f4bd17746c8d3dc0493d56cd465d0010a9eca4d10782",
+        "rng": "635dc217ccddb72851c683343094bdf5029d7b2838146ba6e6ef800e9541142c",
+        "outer_graph": 63,
+        "residual_graph": 63
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "Spanish",
+        "Ryan",
+        "¿Puedes abrir la ventana antes de salir?"
+      ],
+      "residual": {
+        "ms": 1505.2438389975578,
+        "frames": 40,
+        "samples": 76800,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d73ea740225a77663a48e4cd8892b1de7cc3b148b97152d846bb8ef3d32eb114",
+        "waveform": "67aa534a280e1e17655e9afeb31cc87169e3113963ae649ffda4e21299ea81e3",
+        "rng": "2d18a0ca140bd6992a4086849e09b16877f0d5c0db8b7ff5156ceecf35c51d3b",
+        "outer_graph": 0,
+        "residual_graph": 40
+      },
+      "segmented": {
+        "ms": 756.0041670221835,
+        "frames": 40,
+        "samples": 76800,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d73ea740225a77663a48e4cd8892b1de7cc3b148b97152d846bb8ef3d32eb114",
+        "waveform": "67aa534a280e1e17655e9afeb31cc87169e3113963ae649ffda4e21299ea81e3",
+        "rng": "2d18a0ca140bd6992a4086849e09b16877f0d5c0db8b7ff5156ceecf35c51d3b",
+        "outer_graph": 40,
+        "residual_graph": 40
+      },
+      "upstream": {
+        "ms": 3791.2465629633516,
+        "frames": 40,
+        "samples": 76800,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d73ea740225a77663a48e4cd8892b1de7cc3b148b97152d846bb8ef3d32eb114",
+        "waveform": "67aa534a280e1e17655e9afeb31cc87169e3113963ae649ffda4e21299ea81e3",
+        "rng": "2d18a0ca140bd6992a4086849e09b16877f0d5c0db8b7ff5156ceecf35c51d3b",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "French",
+        "Aiden",
+        "Les enfants lisent un livre près de la fenêtre."
+      ],
+      "segmented": {
+        "ms": 706.1249180114828,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "c90136c39c64b0821275ca418e98fd7277279bb978c6bb137467676f702b680a",
+        "waveform": "74d789e3c59e9224bdd777f8176bb92ee375984c6ae350e2b3dbaafefb08cb90",
+        "rng": "fade3389671a52a81df5b505c1d07797063f8c3343d62fd0f73e582ffb80063d",
+        "outer_graph": 34,
+        "residual_graph": 34
+      },
+      "upstream": {
+        "ms": 3222.1310840104707,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "c90136c39c64b0821275ca418e98fd7277279bb978c6bb137467676f702b680a",
+        "waveform": "74d789e3c59e9224bdd777f8176bb92ee375984c6ae350e2b3dbaafefb08cb90",
+        "rng": "fade3389671a52a81df5b505c1d07797063f8c3343d62fd0f73e582ffb80063d",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1269.0373050281778,
+        "frames": 34,
+        "samples": 65280,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "c90136c39c64b0821275ca418e98fd7277279bb978c6bb137467676f702b680a",
+        "waveform": "74d789e3c59e9224bdd777f8176bb92ee375984c6ae350e2b3dbaafefb08cb90",
+        "rng": "fade3389671a52a81df5b505c1d07797063f8c3343d62fd0f73e582ffb80063d",
+        "outer_graph": 0,
+        "residual_graph": 34
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "German",
+        "Serena",
+        "Der nächste Zug kommt in zehn Minuten."
+      ],
+      "upstream": {
+        "ms": 3442.771770991385,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "e083263d7850aac7a542e0584f6c8a417d4a68a6f3fe0efe55ed05bd3fd8ea9d",
+        "waveform": "cf2e3076ba6a170ac716640e45218cc0eafff432cde97aa3e47e0e5ef66ebb84",
+        "rng": "11dc0033bd52c5e94f144249c61dfa96f0940bda8388e431b8de43666f31fb9d",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1347.040785010904,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "e083263d7850aac7a542e0584f6c8a417d4a68a6f3fe0efe55ed05bd3fd8ea9d",
+        "waveform": "cf2e3076ba6a170ac716640e45218cc0eafff432cde97aa3e47e0e5ef66ebb84",
+        "rng": "11dc0033bd52c5e94f144249c61dfa96f0940bda8388e431b8de43666f31fb9d",
+        "outer_graph": 0,
+        "residual_graph": 36
+      },
+      "segmented": {
+        "ms": 693.8573400257155,
+        "frames": 36,
+        "samples": 69120,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "e083263d7850aac7a542e0584f6c8a417d4a68a6f3fe0efe55ed05bd3fd8ea9d",
+        "waveform": "cf2e3076ba6a170ac716640e45218cc0eafff432cde97aa3e47e0e5ef66ebb84",
+        "rng": "11dc0033bd52c5e94f144249c61dfa96f0940bda8388e431b8de43666f31fb9d",
+        "outer_graph": 36,
+        "residual_graph": 36
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "Italian",
+        "Vivian",
+        "La libreria apre alle nove del mattino."
+      ],
+      "residual": {
+        "ms": 1543.8410630449653,
+        "frames": 42,
+        "samples": 80640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "07ba2f17a33e9276e73050df9be543bf28f28e006d9c17379ac93942625b1789",
+        "waveform": "3de134349cf7a159b688c94e650c083a42c9c5d3d3f4a434e32793330d36bc35",
+        "rng": "b0aa2251785ef67f0727c3397ee18d1b05b6f3638f14ce4a8865144b7fec4cf2",
+        "outer_graph": 0,
+        "residual_graph": 42
+      },
+      "segmented": {
+        "ms": 792.328302981332,
+        "frames": 42,
+        "samples": 80640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "07ba2f17a33e9276e73050df9be543bf28f28e006d9c17379ac93942625b1789",
+        "waveform": "3de134349cf7a159b688c94e650c083a42c9c5d3d3f4a434e32793330d36bc35",
+        "rng": "b0aa2251785ef67f0727c3397ee18d1b05b6f3638f14ce4a8865144b7fec4cf2",
+        "outer_graph": 42,
+        "residual_graph": 42
+      },
+      "upstream": {
+        "ms": 3972.6299199974164,
+        "frames": 42,
+        "samples": 80640,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "07ba2f17a33e9276e73050df9be543bf28f28e006d9c17379ac93942625b1789",
+        "waveform": "3de134349cf7a159b688c94e650c083a42c9c5d3d3f4a434e32793330d36bc35",
+        "rng": "b0aa2251785ef67f0727c3397ee18d1b05b6f3638f14ce4a8865144b7fec4cf2",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "Portuguese",
+        "Aiden",
+        "Hoje vamos caminhar até o rio."
+      ],
+      "segmented": {
+        "ms": 616.3615839905106,
+        "frames": 29,
+        "samples": 55680,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d4f3103d007376b453db09c1fafcbeacbee099372123317c529ca6a3140211da",
+        "waveform": "0634e9c844b27b747794a8409265398eec7bef009b362d8cadb18e7c9a8c9792",
+        "rng": "87c01d1b85209db2998b1f89f0fffeda6b42f06a8171991d4ba76e15672c3b0e",
+        "outer_graph": 29,
+        "residual_graph": 29
+      },
+      "upstream": {
+        "ms": 2764.861921023112,
+        "frames": 29,
+        "samples": 55680,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d4f3103d007376b453db09c1fafcbeacbee099372123317c529ca6a3140211da",
+        "waveform": "0634e9c844b27b747794a8409265398eec7bef009b362d8cadb18e7c9a8c9792",
+        "rng": "87c01d1b85209db2998b1f89f0fffeda6b42f06a8171991d4ba76e15672c3b0e",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1093.4602950001135,
+        "frames": 29,
+        "samples": 55680,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "d4f3103d007376b453db09c1fafcbeacbee099372123317c529ca6a3140211da",
+        "waveform": "0634e9c844b27b747794a8409265398eec7bef009b362d8cadb18e7c9a8c9792",
+        "rng": "87c01d1b85209db2998b1f89f0fffeda6b42f06a8171991d4ba76e15672c3b0e",
+        "outer_graph": 0,
+        "residual_graph": 29
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "Russian",
+        "Ryan",
+        "Вечером мы пойдём в библиотеку."
+      ],
+      "upstream": {
+        "ms": 4664.291615015827,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "073418c67e72cac8cc739b8f19ef1b8d0f9d6a56812434a3844fa7aaa251b4ea",
+        "waveform": "a00a30dab711bfebbcb1ddf5cf1405b7db6595164909693417bb1537aab59810",
+        "rng": "ff676a23060b29c375d27d8f8677bbde04643030bad5e20a8af62ea51e253b3f",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 1811.0121320351027,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "073418c67e72cac8cc739b8f19ef1b8d0f9d6a56812434a3844fa7aaa251b4ea",
+        "waveform": "a00a30dab711bfebbcb1ddf5cf1405b7db6595164909693417bb1537aab59810",
+        "rng": "ff676a23060b29c375d27d8f8677bbde04643030bad5e20a8af62ea51e253b3f",
+        "outer_graph": 0,
+        "residual_graph": 49
+      },
+      "segmented": {
+        "ms": 921.3379839784466,
+        "frames": 49,
+        "samples": 94080,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "073418c67e72cac8cc739b8f19ef1b8d0f9d6a56812434a3844fa7aaa251b4ea",
+        "waveform": "a00a30dab711bfebbcb1ddf5cf1405b7db6595164909693417bb1537aab59810",
+        "rng": "ff676a23060b29c375d27d8f8677bbde04643030bad5e20a8af62ea51e253b3f",
+        "outer_graph": 49,
+        "residual_graph": 49
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "English",
+        "Aiden",
+        "As the lights came on across the harbor, we folded up the old paper map, waved to the last ferry, and walked back through the narrow streets to the station."
+      ],
+      "residual": {
+        "ms": 4104.56843697466,
+        "frames": 113,
+        "samples": 216960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "141df7bf499d7ad5b1e6c7d7d65e37f3f6c2d523a8660c3096c0c56416015059",
+        "waveform": "9be6cb59eb2eb12f23cfeab6866979d50b207b3fe3d25fc3bf719a6f006a8c3d",
+        "rng": "0acc86414bc67001d6194adab3bf4694ef9e57e64ee8e05b4bd83e11be16a181",
+        "outer_graph": 0,
+        "residual_graph": 113
+      },
+      "segmented": {
+        "ms": 2064.1758629935794,
+        "frames": 113,
+        "samples": 216960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "141df7bf499d7ad5b1e6c7d7d65e37f3f6c2d523a8660c3096c0c56416015059",
+        "waveform": "9be6cb59eb2eb12f23cfeab6866979d50b207b3fe3d25fc3bf719a6f006a8c3d",
+        "rng": "0acc86414bc67001d6194adab3bf4694ef9e57e64ee8e05b4bd83e11be16a181",
+        "outer_graph": 113,
+        "residual_graph": 113
+      },
+      "upstream": {
+        "ms": 10598.960003990214,
+        "frames": 113,
+        "samples": 216960,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "141df7bf499d7ad5b1e6c7d7d65e37f3f6c2d523a8660c3096c0c56416015059",
+        "waveform": "9be6cb59eb2eb12f23cfeab6866979d50b207b3fe3d25fc3bf719a6f006a8c3d",
+        "rng": "0acc86414bc67001d6194adab3bf4694ef9e57e64ee8e05b4bd83e11be16a181",
+        "outer_graph": 0,
+        "residual_graph": 0
+      }
+    },
+    {
+      "seed": 23,
+      "prompt": [
+        "Chinese",
+        "Uncle_Fu",
+        "雨停以后，我们沿着河边的小路慢慢走回车站，路灯刚刚亮起，卖栗子的摊位已经排起了长队。"
+      ],
+      "segmented": {
+        "ms": 2438.9830449945293,
+        "frames": 131,
+        "samples": 251520,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5095f37b64ddebbd22cb704210dd852d70e4084fd029eed17a7ab4b463e675e9",
+        "waveform": "8fe7f7b1793f5df6d4eebb15bd9bc5ddd3a6147ad5c6cacce85606100806587b",
+        "rng": "b448f9ce5152dc5009833e0b672294badacbedae9eda50d5fa3007d00f1d84d7",
+        "outer_graph": 131,
+        "residual_graph": 131
+      },
+      "upstream": {
+        "ms": 12340.847335988656,
+        "frames": 131,
+        "samples": 251520,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5095f37b64ddebbd22cb704210dd852d70e4084fd029eed17a7ab4b463e675e9",
+        "waveform": "8fe7f7b1793f5df6d4eebb15bd9bc5ddd3a6147ad5c6cacce85606100806587b",
+        "rng": "b448f9ce5152dc5009833e0b672294badacbedae9eda50d5fa3007d00f1d84d7",
+        "outer_graph": 0,
+        "residual_graph": 0
+      },
+      "residual": {
+        "ms": 4843.107832013629,
+        "frames": 131,
+        "samples": 251520,
+        "rate": 24000,
+        "capped": false,
+        "last_id": 2150,
+        "stop": "eos",
+        "codes": "5095f37b64ddebbd22cb704210dd852d70e4084fd029eed17a7ab4b463e675e9",
+        "waveform": "8fe7f7b1793f5df6d4eebb15bd9bc5ddd3a6147ad5c6cacce85606100806587b",
+        "rng": "b448f9ce5152dc5009833e0b672294badacbedae9eda50d5fa3007d00f1d84d7",
+        "outer_graph": 0,
+        "residual_graph": 131
+      }
+    }
+  ],
+  "warmup": [
+    {
+      "mode": "upstream",
+      "ms": 7038.463422970381,
+      "frames": 53,
+      "samples": 101760,
+      "rate": 24000,
+      "capped": false,
+      "last_id": 2150,
+      "stop": "eos",
+      "codes": "315cec24bedf574df3a9c5ebc700f0a7ee77c1915b5b34772d99d63fc9cd3984",
+      "waveform": "13f809300d5287138f285a8c9df2b4fb1ddbf72d7c06a7b5f4902c2e6d6dd920",
+      "rng": "d5385fefddd5aef42df14be1afee5e6af733f20eb185c3334667dcd91ff7cbf2",
+      "outer_graph": 0,
+      "residual_graph": 0
+    },
+    {
+      "mode": "residual",
+      "ms": 2375.928041001316,
+      "frames": 53,
+      "samples": 101760,
+      "rate": 24000,
+      "capped": false,
+      "last_id": 2150,
+      "stop": "eos",
+      "codes": "315cec24bedf574df3a9c5ebc700f0a7ee77c1915b5b34772d99d63fc9cd3984",
+      "waveform": "13f809300d5287138f285a8c9df2b4fb1ddbf72d7c06a7b5f4902c2e6d6dd920",
+      "rng": "d5385fefddd5aef42df14be1afee5e6af733f20eb185c3334667dcd91ff7cbf2",
+      "outer_graph": 0,
+      "residual_graph": 53
+    },
+    {
+      "mode": "segmented",
+      "ms": 4466.123794030864,
+      "frames": 53,
+      "samples": 101760,
+      "rate": 24000,
+      "capped": false,
+      "last_id": 2150,
+      "stop": "eos",
+      "codes": "315cec24bedf574df3a9c5ebc700f0a7ee77c1915b5b34772d99d63fc9cd3984",
+      "waveform": "13f809300d5287138f285a8c9df2b4fb1ddbf72d7c06a7b5f4902c2e6d6dd920",
+      "rng": "d5385fefddd5aef42df14be1afee5e6af733f20eb185c3334667dcd91ff7cbf2",
+      "outer_graph": 53,
+      "residual_graph": 53
+    }
+  ]
+}

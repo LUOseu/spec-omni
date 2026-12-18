@@ -1,0 +1,1185 @@
+{
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 3090",
+  "model": "0b6",
+  "cuda": "12.8",
+  "prompts": [
+    [
+      "English",
+      "Ryan",
+      "The last train leaves at nine."
+    ],
+    [
+      "Chinese",
+      "Vivian",
+      "窗外下雨了，别忘了带伞。"
+    ]
+  ],
+  "limit": 48,
+  "runs": {
+    "upstream": {
+      "rows": [
+        {
+          "ms": 4052.070173958782,
+          "frames": 42,
+          "samples": 80640,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "39dcb3d3b83db1f4ca4f66cd4f0f5d87a900cb87c583645af9b81425c5df1179",
+          "waveform": "d8d4508763f620d9e7354b7805a30a0001aab360dbcbfae94c72cb5a67d23fc8",
+          "rng": "81c385b0885970fbfb95d679e2a4b831f0c6b7aec1ac56bf82a4b4f191ad3f06",
+          "prompt": 0,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 4148.972731956746,
+          "frames": 43,
+          "samples": 82560,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "fe224a84204dbea0ff8b12556034db366d926a5a81d1ad0735bda76d05d0cf2d",
+          "waveform": "4fd4f124d0e511a06c2a1a3fbb4c81f75d0ac30efcbdb70c811e15783f6ae313",
+          "rng": "01a544602ad70c05eeeef887a6b0a9fbc40239177da0bc569146a1bccfc33d16",
+          "prompt": 1,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 3469.1314130323008,
+          "frames": 35,
+          "samples": 67200,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "9bb7a7e886f5de8fdeb28162dd23aa6e314258d9f1d8c394c6518639b647d945",
+          "waveform": "92140ea8b3e8a57ff21596d52fee659fb6587b76085e2dc9d0f5397bb191028b",
+          "rng": "0800b68f65d79d09ae2ddfdd8afbce07a7891ff5f76db9f37f4da4a722aee99d",
+          "prompt": 0,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 4479.043029015884,
+          "frames": 44,
+          "samples": 84480,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "34f182fd3c5f74b256fba617958e5c5f13c550b92085e7722b8158e44e76f789",
+          "waveform": "8522813da428ba2705db77b597895c7c46c522d893c85430b50c51ffefc1a3c7",
+          "rng": "dfb1b14ef5de8478e7d9e26ae4fd739ccf4b6062866757c840c0dcba796cb596",
+          "prompt": 1,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 3259.4095150125213,
+          "frames": 35,
+          "samples": 67200,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "42dbffccf36f93e40db0d23014a2a29e2edbea0fb019bb98e39af2bfa7cf9a6d",
+          "waveform": "1fada382f4d072800d5f3584e0b788173f1abf8bfadc95a3ca5206cfe187740c",
+          "rng": "1a346e3e5f2a776d22b4a37bea34797bc59315d5ff54c695f203eaac1f47a125",
+          "prompt": 0,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 3882.2448819992132,
+          "frames": 41,
+          "samples": 78720,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "4d2061183a7ac3ca8d50e27286d80703530ed683ae39c313ce2ee021e16dd9d8",
+          "waveform": "dffa291a1e2da15a52d7e57f45b98603c690f350bc84b02e44da0faeb189f891",
+          "rng": "e18da3e6152ba020bc8cefb3146eb274e6df5cc56e977d3ca069065707a77dc0",
+          "prompt": 1,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 3978.7248370121233,
+          "frames": 40,
+          "samples": 76800,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "444de288b32cdae851675d71fbb253021cfb65a91dab2a082703500170e4e882",
+          "waveform": "de96d9a9fd0e340781c9810a28078ca97fec1ef29397258d7b579aeb3569219c",
+          "rng": "f1dbafcebe5464b68c176b5058315f783a85e8b8a70dbbd517c1ec3d7798b71d",
+          "prompt": 0,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 3806.921584997326,
+          "frames": 39,
+          "samples": 74880,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "b74223de4b7da4917d5181f8170bfab2232a61ab1095fbf5dbe6ed5c2c75ead2",
+          "waveform": "6b41e2048ef931b5b1653b2831129de488fdc05620b40dd63b6f8ef541e219ab",
+          "rng": "8e5131237c2df9c7d6a63f16f8dd46016907f5725de276a8803201c562d8a352",
+          "prompt": 1,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 4641.440959996544,
+          "frames": 48,
+          "samples": 92160,
+          "rate": 24000,
+          "capped": true,
+          "last_id": 1687,
+          "stop": "limit",
+          "codes": "b2be7c741b8d2aef239d989b9d7bd7752f5451fa6c20d2e7ca168f84fbc897b9",
+          "waveform": "b6a01b8047ad8a8979f37318c30ec4bc3d3b8827ea6d8839068d8d7fd35de5e9",
+          "rng": "f3f879e6bcd07b8d4e6a9d9dd945f4d84f90a866998716be38ed5f93e04c4126",
+          "prompt": 0,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 4416.395812993869,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "fc39cbcc2d6a142093f7848e79ce9b54ed1b284f2de5f0768fdc3cf4be00207f",
+          "waveform": "bead6c15b36d28f3fbcf5e1036c05f5118aa87b951c788970c9840b399cf2d00",
+          "rng": "cf3d93a5f11b7c67a8900cb3bc6ff86360f662a560dcbe896a5dd6b1a286bfb0",
+          "prompt": 1,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 4486.303153040353,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "422ec8212831331792cb4b90de1a255b1882a52ef6827186e3e5edc05ca4a911",
+          "waveform": "2c0600e0765c8dc3cad36a9db8d9427d6a6da16313f68e24cb4974a4f29528fe",
+          "rng": "67e189e8b85fa66b7704592a61a59c6192ab938a32da935072c412662964c925",
+          "prompt": 0,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        },
+        {
+          "ms": 4887.561125971843,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "c2fff72ceb5359fb175bbe3d62c43070269837a1e0abcf9ce033465afc32fef5",
+          "waveform": "0a3faa23ba8e6295694bca11cdc554d9b7bd0e47b00415d693fc314735cb39da",
+          "rng": "67e189e8b85fa66b7704592a61a59c6192ab938a32da935072c412662964c925",
+          "prompt": 1,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 0,
+          "outer_steps": 0
+        }
+      ],
+      "setup": [
+        {
+          "ms": 1104.065498977434,
+          "captures": 0
+        },
+        {
+          "ms": 440.1251919916831,
+          "captures": 0
+        },
+        {
+          "ms": 417.6600549835712,
+          "captures": 0
+        },
+        {
+          "ms": 444.3787760101259,
+          "captures": 0
+        },
+        {
+          "ms": 436.27942103194073,
+          "captures": 0
+        },
+        {
+          "ms": 440.53845800226554,
+          "captures": 0
+        }
+      ]
+    },
+    "residual": {
+      "rows": [
+        {
+          "ms": 1583.1419480382465,
+          "frames": 42,
+          "samples": 80640,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "39dcb3d3b83db1f4ca4f66cd4f0f5d87a900cb87c583645af9b81425c5df1179",
+          "waveform": "d8d4508763f620d9e7354b7805a30a0001aab360dbcbfae94c72cb5a67d23fc8",
+          "rng": "81c385b0885970fbfb95d679e2a4b831f0c6b7aec1ac56bf82a4b4f191ad3f06",
+          "prompt": 0,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 42,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1597.4695039913058,
+          "frames": 43,
+          "samples": 82560,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "fe224a84204dbea0ff8b12556034db366d926a5a81d1ad0735bda76d05d0cf2d",
+          "waveform": "4fd4f124d0e511a06c2a1a3fbb4c81f75d0ac30efcbdb70c811e15783f6ae313",
+          "rng": "01a544602ad70c05eeeef887a6b0a9fbc40239177da0bc569146a1bccfc33d16",
+          "prompt": 1,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 43,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1332.7216899488121,
+          "frames": 35,
+          "samples": 67200,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "9bb7a7e886f5de8fdeb28162dd23aa6e314258d9f1d8c394c6518639b647d945",
+          "waveform": "92140ea8b3e8a57ff21596d52fee659fb6587b76085e2dc9d0f5397bb191028b",
+          "rng": "0800b68f65d79d09ae2ddfdd8afbce07a7891ff5f76db9f37f4da4a722aee99d",
+          "prompt": 0,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 35,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1659.9894269602373,
+          "frames": 44,
+          "samples": 84480,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "34f182fd3c5f74b256fba617958e5c5f13c550b92085e7722b8158e44e76f789",
+          "waveform": "8522813da428ba2705db77b597895c7c46c522d893c85430b50c51ffefc1a3c7",
+          "rng": "dfb1b14ef5de8478e7d9e26ae4fd739ccf4b6062866757c840c0dcba796cb596",
+          "prompt": 1,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 44,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1289.3199910176918,
+          "frames": 35,
+          "samples": 67200,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "42dbffccf36f93e40db0d23014a2a29e2edbea0fb019bb98e39af2bfa7cf9a6d",
+          "waveform": "1fada382f4d072800d5f3584e0b788173f1abf8bfadc95a3ca5206cfe187740c",
+          "rng": "1a346e3e5f2a776d22b4a37bea34797bc59315d5ff54c695f203eaac1f47a125",
+          "prompt": 0,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 35,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1509.866904001683,
+          "frames": 41,
+          "samples": 78720,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "4d2061183a7ac3ca8d50e27286d80703530ed683ae39c313ce2ee021e16dd9d8",
+          "waveform": "dffa291a1e2da15a52d7e57f45b98603c690f350bc84b02e44da0faeb189f891",
+          "rng": "e18da3e6152ba020bc8cefb3146eb274e6df5cc56e977d3ca069065707a77dc0",
+          "prompt": 1,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 41,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1506.5700780251063,
+          "frames": 40,
+          "samples": 76800,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "444de288b32cdae851675d71fbb253021cfb65a91dab2a082703500170e4e882",
+          "waveform": "de96d9a9fd0e340781c9810a28078ca97fec1ef29397258d7b579aeb3569219c",
+          "rng": "f1dbafcebe5464b68c176b5058315f783a85e8b8a70dbbd517c1ec3d7798b71d",
+          "prompt": 0,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 40,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1460.488234006334,
+          "frames": 39,
+          "samples": 74880,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "b74223de4b7da4917d5181f8170bfab2232a61ab1095fbf5dbe6ed5c2c75ead2",
+          "waveform": "6b41e2048ef931b5b1653b2831129de488fdc05620b40dd63b6f8ef541e219ab",
+          "rng": "8e5131237c2df9c7d6a63f16f8dd46016907f5725de276a8803201c562d8a352",
+          "prompt": 1,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 39,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 4077.0065669785254,
+          "frames": 48,
+          "samples": 92160,
+          "rate": 24000,
+          "capped": true,
+          "last_id": 1687,
+          "stop": "limit",
+          "codes": "b2be7c741b8d2aef239d989b9d7bd7752f5451fa6c20d2e7ca168f84fbc897b9",
+          "waveform": "b6a01b8047ad8a8979f37318c30ec4bc3d3b8827ea6d8839068d8d7fd35de5e9",
+          "rng": "f3f879e6bcd07b8d4e6a9d9dd945f4d84f90a866998716be38ed5f93e04c4126",
+          "prompt": 0,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 48,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1696.1686040158384,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "fc39cbcc2d6a142093f7848e79ce9b54ed1b284f2de5f0768fdc3cf4be00207f",
+          "waveform": "bead6c15b36d28f3fbcf5e1036c05f5118aa87b951c788970c9840b399cf2d00",
+          "rng": "cf3d93a5f11b7c67a8900cb3bc6ff86360f662a560dcbe896a5dd6b1a286bfb0",
+          "prompt": 1,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 46,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1732.0414030109532,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "422ec8212831331792cb4b90de1a255b1882a52ef6827186e3e5edc05ca4a911",
+          "waveform": "2c0600e0765c8dc3cad36a9db8d9427d6a6da16313f68e24cb4974a4f29528fe",
+          "rng": "67e189e8b85fa66b7704592a61a59c6192ab938a32da935072c412662964c925",
+          "prompt": 0,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 46,
+          "outer_steps": 0,
+          "match": true
+        },
+        {
+          "ms": 1734.8380280309357,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "c2fff72ceb5359fb175bbe3d62c43070269837a1e0abcf9ce033465afc32fef5",
+          "waveform": "0a3faa23ba8e6295694bca11cdc554d9b7bd0e47b00415d693fc314735cb39da",
+          "rng": "67e189e8b85fa66b7704592a61a59c6192ab938a32da935072c412662964c925",
+          "prompt": 1,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 46,
+          "outer_steps": 0,
+          "match": true
+        }
+      ],
+      "setup": [
+        {
+          "ms": 1860.9036119887605,
+          "captures": 1
+        },
+        {
+          "ms": 610.7620460097678,
+          "captures": 2
+        },
+        {
+          "ms": 586.537508002948,
+          "captures": 3
+        },
+        {
+          "ms": 581.8000889848918,
+          "captures": 4
+        },
+        {
+          "ms": 574.0152039797977,
+          "captures": 5
+        },
+        {
+          "ms": 196.24274602392688,
+          "captures": 5
+        }
+      ]
+    },
+    "segmented": {
+      "rows": [
+        {
+          "ms": 798.5365830245428,
+          "frames": 42,
+          "samples": 80640,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "39dcb3d3b83db1f4ca4f66cd4f0f5d87a900cb87c583645af9b81425c5df1179",
+          "waveform": "d8d4508763f620d9e7354b7805a30a0001aab360dbcbfae94c72cb5a67d23fc8",
+          "rng": "81c385b0885970fbfb95d679e2a4b831f0c6b7aec1ac56bf82a4b4f191ad3f06",
+          "prompt": 0,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 42,
+          "outer_steps": 42,
+          "match": true
+        },
+        {
+          "ms": 806.4181579975411,
+          "frames": 43,
+          "samples": 82560,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "fe224a84204dbea0ff8b12556034db366d926a5a81d1ad0735bda76d05d0cf2d",
+          "waveform": "4fd4f124d0e511a06c2a1a3fbb4c81f75d0ac30efcbdb70c811e15783f6ae313",
+          "rng": "01a544602ad70c05eeeef887a6b0a9fbc40239177da0bc569146a1bccfc33d16",
+          "prompt": 1,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 43,
+          "outer_steps": 43,
+          "match": true
+        },
+        {
+          "ms": 686.3217549980618,
+          "frames": 35,
+          "samples": 67200,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "9bb7a7e886f5de8fdeb28162dd23aa6e314258d9f1d8c394c6518639b647d945",
+          "waveform": "92140ea8b3e8a57ff21596d52fee659fb6587b76085e2dc9d0f5397bb191028b",
+          "rng": "0800b68f65d79d09ae2ddfdd8afbce07a7891ff5f76db9f37f4da4a722aee99d",
+          "prompt": 0,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 35,
+          "outer_steps": 35,
+          "match": true
+        },
+        {
+          "ms": 858.5667190491222,
+          "frames": 44,
+          "samples": 84480,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "34f182fd3c5f74b256fba617958e5c5f13c550b92085e7722b8158e44e76f789",
+          "waveform": "8522813da428ba2705db77b597895c7c46c522d893c85430b50c51ffefc1a3c7",
+          "rng": "dfb1b14ef5de8478e7d9e26ae4fd739ccf4b6062866757c840c0dcba796cb596",
+          "prompt": 1,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 44,
+          "outer_steps": 44,
+          "match": true
+        },
+        {
+          "ms": 653.791438031476,
+          "frames": 35,
+          "samples": 67200,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "42dbffccf36f93e40db0d23014a2a29e2edbea0fb019bb98e39af2bfa7cf9a6d",
+          "waveform": "1fada382f4d072800d5f3584e0b788173f1abf8bfadc95a3ca5206cfe187740c",
+          "rng": "1a346e3e5f2a776d22b4a37bea34797bc59315d5ff54c695f203eaac1f47a125",
+          "prompt": 0,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 35,
+          "outer_steps": 35,
+          "match": true
+        },
+        {
+          "ms": 2413.4346669889055,
+          "frames": 41,
+          "samples": 78720,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "4d2061183a7ac3ca8d50e27286d80703530ed683ae39c313ce2ee021e16dd9d8",
+          "waveform": "dffa291a1e2da15a52d7e57f45b98603c690f350bc84b02e44da0faeb189f891",
+          "rng": "e18da3e6152ba020bc8cefb3146eb274e6df5cc56e977d3ca069065707a77dc0",
+          "prompt": 1,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 41,
+          "outer_steps": 41,
+          "match": true
+        },
+        {
+          "ms": 774.3656060192734,
+          "frames": 40,
+          "samples": 76800,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "444de288b32cdae851675d71fbb253021cfb65a91dab2a082703500170e4e882",
+          "waveform": "de96d9a9fd0e340781c9810a28078ca97fec1ef29397258d7b579aeb3569219c",
+          "rng": "f1dbafcebe5464b68c176b5058315f783a85e8b8a70dbbd517c1ec3d7798b71d",
+          "prompt": 0,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 40,
+          "outer_steps": 40,
+          "match": true
+        },
+        {
+          "ms": 749.5307839708403,
+          "frames": 39,
+          "samples": 74880,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "b74223de4b7da4917d5181f8170bfab2232a61ab1095fbf5dbe6ed5c2c75ead2",
+          "waveform": "6b41e2048ef931b5b1653b2831129de488fdc05620b40dd63b6f8ef541e219ab",
+          "rng": "8e5131237c2df9c7d6a63f16f8dd46016907f5725de276a8803201c562d8a352",
+          "prompt": 1,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 39,
+          "outer_steps": 39,
+          "match": true
+        },
+        {
+          "ms": 3019.6253700414672,
+          "frames": 48,
+          "samples": 92160,
+          "rate": 24000,
+          "capped": true,
+          "last_id": 1687,
+          "stop": "limit",
+          "codes": "b2be7c741b8d2aef239d989b9d7bd7752f5451fa6c20d2e7ca168f84fbc897b9",
+          "waveform": "b6a01b8047ad8a8979f37318c30ec4bc3d3b8827ea6d8839068d8d7fd35de5e9",
+          "rng": "f3f879e6bcd07b8d4e6a9d9dd945f4d84f90a866998716be38ed5f93e04c4126",
+          "prompt": 0,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 48,
+          "outer_steps": 48,
+          "match": true
+        },
+        {
+          "ms": 857.5927999918349,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "fc39cbcc2d6a142093f7848e79ce9b54ed1b284f2de5f0768fdc3cf4be00207f",
+          "waveform": "bead6c15b36d28f3fbcf5e1036c05f5118aa87b951c788970c9840b399cf2d00",
+          "rng": "cf3d93a5f11b7c67a8900cb3bc6ff86360f662a560dcbe896a5dd6b1a286bfb0",
+          "prompt": 1,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 46,
+          "outer_steps": 46,
+          "match": true
+        },
+        {
+          "ms": 894.2725969827734,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "422ec8212831331792cb4b90de1a255b1882a52ef6827186e3e5edc05ca4a911",
+          "waveform": "2c0600e0765c8dc3cad36a9db8d9427d6a6da16313f68e24cb4974a4f29528fe",
+          "rng": "67e189e8b85fa66b7704592a61a59c6192ab938a32da935072c412662964c925",
+          "prompt": 0,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 46,
+          "outer_steps": 46,
+          "match": true
+        },
+        {
+          "ms": 894.7525250259787,
+          "frames": 46,
+          "samples": 88320,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "c2fff72ceb5359fb175bbe3d62c43070269837a1e0abcf9ce033465afc32fef5",
+          "waveform": "0a3faa23ba8e6295694bca11cdc554d9b7bd0e47b00415d693fc314735cb39da",
+          "rng": "67e189e8b85fa66b7704592a61a59c6192ab938a32da935072c412662964c925",
+          "prompt": 1,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 46,
+          "outer_steps": 46,
+          "match": true
+        }
+      ],
+      "setup": [
+        {
+          "ms": 3933.0580619862303,
+          "captures": 1
+        },
+        {
+          "ms": 527.0894910208881,
+          "captures": 2
+        },
+        {
+          "ms": 503.2759539899416,
+          "captures": 3
+        },
+        {
+          "ms": 517.4349109875038,
+          "captures": 4
+        },
+        {
+          "ms": 514.1749270260334,
+          "captures": 5
+        },
+        {
+          "ms": 125.18417200772092,
+          "captures": 5
+        }
+      ]
+    },
+    "static": {
+      "rows": [
+        {
+          "ms": 827.6381479809061,
+          "frames": 44,
+          "samples": 84480,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "ce37e1395a1b456290ef0b3ec4d8f37d2be97efcc82663b2b2ddc62a17fb2ff6",
+          "waveform": "a9f370f8cfa74400a4804c9c5450e6e616342d6e5dfb9eb34b09f191f46d5fca",
+          "rng": "4732cf16aa5df88e30308784417add69fde70aea28161f999c823c4ae314592b",
+          "prompt": 0,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 44,
+          "outer_steps": 44,
+          "match": false
+        },
+        {
+          "ms": 874.6533379890025,
+          "frames": 45,
+          "samples": 86400,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "1217313ecdd9da27b1e791e7b74cec9164686f78f682be658ba5188b685c909b",
+          "waveform": "55d55078134167279997e481252595c4e648e7c1c09f94983252a0d724803527",
+          "rng": "983155d9f13bcd58c8044dd70379e2198ba55073170a3625909b6fc2f657fa0a",
+          "prompt": 1,
+          "seed": 0,
+          "settings": [
+            0.9,
+            50,
+            1.0
+          ],
+          "replays": 45,
+          "outer_steps": 45,
+          "match": false
+        },
+        {
+          "ms": 855.4558479809202,
+          "frames": 44,
+          "samples": 84480,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "be61b3a5ab77c989b83818d0f0b92c969b3b1fc8eadcaf4723e0d82d0fb0901e",
+          "waveform": "4c5dab3ae4a38e7580002bc5e3a8fab2c8d220ba09acbf4ed5f76a63441afa1f",
+          "rng": "dfb1b14ef5de8478e7d9e26ae4fd739ccf4b6062866757c840c0dcba796cb596",
+          "prompt": 0,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 44,
+          "outer_steps": 44,
+          "match": false
+        },
+        {
+          "ms": 781.9043839699589,
+          "frames": 40,
+          "samples": 76800,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "bbe214946dd3133c0bff56355d545d7dfc35655a502a83b58e480adc700685e2",
+          "waveform": "e6a3f0c38f7591effbf6a66b78c6969ba76a20de5e4b7a4db272d71b474b24f6",
+          "rng": "5f22cd9268abc290a4b3a25da4bcc1c109f1a9101b477c3c1a3c5547a0aa9427",
+          "prompt": 1,
+          "seed": 1,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 40,
+          "outer_steps": 40,
+          "match": false
+        },
+        {
+          "ms": 647.7907240041532,
+          "frames": 35,
+          "samples": 67200,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "04c90a868a01e5a8433ac899581a8d3c1bc842fee695e07059bf367ab383c9af",
+          "waveform": "72f58e55653dc700ebb2e09cf940f9ea85eea8f42ca465d7a1c41890e74e5aa2",
+          "rng": "1a346e3e5f2a776d22b4a37bea34797bc59315d5ff54c695f203eaac1f47a125",
+          "prompt": 0,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 35,
+          "outer_steps": 35,
+          "match": false
+        },
+        {
+          "ms": 819.2444530432113,
+          "frames": 45,
+          "samples": 86400,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "6634ca5da850ef604145072952e90f91662f54f6f35007e1d7db9ccc53ee12e6",
+          "waveform": "80ecd8dc461c488db173b90a842f2a5fe994cc456133523830c7686f31b205b4",
+          "rng": "4a8b2d01c167eeca6d5a2683518be995ea2f20484177c2b0582c06bb39a17958",
+          "prompt": 1,
+          "seed": 2,
+          "settings": [
+            1.0,
+            0,
+            1.0
+          ],
+          "replays": 45,
+          "outer_steps": 45,
+          "match": false
+        },
+        {
+          "ms": 866.6045399731956,
+          "frames": 44,
+          "samples": 84480,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "aab3ac84f122bd88ade4812d65c456dc2dbbd0ed5c44dbb4299f93e0039b7a5b",
+          "waveform": "12489eac33ef8f7174a68fb9c5f0787367b0581eac26214db9db7dea7085bca7",
+          "rng": "397dcb7a4ef1eefe155648e81194b83baf69af11cb2a298b81e0f2ec2a90dd87",
+          "prompt": 0,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 44,
+          "outer_steps": 44,
+          "match": false
+        },
+        {
+          "ms": 835.158265021164,
+          "frames": 44,
+          "samples": 84480,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "fc6b653d2f841a5f0591e0af207e81f5329022d33a1196ee8b536bc0cd49c756",
+          "waveform": "bd4efa3c7acdd96e8e4cee77a91a21ce5996ee295f442aef7987ef8f339780fc",
+          "rng": "397dcb7a4ef1eefe155648e81194b83baf69af11cb2a298b81e0f2ec2a90dd87",
+          "prompt": 1,
+          "seed": 3,
+          "settings": [
+            1.15,
+            0,
+            0.92
+          ],
+          "replays": 44,
+          "outer_steps": 44,
+          "match": false
+        },
+        {
+          "ms": 766.5287819691002,
+          "frames": 41,
+          "samples": 78720,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "efcc2f6a28e46cc2f0e43e3b971a66d11fc65e37b118d85c36ab59386134c929",
+          "waveform": "0dec1e19cb791c5a75017199515db5252cd6f4386f8986400eb09682978619e3",
+          "rng": "8102ac4a9864c0a62544f95133c411a2bb0e2adfe8f2608d28af13008be989b1",
+          "prompt": 0,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 41,
+          "outer_steps": 41,
+          "match": false
+        },
+        {
+          "ms": 889.6016249782406,
+          "frames": 48,
+          "samples": 92160,
+          "rate": 24000,
+          "capped": true,
+          "last_id": 609,
+          "stop": "limit",
+          "codes": "98ab7b5f8db501b05435c6a0c923b72f81b11e4f5b94451da53f4151ecaa500d",
+          "waveform": "f4e34cb6908575f2f2a61d78e25822ef604db2508b265e9c7ea667fc53063fd0",
+          "rng": "f3f879e6bcd07b8d4e6a9d9dd945f4d84f90a866998716be38ed5f93e04c4126",
+          "prompt": 1,
+          "seed": 4,
+          "settings": [
+            0.5,
+            1,
+            1.0
+          ],
+          "replays": 48,
+          "outer_steps": 48,
+          "match": false
+        },
+        {
+          "ms": 929.0319830179214,
+          "frames": 48,
+          "samples": 92160,
+          "rate": 24000,
+          "capped": true,
+          "last_id": 2,
+          "stop": "limit",
+          "codes": "89e28c5255e814a04c19f61e4a1452897e2ef0fc5d7d2d4afdbc4381c52bfb1a",
+          "waveform": "292a71053f0342ecca9d9e2030c0e7ffeae75855196da1cc515cb7e0625b9437",
+          "rng": "804d83fc18584618f0e0aa05f87c02f158abace5876c709a158d506657b7fbb9",
+          "prompt": 0,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 48,
+          "outer_steps": 48,
+          "match": false
+        },
+        {
+          "ms": 837.6497120480053,
+          "frames": 43,
+          "samples": 82560,
+          "rate": 24000,
+          "capped": false,
+          "last_id": 2150,
+          "stop": "eos",
+          "codes": "55a89b08d6de3959e9105e974c6e486a20f4c29fa9b68862393799f14e61bfe3",
+          "waveform": "4ebcc18969be488f7ec7a15c8cb9d100798a83b4134510db8c7e974181ebef4d",
+          "rng": "d4275ec05ae2a1dd3df0834b8f648495e649d0bf294471bea15d5ac67bcfefbf",
+          "prompt": 1,
+          "seed": 5,
+          "settings": [
+            0.7,
+            20,
+            0.85
+          ],
+          "replays": 43,
+          "outer_steps": 43,
+          "match": false
+        }
+      ],
+      "setup": [
+        {
+          "ms": 753.8169040344656,
+          "captures": 1
+        },
+        {
+          "ms": 503.74992203433067,
+          "captures": 2
+        },
+        {
+          "ms": 486.1379989888519,
+          "captures": 3
+        },
+        {
+          "ms": 2614.3413779791445,
+          "captures": 4
+        },
+        {
+          "ms": 491.6863410035148,
+          "captures": 5
+        },
+        {
+          "ms": 124.03336900752038,
+          "captures": 5
+        }
+      ]
+    }
+  }
+}

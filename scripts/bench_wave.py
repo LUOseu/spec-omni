@@ -18,7 +18,7 @@ def digest(buf):
     return hashlib.sha256(buf).hexdigest()
 
 
-def synthesize(engine, prompt, seed, limit):
+def synthesize(engine, prompt, seed, limit, settings=(0.9, 50, 1.0)):
     torch.manual_seed(seed)
     language, speaker, text = prompt
     frames = []
@@ -52,9 +52,9 @@ def synthesize(engine, prompt, seed, limit):
             temperature=0.9,
             repetition_penalty=1.05,
             subtalker_dosample=True,
-            subtalker_temperature=0.9,
-            subtalker_top_k=50,
-            subtalker_top_p=1.0,
+            subtalker_temperature=settings[0],
+            subtalker_top_k=settings[1],
+            subtalker_top_p=settings[2],
             max_new_tokens=limit + 1,
         )
         torch.cuda.synchronize()

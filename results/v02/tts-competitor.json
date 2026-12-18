@@ -1,0 +1,396 @@
+{
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 3090",
+  "versions": {
+    "qwen-tts-hf": "0.1.1.post1",
+    "faster-qwen3-tts": "0.5.4",
+    "transformers": "5.15.1"
+  },
+  "rows": [
+    {
+      "prompt": [
+        "English",
+        "Ryan",
+        "The last train leaves at nine."
+      ],
+      "seed": 0,
+      "ms": 1187.6864989753813,
+      "samples": 97920,
+      "rate": 24000,
+      "frames": 51,
+      "capped": false,
+      "codes": "23b077da0f0de95dc90377232e1bd4e5dd4caf1e1d9f3cd5585202a28f6e40e3",
+      "waveform": "740ef07cab4f7b32f5f6b86ca0a3bce5aea8baaacbeaf67d35e5750cb63ddb8d",
+      "rng": "efa74d9058455de407366d89920c57241b53bc3192774dcbf832c828eb3ccacd"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "窗外下雨了，别忘了带伞。"
+      ],
+      "seed": 0,
+      "ms": 971.4486440061592,
+      "samples": 78720,
+      "rate": 24000,
+      "frames": 41,
+      "capped": false,
+      "codes": "98f878a301a22a6205b193d6134ba8c0decfb63a8b0df681fdd115073772f16c",
+      "waveform": "b5dc5b1047ec223a2327202f878c760c4737377564cae57ff2aee68c9fd3c83d",
+      "rng": "b6548d4394ebfe543618975f40d3299da7471c5eb2170f27cddc0672513c3dfa"
+    },
+    {
+      "prompt": [
+        "English",
+        "Aiden",
+        "Wait, did you say fifteen or fifty?"
+      ],
+      "seed": 0,
+      "ms": 800.2989449887536,
+      "samples": 63360,
+      "rate": 24000,
+      "frames": 33,
+      "capped": false,
+      "codes": "1d02c549b8546faf7706ae9822f9a97ca5a7e8a575fa53b56e123e6ef4253d54",
+      "waveform": "f86ad0e30e0802fcdf7bb8b014a07ac27a2147ffe1ef00d99e0c05d6ba2ce77a",
+      "rng": "8f18972c92dc73b794975d8e5c56d0996f4c5a4a2f970b90ac992904ee02326e"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "红灯停，绿灯行。"
+      ],
+      "seed": 0,
+      "ms": 648.9085909561254,
+      "samples": 49920,
+      "rate": 24000,
+      "frames": 26,
+      "capped": false,
+      "codes": "335f5034d9863560c6fc2fcc7629fa2a23077cf4789f9f44606e5ba4cb84c28f",
+      "waveform": "9d87aa55c000ca264a4d34be62212e7f63932a991f26b3ca53ad6bb6bba339de",
+      "rng": "cba40ea782b26c720ce147efd8eaa72f0b4b2b81c007926425c701b74873c47e"
+    },
+    {
+      "prompt": [
+        "English",
+        "Ryan",
+        "I counted three, two, one, and then we jumped."
+      ],
+      "seed": 0,
+      "ms": 1732.0566429989412,
+      "samples": 145920,
+      "rate": 24000,
+      "frames": 76,
+      "capped": false,
+      "codes": "325857cd4526cb64616ad9696923d582a9529775c193f07addf5f2fbf79bba88",
+      "waveform": "e220b4d916d86025f05f87a4f0b3193999e3d941028ec89b1be83daefd2f70c0",
+      "rng": "0c06c23652568e62a75a5d5a3c01d6044abae30bd9f30cf55ec0389659fd2e43"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "明天上午十点半开会。"
+      ],
+      "seed": 0,
+      "ms": 768.2466999976896,
+      "samples": 63360,
+      "rate": 24000,
+      "frames": 33,
+      "capped": false,
+      "codes": "d19a4c5f8b047650e4b56b4f6813a075e6db97e932353f5892452d03829ddf3a",
+      "waveform": "189d190a672cb671b498d49732cc1ab3a48f40c3e6501503ed9bfc321d3835e1",
+      "rng": "8f18972c92dc73b794975d8e5c56d0996f4c5a4a2f970b90ac992904ee02326e"
+    },
+    {
+      "prompt": [
+        "English",
+        "Aiden",
+        "A quiet river runs behind the school."
+      ],
+      "seed": 0,
+      "ms": 817.242757009808,
+      "samples": 65280,
+      "rate": 24000,
+      "frames": 34,
+      "capped": false,
+      "codes": "57620ddd8cd341eeef2770ef35c669e8393ff7d27e3c6d98577f5c52ee0f6bf2",
+      "waveform": "d48451587bbb28dcef39ab230a5625fdb512d7a23178a5f3d964e3d6717dcf98",
+      "rng": "730b9577a645037cf098a66ae0e403d769d2623f558fd5521452d25e5e008824"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "你能再慢一点说吗？"
+      ],
+      "seed": 0,
+      "ms": 601.8481499631889,
+      "samples": 46080,
+      "rate": 24000,
+      "frames": 24,
+      "capped": false,
+      "codes": "5f0469d95c5a3c65d73205ae950082d089e1f3cd8bdc639689bdc2df4a8204a6",
+      "waveform": "a7cb81405fb10a97974de4fc4982fb795ca94b51b0c93a0981911dac0ecaafe2",
+      "rng": "02edd1a043440386f8de0dd0455535a0d4ab3fc06487a19279dedef371f6a8f3"
+    },
+    {
+      "prompt": [
+        "English",
+        "Ryan",
+        "The last train leaves at nine."
+      ],
+      "seed": 1,
+      "ms": 1055.6368190445937,
+      "samples": 86400,
+      "rate": 24000,
+      "frames": 45,
+      "capped": false,
+      "codes": "1bde9b70c5638bf2d965f6e9edc0346bbb9da6ba61602cded9e5eab690d72850",
+      "waveform": "c9e2f88e4cff12bf13666f8c5ef35155ccc66a62ecde997bb924e7740f4f5895",
+      "rng": "23f5931fc8303aa58cd6d18e4f0baf70b752568595e4b6f8e97308d8e8afc1e0"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "窗外下雨了，别忘了带伞。"
+      ],
+      "seed": 1,
+      "ms": 985.0937859737314,
+      "samples": 82560,
+      "rate": 24000,
+      "frames": 43,
+      "capped": false,
+      "codes": "69da7f107abe459b22af493cbb18ef34b46028f3a92862121e1323f7f33356bf",
+      "waveform": "51649850b64a8427f44db987c94bc80c64937293e295fb894defb2cea1c43a6c",
+      "rng": "297617df0f182504b175670f1d322e057c32f28fdf0d94ab7f4ae07816e38a62"
+    },
+    {
+      "prompt": [
+        "English",
+        "Aiden",
+        "Wait, did you say fifteen or fifty?"
+      ],
+      "seed": 1,
+      "ms": 866.362069034949,
+      "samples": 69120,
+      "rate": 24000,
+      "frames": 36,
+      "capped": false,
+      "codes": "380d8e40c676933e71f03178446cac708548eabda2532c69f24629db9a45f502",
+      "waveform": "566c0eac68a89b01d89fe735839ab23626bc0b1187a35d05d18e9bb80ed91b42",
+      "rng": "f3bbb85e7d36d22a8037084802fa6bd0347a822a8e9f27a59ce2a4cf30fad861"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "红灯停，绿灯行。"
+      ],
+      "seed": 1,
+      "ms": 840.7934210263193,
+      "samples": 69120,
+      "rate": 24000,
+      "frames": 36,
+      "capped": false,
+      "codes": "6f7ab8262287465d1f78533f9f1ebfd9d965279802b865406779a4b9d801a2bd",
+      "waveform": "ed891540bc08173f957190c95dc7197268d7e65e8035543c5d5577fe71fc2ec7",
+      "rng": "f3bbb85e7d36d22a8037084802fa6bd0347a822a8e9f27a59ce2a4cf30fad861"
+    },
+    {
+      "prompt": [
+        "English",
+        "Ryan",
+        "I counted three, two, one, and then we jumped."
+      ],
+      "seed": 1,
+      "ms": 1770.6571629969403,
+      "samples": 149760,
+      "rate": 24000,
+      "frames": 78,
+      "capped": false,
+      "codes": "62cca6b37a1a0529938323dc046dab50578e172cf6efb58b0d1249003f421dff",
+      "waveform": "15ea4402217bbef6116ba875d35850ca10afec4088f9e8301298b5d1da695f03",
+      "rng": "9d9b4808b770602283f3a8984cfe0e1b623497774bd9caa334adc8c124085064"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "明天上午十点半开会。"
+      ],
+      "seed": 1,
+      "ms": 688.420986989513,
+      "samples": 53760,
+      "rate": 24000,
+      "frames": 28,
+      "capped": false,
+      "codes": "ba700cc22aeda385f6b173f132917174487c2c1efa8e641a497d04da71430837",
+      "waveform": "3195be85bd3efc61fcafa6577834a2972a0f63a861134e42bb5419a0603bef22",
+      "rng": "084e4af9830c425b784eb6ad535fed1ada85c9ede62f839cdbc9d39d50667522"
+    },
+    {
+      "prompt": [
+        "English",
+        "Aiden",
+        "A quiet river runs behind the school."
+      ],
+      "seed": 1,
+      "ms": 756.5532469889149,
+      "samples": 59520,
+      "rate": 24000,
+      "frames": 31,
+      "capped": false,
+      "codes": "b956b5b1f8b80a399118b049fec00a46c7be6d13d3c24f6f3635bb6af67864c8",
+      "waveform": "55416b037326f5963386e74a314ffe144fb27a0c426e92ba99076205dfde1cbd",
+      "rng": "d14195d4dd8515db3d9c3244e34ba4dc7c1943089f4a652a9b7348a49132cf20"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "你能再慢一点说吗？"
+      ],
+      "seed": 1,
+      "ms": 581.4547630143352,
+      "samples": 44160,
+      "rate": 24000,
+      "frames": 23,
+      "capped": false,
+      "codes": "bc64771d15dd5b225555a4cc719fbf6aee51dc52c9d3f4dd8ac3348d8c8c6f5c",
+      "waveform": "801bc3eb2096a8052a0d6eee63d8960b548a229e524122684ff6c57ac8ecd21c",
+      "rng": "cbe696a7265b4fbed2dbfede4deb95015e18abe88b8c4685c2283a558c5df8f2"
+    },
+    {
+      "prompt": [
+        "English",
+        "Ryan",
+        "The last train leaves at nine."
+      ],
+      "seed": 2,
+      "ms": 992.4328709603287,
+      "samples": 82560,
+      "rate": 24000,
+      "frames": 43,
+      "capped": false,
+      "codes": "396ba06a94d07f8fdd11403c1c044a5a69d3464653d2da0043ef0ccf795113a6",
+      "waveform": "5438262b9493a6e69a7da4f65bc96fcad7f15d898185a9bea9239bd94ec21e14",
+      "rng": "9c9acf522f4349a6944741ff1b7e39e0cc25e88b695545ed219f2b47469044fe"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "窗外下雨了，别忘了带伞。"
+      ],
+      "seed": 2,
+      "ms": 931.5895280451514,
+      "samples": 74880,
+      "rate": 24000,
+      "frames": 39,
+      "capped": false,
+      "codes": "b470a99b0ca18eeae7275e10c6f20c74f8766e5fc21bdd82344402d41bf5eebe",
+      "waveform": "f3e2d48001d64445e651b092b07a0725b0f5f3f94a58743ade6709ed528bb225",
+      "rng": "213df343c12198f92c627a1cdb50257fa6a8d5c682657465bccce8176766f2cd"
+    },
+    {
+      "prompt": [
+        "English",
+        "Aiden",
+        "Wait, did you say fifteen or fifty?"
+      ],
+      "seed": 2,
+      "ms": 780.0102710025385,
+      "samples": 61440,
+      "rate": 24000,
+      "frames": 32,
+      "capped": false,
+      "codes": "8f673a7f3084b24e12529b5a3a3ab714dbb52c7a0a217c4f21f6f31a178ca517",
+      "waveform": "841927b7d01482441a04208ca98a9c64f1ca05456fd5491464de99a9fc8314f5",
+      "rng": "f8b5698cdcce8fbfdffbaef84884c856103a80d287bec5560daf63b4fd18718c"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "红灯停，绿灯行。"
+      ],
+      "seed": 2,
+      "ms": 727.8874840121716,
+      "samples": 59520,
+      "rate": 24000,
+      "frames": 31,
+      "capped": false,
+      "codes": "b829c2cd6ce58d5cce821084f9fc3b556359c74b41204ec3ad1d4289b11de575",
+      "waveform": "1a1bb416ccf0bc1dd31dd483432dd3f71c9197d65587f98c120f16842168fe67",
+      "rng": "c906506fead2834c7ea63422d54a7d445d4c124d9c061c0b647e6efcaa34ee0c"
+    },
+    {
+      "prompt": [
+        "English",
+        "Ryan",
+        "I counted three, two, one, and then we jumped."
+      ],
+      "seed": 2,
+      "ms": 1497.040234040469,
+      "samples": 124800,
+      "rate": 24000,
+      "frames": 65,
+      "capped": false,
+      "codes": "bbd6c4db396b0726c1910d91718dda3f5876d16976def839346a32a20eec9385",
+      "waveform": "28f7d375079fdc6ea2d71ebd57fb73dedda0b04e8a450ac0fe824a3bd9836c1c",
+      "rng": "c40e8fdf569b4e00264db7adf9582765b006508e3ee8ed2e290061c4bdb385e8"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Vivian",
+        "明天上午十点半开会。"
+      ],
+      "seed": 2,
+      "ms": 837.9190400009975,
+      "samples": 69120,
+      "rate": 24000,
+      "frames": 36,
+      "capped": false,
+      "codes": "d16d0a9b8bba08d8f0cf9eb6933acdd17e44190196fda6cb64f539b68136265d",
+      "waveform": "d672f6cbf93478c68d724ed8d1cb92088b1b3d499e1cb84d7c6c2a6997b0bfcd",
+      "rng": "cab10a5df7e8e428cb429d293c6fdd3cb1b7120fb3bbac18b130f2f7a281c845"
+    },
+    {
+      "prompt": [
+        "English",
+        "Aiden",
+        "A quiet river runs behind the school."
+      ],
+      "seed": 2,
+      "ms": 736.6660500410944,
+      "samples": 57600,
+      "rate": 24000,
+      "frames": 30,
+      "capped": false,
+      "codes": "b9b2785f1a0205b2c17cde3ee09a1c6c94bf05d93d6612a00ae47d85c2de40a9",
+      "waveform": "724399f37a3ec8220931913e598bd71c170034ca10700d9c9253eaf585cc8b43",
+      "rng": "4eed0093edb9ee417415c12dd57c804159065820a4ae270063941c9ae8b58db0"
+    },
+    {
+      "prompt": [
+        "Chinese",
+        "Serena",
+        "你能再慢一点说吗？"
+      ],
+      "seed": 2,
+      "ms": 627.7827059966512,
+      "samples": 48000,
+      "rate": 24000,
+      "frames": 25,
+      "capped": false,
+      "codes": "8a299368928dec536f70c96d1aeea88cfa1b20ea77686d7482599ee419d991db",
+      "waveform": "1844fbade409e4292a66ae78792ad208d202252dfdcabb1de391a09f4006e1e0",
+      "rng": "514310178e59ef5762967065f7539b52eb6acf759e0c3f9d7f46c0b1a808352a"
+    }
+  ]
+}

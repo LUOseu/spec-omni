@@ -1,49 +1,7 @@
 {
-  "date": "2026-12-19",
-  "auditor": "isolated same-family reviewer",
-  "cross_family": false,
-  "overall_verdict": "warn",
-  "integrity_status": "warn",
-  "checks": {
-    "gt_provenance": {
-      "status": "pass",
-      "details": "explicit software proxies"
-    },
-    "score_normalization": {
-      "status": "pass",
-      "details": "paired measurements and raw counts"
-    },
-    "result_existence": {
-      "status": "pass",
-      "details": "24 checksums verified on follow-up; same-family read-only reviewer"
-    },
-    "dead_code": {
-      "status": "pass"
-    },
-    "scope": {
-      "status": "warn",
-      "details": "fixed small workloads, no policy utility or human labels"
-    },
-    "eval_type": [
-      "synthetic_proxy",
-      "self_supervised_proxy",
-      "simulation_only"
-    ]
-  },
-  "claims": [
-    {
-      "id": "C1",
-      "impact": "supported_on_tested_cases"
-    },
-    {
-      "id": "C2",
-      "impact": "isolated_kernel_only"
-    }
-  ],
-  "followup": {
-    "hash_integrity": "pass",
-    "repeat_eos": "pass",
-    "numeric_gate": "pass",
-    "nonfinite_guard": "regression test added after review"
-  }
+  "date":"2026-12-19","version":"0.2.0","auditor":"isolated same-family reviewer",
+  "cross_family":false,"overall_verdict":"pass","integrity_status":"pass","accelerator_replication":false,
+  "records":30,"prior_verdict":"warn",
+  "checks":{"provenance":"qualified software and analytic controls","normalization":"pass","record_existence":"pass","dead_code":"pass","scope":"limited to measured fixtures","eval_type":["synthetic_proxy","self_supervised_proxy","simulation_only"]},
+  "claims":[{"id":"speech","impact":"supported for observed pairs"},{"id":"LUT","impact":"non-rejection on tested laws only"},{"id":"Ora","impact":"no end-to-end serial parity or real-time control claim"}]
 }
