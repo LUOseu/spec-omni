@@ -593,6 +593,14 @@ two [incomplete series](audits/race-incomplete.json) had already measured
 completed answer sets and original file digests only. Never combine these
 runs across devices or select the fastest one.
 
+## Independent evidence check
+
+A [read-only review](../refine-logs/EXPERIMENT_AUDIT.md) recomputed all
+218 records and verified the CSV, dashboard and registry. The review
+retained two cautions. Some early source types and weight digests are
+retrospective. The workloads do not establish perceptual quality or
+production performance. No independent GPU replication was performed.
+
 ## Reproduction
 
 Run all offline checks on the reviewed records with Python 3.10 or later.

@@ -378,6 +378,8 @@ def main():
         "--execute", action="store_true", help="execute live jobs instead of printing them"
     )
     args = parser.parse_args()
+    if sys.version_info < (3, 10):
+        parser.error("PulseSpec requires Python 3.10 or later. Select a supported interpreter.")
     if args.config is None:
         if args.out or args.execute:
             parser.error("--out and --execute are for a live profile")

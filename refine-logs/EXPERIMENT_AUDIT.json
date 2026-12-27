@@ -1,39 +1,41 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "auditor": "gpt-5.6-luna-xhigh",
   "cross_family": true,
-  "reviewed_commit": "4fac67bbe2c520e29b8e71d4eddba652e642d1b0",
-  "tracker": "EXPERIMENT_TRACKER_20261227_211705.md",
+  "reviewed_commit": "6a72efcbb5a9ea109ca2291f1e2cb37288abaf5f",
+  "tracker": "EXPERIMENT_TRACKER_20261228_040924.md",
   "overall_verdict": "warn",
   "integrity_status": "warn",
   "accelerator_replication": false,
-  "records": 172,
+  "records": 218,
+  "python": "3.11.15",
+  "replay_exit_code": 0,
   "checks": {
     "gt_provenance": {
       "status": "warn",
-      "details": "Analytical and model-derived references labeled in prose but some original captures lack a machine-readable type."
+      "details": "Historical reference types inferred in a separate index. Some weight digests were recorded retrospectively."
     },
     "score_normalization": {
       "status": "pass",
-      "details": "Raw metrics retained. Different acceptance denominators kept separate."
+      "details": "Counts, distributions and clustered denominators retain raw evidence."
     },
     "result_existence": {
       "status": "pass",
-      "details": "172 records, 5 measured and 2 synthetic regression pairs. Expanded QA and current vLLM work still in progress at review."
+      "details": "218 records, two historical bundles, seven regression pairs, dashboard and CSV verified."
     },
     "dead_code": {
-      "status": "warn",
-      "details": "Several computed QA metrics omitted from the pilot summary. Expanded matrix not yet attached."
+      "status": "pass",
+      "details": "Coverage counters, worker status and cache namespaces exercised."
     },
     "scope": {
       "status": "warn",
-      "details": "The speech load study uses one sentence. Pilot QA uses only two recordings. Some weight hashes were absent."
+      "details": "Fixed speech input, 16 RACE test recordings, unknown fit overlap, no listening evaluation or production SLO claims."
     },
     "eval_type": [
       "real_gt",
       "synthetic_proxy",
-      "self_supervised_proxy",
-      "simulation_only"
+      "simulation_only",
+      "self_supervised_proxy"
     ]
   },
   "claims": [
@@ -43,7 +45,7 @@
     },
     {
       "id": "C2",
-      "impact": "needs qualifier for provider, precision and scope"
+      "impact": "needs qualifier for versions, inputs, precision and hardware"
     }
   ]
 }

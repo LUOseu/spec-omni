@@ -1,20 +1,22 @@
-# PulseSpec 实验完整性复核
+# PulseSpec 实验完整性复核 · 2026-12-28
 
-## 结论为 WARN
+**总体结论 WARN。** 独立审查者在 [6a72efc](https://github.com/LUOseu/spec-omni/tree/6a72efcbb5a9ea109ca2291f1e2cb37288abaf5f) 上核对了[实验计划](EXPERIMENT_PLAN_20261227_174922.md)、[执行记录](EXPERIMENT_TRACKER_20261228_040924.md)和[报告](../docs/AUDIT_REPORT.md)。指定的 GPT-5.5 不在可用列表，复核使用 GPT-5.6 Luna，xhigh，独立只读环境。此次核对原始结果和复算过程，未重新运行 GPU 采集。
 
-独立只读复核使用 GPT-5.6 Luna，推理强度 xhigh。原指定的 GPT-5.5 不在可用列表。审查范围为 [4fac67b](https://github.com/LUOseu/spec-omni/tree/4fac67bbe2c520e29b8e71d4eddba652e642d1b0) 及[当时的执行记录](EXPERIMENT_TRACKER_20261227_211705.md)。复核人员重建了离线汇总，未重新运行加速器实验。
+## 复算
 
-| 检查 | 结果 | 依据和边界 |
+审查者使用 Python 3.11.15 运行 `python -S scripts/reproduce_audit.py`，退出码为 0。218 份[原始记录](../docs/audits/SHA256SUMS)通过校验。[分批数据](../docs/audio-results.csv)、[离线交互报告](../docs/auditor.html)和回归库中的 5 组实测、2 组人工反例可复算。两份历史归档另行核对，分别覆盖 24 和 30 份记录。[前一轮审查](EXPERIMENT_AUDIT_20261227_221509.md)只覆盖更早的 172 份记录。
+
+| 检查 | 结果 | 证据及边界 |
 |---|---|---|
-| A 参照来源 | WARN | `src/pulsespec/lut.py:25-34` 和 `src/pulsespec/audit_lut.py:100-145` 使用解析分布。原始文件如 `docs/audits/hf/17.json:28-52` 缺少独立的来源分类。语音串行解码仅作软件参照。 |
-| B 指标分母 | PASS | `src/pulsespec/law.py:33-72`、`src/pulsespec/audit_lut.py:145-172`。计数和支持集可核对，各引擎草稿计数口径分开。 |
-| C 文件和数值 | PASS | `scripts/auditor_report.py:63-124` 和 `scripts/check_registry.py:49-83`。172 份记录、5 组实测反例和 2 组人工反例可复算。M1a 和 M3b 当时仍在进行。 |
-| D 指标覆盖 | WARN | `src/pulsespec/audio_bench.py:473-495` 计算了分组结果、吞吐和区间。审查版本的 `scripts/auditor_report.py:546-561` 只展示部分指标。 |
-| E 范围 | WARN | `docs/AUDIT_REPORT.md:121-177,188-247,263-306,389-425`。流式测试固定文本，开发集只有两条录音，部分记录没有权重摘要。 |
-| F 类型 | 已分类 | QA 使用数据集标签，查表和槽位表为构造目标，串行解码为同模型参照，HTTP 时间来自真实部署。未进行人工听评。 |
+| A 参照来源 | WARN | `scripts/auditor_report.py:131-219` 为原始文件建立[来源索引](../docs/audits/provenance.json)。部分历史采集未在记录内写入参照类别，分类由文件名及协议推断。[模型摘要](../docs/audits/checkpoints.json)部分来自事后检查，无法证明早期进程的内存内容。 |
+| B 计分与分母 | PASS | `src/pulsespec/law.py:33-65` 和 `src/pulsespec/audio_bench.py:409-495` 的路径检验、TV、准确率、WER 及整条录音重采样区间可核对。不同引擎保留各自的草稿分母。 |
+| C 文件与数值 | PASS | 218 份记录与摘要索引的键逐项对应。两套评测合计 19,379 次请求，包含预热和并发曲线，题目数始终单列。 |
+| D 指标执行 | PASS | 复核覆盖引擎计数器、音频轨迹、设备进程监控、请求配对和缓存命名空间。 |
+| E 覆盖面 | WARN | 语音流量来自固定文本及音色。开发样本只有两条录音。重建的 RACE 只有 16 条评测录音，无法证实与先验训练集合完全独立。未做听评、说话人相似度或生产 SLO 验收。 |
+| F 评测类型 | 已分类 | QA 使用数据集标签。查表模型使用解析目标，槽位使用构造程序。串行预测是软件参照。HTTP 响应为实际观测。没有人工标签支持音质结论。 |
 
-## 复核后的跟进
+## 对结论的影响
 
-保留原始判定。补充[按文件的来源清单](../docs/audits/provenance.json)、[权重摘要](../docs/audits/checkpoints.json)和开发集的聚类区间、每秒正确数、分组时延。事后计算的权重摘要单独标注。新运行的检查和新增记录需要另行复核。
-
-C1 只支持报告列出的合同、样本量和模型。C2 只支持指定精度、设备和输入上的观测结果。不能据此推断说话人相似度、普遍无损或生产环境的加速比。
+1. 可以报告固定契约和测试样本的判定结果。不能从统计未拒绝推出任意快速路径无损。
+2. 可以报告所测设备、精度、版本、输入和并发下的差异。不能把重复性改进解释为主观听感提高，不能将输入压缩率或前向次数换算成生产加速比。
+3. 后续采集应在测量时记录权重摘要及参照类型。保留原始文件和事后索引的区别。若要评估音色或部署时延，需要独立语音样本、听评或线上负载。设备采样有缺口的批次继续隐藏峰值。

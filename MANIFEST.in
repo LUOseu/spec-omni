@@ -14,3 +14,8 @@ recursive-include plugins/sglang/src/pulsespec_sglang *.py
 include action.yml
 include plugins/vllm-omni/README.md plugins/vllm-omni/LICENSE plugins/vllm-omni/pyproject.toml
 recursive-include plugins/vllm-omni/src/pulsespec_vllm_omni *.py
+include refine-logs/EXPERIMENT_AUDIT.md refine-logs/EXPERIMENT_AUDIT.json
+include refine-logs/EXPERIMENT_PLAN_20261227_174922.md
+include refine-logs/EXPERIMENT_TRACKER.md refine-logs/EXPERIMENT_TRACKER_20261227_*.md
+include refine-logs/EXPERIMENT_TRACKER_20261228_040924.md
+include refine-logs/EXPERIMENT_AUDIT_20261227_221509.md

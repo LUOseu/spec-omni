@@ -8,6 +8,11 @@ From the checkout use Python 3.10 or later. No installation, model or device is 
 python -S scripts/reproduce_audit.py
 ```
 
+If the system interpreter is older than 3.10, use a supported local
+environment, for example `.venv/bin/python -S scripts/reproduce_audit.py`.
+With Python 3.12 already installed through uv, another offline option is
+`uv run --offline --no-project --python 3.12 python -S scripts/reproduce_audit.py`.
+
 This checks the [paired regressions](../registry/known-regressions/),
 recomputes the [engine report](AUDIT_REPORT.md) and its dashboard, and checks
 the [per-cohort QA table](audio-results.csv) and both historical evidence bundles. A failing example passes the registry

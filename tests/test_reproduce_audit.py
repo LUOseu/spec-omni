@@ -188,3 +188,13 @@ def test_nucleus_and_hybrid_suites_run_without_a_full_stack(runner, tmp_path):
     assert jobs[0]["gpu"] is None and jobs[-1]["gpu"] == 2
     assert "scripts/bench_ssm_vllm.py" in jobs[-1]["argv"]
     assert "law" in jobs[1]["argv"]
+
+
+def test_unsupported_python_reports_minimum_before_invoking_probes(runner, monkeypatch, capsys):
+    monkeypatch.setattr(runner.sys, "version_info", (3, 9, 6))
+    monkeypatch.setattr(runner.sys, "argv", ["reproduce_audit.py"])
+    monkeypatch.setattr(runner.subprocess, "run", lambda *a, **kw: pytest.fail("launched a probe"))
+    with pytest.raises(SystemExit) as exc:
+        runner.main()
+    assert exc.value.code == 2
+    assert "Python 3.10" in capsys.readouterr().err
