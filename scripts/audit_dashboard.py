@@ -48,6 +48,8 @@ def dashboard_data():
         rvq={k: [entry["exact"] for entry in v] for k, v in report["rvq"].items()},
         cache=report["processor_cache"],
         slots=report["slot_server"],
+        vllmSlots=report["vllm_slots"],
+        vllmSampling=report["vllm_current"],
     )
 
 

@@ -121,7 +121,7 @@ def sampled(timing):
     )
 
 
-def measurement(rows, baseline, samples, *, level, method, ratio):
+def measurement(rows, baseline, samples, *, level, method, ratio, partial=False):
     """Report one homogeneous warm QA cohort and preserve paired gains and losses."""
     from .audio_bench import compare_rows, validate_rows
 
@@ -144,6 +144,12 @@ def measurement(rows, baseline, samples, *, level, method, ratio):
         for s in samples
     ):
         raise ValueError("missing or shared GPU during active requests")
+    seen = set()
+    for row in sorted(rows, key=lambda x: x["start_ms"]):
+        expected = "followup" if row["audio_id"] in seen else "first"
+        if row["phase"] != expected:
+            raise ValueError("invalid first/followup order")
+        seen.add(row["audio_id"])
     pair = compare_rows(baseline, records)
     metrics = pair["candidate"]
     usage = metrics["usage"]
@@ -165,7 +171,17 @@ def measurement(rows, baseline, samples, *, level, method, ratio):
         recovered=pair["qa_recoveries"],
         accuracy_delta_ci95=pair["accuracy_delta_ci95"],
         peak_inflight=peak(rows),
-        device_peak_mib=max(r["used_mib"] for r in samples),
+        phases={
+            key: dict(
+                requests=part["requests"],
+                cached=part["usage"]["cached_tokens"],
+                prompt=part["usage"]["prompt_tokens"],
+                ttft_ms=[round(part["ttft"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
+            )
+            for key, part in metrics["by_phase"].items()
+        },
+        timing_status="client_only" if partial else "sampled",
+        device_peak_mib=None if partial else max(r["used_mib"] for r in samples),
         ttft_ms=[round(metrics["ttft"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
         e2e_ms=[round(metrics["latency"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
         wall_s=round(metrics["wall_s"], 4),
@@ -318,14 +334,17 @@ def assess(folder, *, allow_gaps=False):
                 control = entry["baseline"]
             baseline = validate_rows(controls[control]["cohorts"][key])
             row = measurement(
-                rows, baseline, phases[key], level=level, method=method, ratio=entry["ratio"]
+                rows,
+                baseline,
+                phases[key],
+                level=level,
+                method=method,
+                ratio=entry["ratio"],
+                partial=key in stats.get("gaps_ms", {}),
             )
-            partial = key in stats.get("gaps_ms", {})
-            if partial:
-                row["device_peak_mib"] = None
-            measured["cohorts"][key] = dict(
-                baseline=control, timing_status="client_only" if partial else "sampled", **row
-            )
+            if name == "full-1" and key == "c1" and (row["changed"] or row["capped"]):
+                raise ValueError("native and full c1 controls differ")
+            measured["cohorts"][key] = dict(baseline=control, **row)
         records[name] = measured
     return dict(
         recordings=len(audio),

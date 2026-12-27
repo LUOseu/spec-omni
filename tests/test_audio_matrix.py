@@ -421,3 +421,30 @@ def test_partial_telemetry_marks_both_edges_without_accepting_missing_or_shared_
     ):
         with pytest.raises(ValueError):
             audio_matrix.device_log(bad, cohorts, allow_gaps=True)
+
+
+def test_measured_qa_keeps_repeat_cache_evidence_and_suppresses_gapped_peaks():
+    from pulsespec import audio_bench
+
+    folder = SCRIPT.parents[1] / "docs/audits/omni"
+    rows = list(audio_bench.read_run(folder / "full.jsonl").values())
+    control = audio_bench.read_run(folder / "native.jsonl")
+    samples = [dict(used_mib=42000, workers=1, foreign=0, util_pct=50)]
+    args = dict(level=1, method="full", ratio=None)
+    measured = audio_matrix.measurement(rows, control, samples, **args)
+    assert measured["timing_status"] == "sampled"
+    assert measured["phases"]["first"]["requests"] == 2
+    follow = [r for r in rows if r["phase"] == "followup"]
+    assert measured["phases"]["followup"]["cached"] == sum(r["cached_tokens"] for r in follow)
+    gapped = audio_matrix.measurement(rows, control, samples, partial=True, **args)
+    assert gapped["timing_status"] == "client_only" and gapped["device_peak_mib"] is None
+    assert gapped["ttft_ms"] == measured["ttft_ms"] and gapped["correct"] == measured["correct"]
+    with pytest.raises(ValueError):
+        audio_matrix.measurement(rows, control, [dict(samples[0], foreign=1)], partial=True, **args)
+    with pytest.raises(ValueError):
+        audio_matrix.measurement(
+            [dict(r, phase="first") for r in rows],
+            {k: dict(v, phase="first") for k, v in control.items()},
+            samples,
+            **args,
+        )

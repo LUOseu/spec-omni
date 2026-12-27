@@ -75,6 +75,22 @@ print(json.dumps(assess(Path("runs/exported-race")), indent=2))
 PY
 ```
 
+By default `assess` rejects any interval longer than 2.5 seconds between
+device samples. Supplying `allow_gaps=True` retains client observations,
+lists the intervals in `telemetry.gaps_ms` and marks affected cohorts
+`client_only`. Intervals across phase boundaries count against both phases.
+Device peaks are blank for these cohorts. Observed sharing, a missing
+required phase or invalid samples still fail validation. A gap prevents a
+claim of uninterrupted device isolation. Use these client times as
+descriptive data only.
+
+The summary separates the first request for a recording from follow-ups.
+The server reports cached **prompt** tokens, which include text. These
+counts measure reuse reported by the server, not a byte comparison of KV
+buffers. TTFT and total latency arrays always list p50, p95 and p99 in that
+order. A concurrency curve and a quality pass reuse questions. Compare
+them separately.
+
 ## Collect matched runs
 
 Set the served model name to `Qwen/Qwen3-Omni-30B-A3B-Instruct`, or supply `--model` to match your deployment. Enable `--enable-cache-report` to include prompt cache counts. The default API base is `http://127.0.0.1:30000/v1`. Set `--base-url` to override it and provide the optional bearer key in `PULSESPEC_AUDIO_API_KEY`. Each request uploads an entire WAV and its question. Use only a trusted endpoint. Responses and references remain in the local files.

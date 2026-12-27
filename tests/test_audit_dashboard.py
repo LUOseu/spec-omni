@@ -72,3 +72,14 @@ def test_script_escape_keeps_untrusted_text_as_data(renderer):
 def test_checked_in_view_is_current(renderer):
     path = ROOT / "docs/auditor.html"
     renderer.verify(path)
+
+
+def test_dashboard_shows_vllm_coverage_without_merging_sglang_counts(renderer):
+    data = renderer.dashboard_data()
+    assert data["slots"]["ngram"]["partial_rounds"] == 4
+    assert data["vllmSlots"]["ngram"]["partial_min"] == 2
+    assert data["vllmSlots"]["ngram"]["rounds"] == 24
+    assert len(data["vllmSampling"]) == 6
+    for case in data["vllmSampling"]:
+        assert case["fine"]["df"] == 63
+        assert case["projected"]["df"] == 15
