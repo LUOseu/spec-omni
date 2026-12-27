@@ -167,3 +167,20 @@ def test_omni_pilot_rejects_repeated_cohort_or_missing_requests(report):
     for bad in (rows[:-1], rows[1:], rows + rows[-1:], [dict(r, rate=48000) for r in rows]):
         with pytest.raises(ValueError):
             report.validate_stream(bad)
+
+
+def test_development_audio_uses_independent_baselines_and_observed_tokens(report):
+    rows = report.race_pilot()
+    assert len(rows) == 6
+    assert {r["budget"] for r in rows} == {25, 50}
+    assert {r["method"] for r in rows} == {"uniform", "triage", "tetris"}
+    for row in rows:
+        a1, b1, b2, a2 = row["arms"]
+        assert a1["correct"] == a2["correct"] == 5
+        assert b1["correct"] == b2["correct"]
+        assert a1["kept"] == a2["source"] == a1["source"]
+        assert b1["source"] == b2["source"] == a1["source"]
+        assert b1["kept"] == b2["kept"] < b1["source"]
+        assert all(r["peak"] == 1 and r["requests"] == 7 for r in row["arms"])
+        assert b1["correct"] == 5 - b1["lost"] + b1["recovered"]
+        assert b2["correct"] == 5 - b2["lost"] + b2["recovered"]

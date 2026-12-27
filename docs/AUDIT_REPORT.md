@@ -14,6 +14,7 @@ checkpoint. That requires an independent voice-cloning evaluation.
 - SGLang-Omni 在同一段 13 帧码本上重复 10 次，得到 10 份不同 PCM。复验上游 [#6466](https://github.com/sgl-project/sglang-omni/pull/6466) 的改动后，6 种长度的重复结果各自一致。
 - 四种引擎的查表模型检验均未拒绝各自的目标路径分布。统计结果只覆盖表中的版本和输入，不授予引擎整体无损认证。
 - 免训练残差验证在两张 NVIDIA 卡的 FP32 对照上逐帧匹配，BF16 下均发生分叉。没有据此前向次数推算速度，也没有把该路径设为默认。
+- 单张 RTX A6000 加 30 GiB CPU 权重卸载，完成 24 次 Qwen3-Omni 服务启动和 168 次问答。两条开发录音里，50% Triage 的答案和停止原因全部匹配。均匀采样同样答对 5/7，却改变了一个错误选项。这个小样本无法确定整体精度或速度。
 
 ## A sampler that lost a third of the target mass
 
@@ -226,6 +227,44 @@ of [AudioTETRIS](https://arxiv.org/abs/2610.13600). The
 [deployment guide](SGLANG.md) describes the other controls. A separate
 [packing regression](upstream/sglang-omni-audio.md) retains multiple
 recording boundaries within one audio item.
+
+### Seven-question deployment pilot
+
+We ran six independent Full / selection / selection / Full blocks on
+SGLang 1.0.1 with the same Qwen3-Omni-30B-A3B-Instruct checkpoint.
+Each arm used a fresh process, one RTX A6000, BF16, 30 GiB of CPU weight
+offload, disabled CUDA graphs, grouped follow-ups, enabled radix and
+embedding caches, c1 and greedy decoding with a 16-token limit.
+The [raw pilot](audits/race-pilot/) contains 24 launches and 168 requests.
+These are repetitions of seven questions from **two development recordings**.
+No request failed or hit its output cap.
+
+| Policy | Kept audio tokens | Correct / 7 | Changed / 7 | TTFT p50 ms | p95 and p99 ms | Peak sampled MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Full, range across 12 launches | 7,286 | 5 | 0 | 2,994–3,439 | 3,102–3,626 | 43,317 |
+| Uniform 50% | 3,643 | 5 | 1 | 3,190 / 3,208 | 3,273 / 3,406 | 42,999 |
+| Uniform 25% | 1,823 | 3 | 3 | 3,275 / 3,030 | 3,420 / 3,088 | 42,967 |
+| Triage 50% | 3,643 | 5 | 0 | 3,157 / 3,393 | 3,616 / 3,717 | 42,999 |
+| Triage 25% | 1,823 | 4 | 3 | 3,147 / 3,110 | 3,259 / 3,182 | 42,967 |
+| TETRIS signal 50% | 3,643 | 4 | 3 | 3,221 / 3,203 | 3,256 / 3,249 | 43,317 |
+| TETRIS signal 25% | 1,823 | 3 | 3 | 3,216 / 3,149 | 3,465 / 3,261 | 42,967 |
+
+Both repetitions gave the same answers within each policy. Changed
+counts compare text and finish reason to the corresponding Full arm.
+The latency pairs follow launch order. With seven observations p95 and
+p99 both select the slowest response. Counts include the same clip
+each time it occurs in a request. Per-clip rounding explains the extra
+tokens at 25%.
+
+Time to the healthy-server marker ranged from 108.36 to 170.25 seconds,
+including polling. There was no separate audio primer in this pilot.
+We sampled whole-device usage every 500 ms. The longest observed
+interval was 711 ms. The reported peaks cover the client window, including
+reserved cache memory. A smaller input budget does not imply a
+proportional change in allocated memory. The two Full wall times in
+one block differed by up to 10.74% of their mean. With that variability
+we make no speed claim. See the [reproduction commands](AUDIO_BENCH.md#reproduce-the-seven-question-integration-pilot)
+and [per-launch statistics](audits/summary.json).
 
 ## Reproduction
 

@@ -189,6 +189,620 @@
     "failed": 0,
     "capped": 0
   },
+  "race_pilot": [
+    {
+      "method": "uniform",
+      "budget": 50,
+      "arms": [
+        {
+          "name": "uniform-r50-full-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3124.16,
+            3275.52,
+            3275.52
+          ],
+          "wall_s": 32.182,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 110467,
+          "client_window_ms": 32428,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 286,
+          "max_interval_ms": 504
+        },
+        {
+          "name": "uniform-r50-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 1,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3189.92,
+            3272.78,
+            3272.78
+          ],
+          "wall_s": 32.363,
+          "source": 7286,
+          "kept": 3643,
+          "cached": 2587,
+          "ready_ms": 108820,
+          "client_window_ms": 32623,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42999,
+          "samples": 283,
+          "max_interval_ms": 505
+        },
+        {
+          "name": "uniform-r50-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 1,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3208.49,
+            3405.78,
+            3405.78
+          ],
+          "wall_s": 32.614,
+          "source": 7286,
+          "kept": 3643,
+          "cached": 2587,
+          "ready_ms": 110228,
+          "client_window_ms": 32848,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42999,
+          "samples": 287,
+          "max_interval_ms": 513
+        },
+        {
+          "name": "uniform-r50-full-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3361.44,
+            3578.88,
+            3578.88
+          ],
+          "wall_s": 33.095,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 110624,
+          "client_window_ms": 33332,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 288,
+          "max_interval_ms": 507
+        }
+      ]
+    },
+    {
+      "method": "uniform",
+      "budget": 25,
+      "arms": [
+        {
+          "name": "uniform-r25-full-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3246.42,
+            3493.64,
+            3493.64
+          ],
+          "wall_s": 33.236,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 127196,
+          "client_window_ms": 33516,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 321,
+          "max_interval_ms": 514
+        },
+        {
+          "name": "uniform-r25-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 3,
+          "changed": 3,
+          "lost": 2,
+          "recovered": 0,
+          "ttft_ms": [
+            3275.43,
+            3419.83,
+            3419.83
+          ],
+          "wall_s": 33.055,
+          "source": 7286,
+          "kept": 1823,
+          "cached": 1312,
+          "ready_ms": 147604,
+          "client_window_ms": 33348,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42967,
+          "samples": 361,
+          "max_interval_ms": 621
+        },
+        {
+          "name": "uniform-r25-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 3,
+          "changed": 3,
+          "lost": 2,
+          "recovered": 0,
+          "ttft_ms": [
+            3029.62,
+            3087.74,
+            3087.74
+          ],
+          "wall_s": 30.655,
+          "source": 7286,
+          "kept": 1823,
+          "cached": 1312,
+          "ready_ms": 170252,
+          "client_window_ms": 30932,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42967,
+          "samples": 400,
+          "max_interval_ms": 711
+        },
+        {
+          "name": "uniform-r25-full-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            2997.58,
+            3104.74,
+            3104.74
+          ],
+          "wall_s": 30.456,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 112192,
+          "client_window_ms": 30708,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 286,
+          "max_interval_ms": 517
+        }
+      ]
+    },
+    {
+      "method": "triage",
+      "budget": 50,
+      "arms": [
+        {
+          "name": "triage-r50-full-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3438.75,
+            3570.08,
+            3570.08
+          ],
+          "wall_s": 35.073,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 136196,
+          "client_window_ms": 35309,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 343,
+          "max_interval_ms": 507
+        },
+        {
+          "name": "triage-r50-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3157.29,
+            3615.7,
+            3615.7
+          ],
+          "wall_s": 34.054,
+          "source": 7286,
+          "kept": 3643,
+          "cached": 2587,
+          "ready_ms": 132217,
+          "client_window_ms": 34301,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42999,
+          "samples": 333,
+          "max_interval_ms": 511
+        },
+        {
+          "name": "triage-r50-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3393.27,
+            3716.69,
+            3716.69
+          ],
+          "wall_s": 35.0,
+          "source": 7286,
+          "kept": 3643,
+          "cached": 2587,
+          "ready_ms": 132168,
+          "client_window_ms": 35237,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42999,
+          "samples": 334,
+          "max_interval_ms": 584
+        },
+        {
+          "name": "triage-r50-full-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3201.22,
+            3614.58,
+            3614.58
+          ],
+          "wall_s": 33.719,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 130243,
+          "client_window_ms": 33976,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 328,
+          "max_interval_ms": 588
+        }
+      ]
+    },
+    {
+      "method": "triage",
+      "budget": 25,
+      "arms": [
+        {
+          "name": "triage-r25-full-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3282.12,
+            3626.25,
+            3626.25
+          ],
+          "wall_s": 33.954,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 110246,
+          "client_window_ms": 34228,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 289,
+          "max_interval_ms": 504
+        },
+        {
+          "name": "triage-r25-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 4,
+          "changed": 3,
+          "lost": 1,
+          "recovered": 0,
+          "ttft_ms": [
+            3147.48,
+            3259.14,
+            3259.14
+          ],
+          "wall_s": 31.79,
+          "source": 7286,
+          "kept": 1823,
+          "cached": 1312,
+          "ready_ms": 110214,
+          "client_window_ms": 32084,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42967,
+          "samples": 284,
+          "max_interval_ms": 545
+        },
+        {
+          "name": "triage-r25-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 4,
+          "changed": 3,
+          "lost": 1,
+          "recovered": 0,
+          "ttft_ms": [
+            3110.07,
+            3182.43,
+            3182.43
+          ],
+          "wall_s": 31.573,
+          "source": 7286,
+          "kept": 1823,
+          "cached": 1312,
+          "ready_ms": 112185,
+          "client_window_ms": 31841,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42967,
+          "samples": 289,
+          "max_interval_ms": 506
+        },
+        {
+          "name": "triage-r25-full-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            2994.38,
+            3101.6,
+            3101.6
+          ],
+          "wall_s": 30.493,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 110177,
+          "client_window_ms": 30772,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 282,
+          "max_interval_ms": 513
+        }
+      ]
+    },
+    {
+      "method": "tetris",
+      "budget": 50,
+      "arms": [
+        {
+          "name": "tetris-r50-full-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3125.23,
+            3261.4,
+            3261.4
+          ],
+          "wall_s": 31.788,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 108401,
+          "client_window_ms": 32052,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 281,
+          "max_interval_ms": 501
+        },
+        {
+          "name": "tetris-r50-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 4,
+          "changed": 3,
+          "lost": 1,
+          "recovered": 0,
+          "ttft_ms": [
+            3221.09,
+            3256.33,
+            3256.33
+          ],
+          "wall_s": 32.163,
+          "source": 7286,
+          "kept": 3643,
+          "cached": 2587,
+          "ready_ms": 110229,
+          "client_window_ms": 32424,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 285,
+          "max_interval_ms": 513
+        },
+        {
+          "name": "tetris-r50-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 4,
+          "changed": 3,
+          "lost": 1,
+          "recovered": 0,
+          "ttft_ms": [
+            3202.75,
+            3249.44,
+            3249.44
+          ],
+          "wall_s": 32.131,
+          "source": 7286,
+          "kept": 3643,
+          "cached": 2587,
+          "ready_ms": 110201,
+          "client_window_ms": 32412,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 285,
+          "max_interval_ms": 506
+        },
+        {
+          "name": "tetris-r50-full-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3217.66,
+            3311.33,
+            3311.33
+          ],
+          "wall_s": 32.38,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 110213,
+          "client_window_ms": 32644,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 286,
+          "max_interval_ms": 511
+        }
+      ]
+    },
+    {
+      "method": "tetris",
+      "budget": 25,
+      "arms": [
+        {
+          "name": "tetris-r25-full-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3173.37,
+            3300.64,
+            3300.64
+          ],
+          "wall_s": 32.255,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 108661,
+          "client_window_ms": 32540,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 282,
+          "max_interval_ms": 501
+        },
+        {
+          "name": "tetris-r25-1",
+          "requests": 7,
+          "peak": 1,
+          "correct": 3,
+          "changed": 3,
+          "lost": 2,
+          "recovered": 0,
+          "ttft_ms": [
+            3215.56,
+            3465.14,
+            3465.14
+          ],
+          "wall_s": 33.036,
+          "source": 7286,
+          "kept": 1823,
+          "cached": 1312,
+          "ready_ms": 110202,
+          "client_window_ms": 33298,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42967,
+          "samples": 287,
+          "max_interval_ms": 510
+        },
+        {
+          "name": "tetris-r25-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 3,
+          "changed": 3,
+          "lost": 2,
+          "recovered": 0,
+          "ttft_ms": [
+            3149.27,
+            3261.0,
+            3261.0
+          ],
+          "wall_s": 32.216,
+          "source": 7286,
+          "kept": 1823,
+          "cached": 1312,
+          "ready_ms": 108360,
+          "client_window_ms": 32506,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 42967,
+          "samples": 282,
+          "max_interval_ms": 512
+        },
+        {
+          "name": "tetris-r25-full-2",
+          "requests": 7,
+          "peak": 1,
+          "correct": 5,
+          "changed": 0,
+          "lost": 0,
+          "recovered": 0,
+          "ttft_ms": [
+            3090.17,
+            3182.58,
+            3182.58
+          ],
+          "wall_s": 31.408,
+          "source": 7286,
+          "kept": 7286,
+          "cached": 5143,
+          "ready_ms": 114228,
+          "client_window_ms": 31653,
+          "load_peak_mib": 42520,
+          "active_peak_mib": 43317,
+          "samples": 292,
+          "max_interval_ms": 516
+        }
+      ]
+    }
+  ],
   "slots": {
     "verdict": "MATCHES_CORRECT",
     "checks": 13,

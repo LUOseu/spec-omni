@@ -1,15 +1,19 @@
 """Plan or explicitly run local single- or dual-GPU SGLang benchmarks, one private server per cell."""
 
 import argparse
+import csv
 import http.client
 import itertools
 import json
 import os
+import re
+import shutil
 import signal
 import socket
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -167,6 +171,67 @@ def cards(args, path, *, guard):
     if set(selected) != set(args.gpus.split(",")):
         raise RuntimeError("could not verify all requested GPU indices")
     return ",".join(selected[x] for x in args.gpus.split(","))
+
+
+def timeline(folder, names, samples):
+    """Align a local nvidia-smi CSV with the launcher's fresh marker files.
+
+    Run on the collection host before copying. The device clock string and
+    datetime.timestamp both use the collector's local time zone.
+    """
+    rows = []
+    with samples.open(newline="") as file:
+        for timestamp, used, util in csv.reader(file, skipinitialspace=True):
+            epoch = datetime.strptime(timestamp, "%Y/%m/%d %H:%M:%S.%f").timestamp()
+            rows.append((epoch, int(used), int(util)))
+    output = {}
+    for name in names:
+        start, ready, before, done = (
+            (folder / f"{name}.{suffix}").stat().st_mtime
+            for suffix in ("commands.json", "ready.csv", "before.prom", "done.csv")
+        )
+        if not start < ready <= before < done:
+            raise ValueError(f"invalid marker times for {name}")
+        device = [
+            [round((t - start) * 1000), mem, util] for t, mem, util in rows if start <= t <= done
+        ]
+        if not any(t >= (before - start) * 1000 for t, _, _ in device):
+            raise ValueError(f"missing active device samples for {name}")
+        output[name] = dict(
+            ready_ms=round((ready - start) * 1000),
+            before_ms=round((before - start) * 1000),
+            done_ms=round((done - start) * 1000),
+            device=device,
+        )
+    return output
+
+
+def export_pilot(folder, csv_path, out):
+    """Keep the seven-question QA results and relative telemetry of a completed pilot."""
+    from pulsespec.audio_bench import read_run
+
+    runs = json.loads((folder / "plan.json").read_text())["runs"]
+    prefix = "c1-grouped-cache-on-"
+    names = [run["name"] for run in runs]
+    if (
+        not names
+        or len(set(names)) != len(names)
+        or not all(
+            re.fullmatch(prefix + r"(uniform|triage|tetris)-r(25|50)(-full)?-[12]", n)
+            for n in names
+        )
+    ):
+        raise ValueError("unexpected pilot plan")
+    timings = timeline(folder, names, csv_path)
+    for name in names:
+        rows = read_run(folder / (name + ".jsonl"))
+        if len(rows) != 7 or any(row["task"] != "qa" for row in rows.values()):
+            raise ValueError("expected the seven QA integration prompts")
+    out.mkdir(parents=True, exist_ok=False)
+    for name in names:
+        shutil.copyfile(folder / (name + ".jsonl"), out / (name.removeprefix(prefix) + ".jsonl"))
+    relative = {name.removeprefix(prefix): rows for name, rows in timings.items()}
+    (out / "telemetry.json").write_text(json.dumps(relative, separators=(",", ":")) + "\n")
 
 
 def get(port, route):

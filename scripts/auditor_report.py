@@ -7,7 +7,8 @@ import json
 import math
 from pathlib import Path
 
-from pulsespec.audio_bench import compare_runs
+from pulsespec import audio_matrix
+from pulsespec.audio_bench import compare_runs, read_run
 from pulsespec.audio_evidence import check_qa, totals
 from pulsespec.audit import compare_records, read_traces
 from pulsespec.audit_lut import decide
@@ -20,7 +21,14 @@ DATA = ROOT / "docs/audits"
 SEEDS = (17, 41, 97)
 RVQ = ("rvq-cpu", "rvq-3090-bfloat16", "rvq-3090-float32", "rvq-gpu", "rvq-a6000-float32")
 SPEECH_ARMS = ("stream1", "single1", "single2", "stream2")
+PILOTS = {
+    f"{method}-r{budget}": (method, budget)
+    for method, budget in itertools.product(("uniform", "triage", "tetris"), (50, 25))
+}
+PILOT_ORDER = ("-full-1", "-1", "-2", "-full-2")
 RAW = {
+    "race-pilot/telemetry.json",
+    *(f"race-pilot/{name}{suffix}.jsonl" for name in PILOTS for suffix in PILOT_ORDER),
     *(f"omni-pilot/{label}-{arm}.jsonl" for label in ("a1", "b1") for arm in SPEECH_ARMS),
     "ssm/sglang-ar.json",
     "ssm/sglang-ngram.json",
@@ -248,6 +256,64 @@ def admission():
         failed=a["failed"] + b["failed"],
         capped=a["capped"] + b["capped"],
     )
+
+
+def race_pilot():
+    timings = load("race-pilot/telemetry.json")
+    require(
+        timings.keys() == {name + suffix for name in PILOTS for suffix in PILOT_ORDER},
+        "wrong number of pilot launches",
+    )
+    results, recorded = [], set()
+    for name, (method, budget) in PILOTS.items():
+        arms = []
+        for suffix in PILOT_ORDER:
+            baseline = "-full" in suffix
+            parent = (
+                DATA / "omni/full.jsonl"
+                if baseline
+                else DATA / f"race-pilot/{name}-full-{suffix[-1]}.jsonl"
+            )
+            path = DATA / f"race-pilot/{name}{suffix}.jsonl"
+            records = list(read_run(path).values())
+            pairing = compare_runs(parent, path)
+            run = pairing["candidate"]
+            require(
+                run["requests"] == 7
+                and run["method"] == ("full" if baseline else method)
+                and run["order"] == "grouped"
+                and run["concurrency"] == 1
+                and run["ratio"] == (1.0 if baseline else budget / 100)
+                and run["run_id"] not in recorded
+                and not run["capped"]
+                and not run["failed"],
+                "incorrect pilot configuration",
+            )
+            recorded.add(run["run_id"])
+            telemetry = audio_matrix.sampled(timings[name + suffix])
+            require(
+                run["wall_s"] * 1000 <= telemetry["client_window_ms"] + 1,
+                "client exceeds measured window",
+            )
+            arms.append(
+                dict(
+                    name=name + suffix,
+                    requests=len(records),
+                    peak=audio_matrix.peak(records),
+                    correct=sum(row["correct"] for row in records),
+                    changed=len(pairing["changed_ids"]),
+                    lost=pairing["qa_regressions"],
+                    recovered=pairing["qa_recoveries"],
+                    ttft_ms=[round(run["ttft"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
+                    wall_s=round(run["wall_s"], 3),
+                    source=run["usage"]["source_tokens"],
+                    kept=run["usage"]["kept_tokens"],
+                    cached=run["usage"]["cached_tokens"],
+                    **telemetry,
+                )
+            )
+        results.append(dict(method=method, budget=budget, arms=arms))
+    return results
 
 
 def validate_stream(rows):
@@ -526,6 +592,7 @@ def build():
         vllm=vllm(),
         sglang=sglang(),
         admission=admission(),
+        race_pilot=race_pilot(),
         slots=slots(),
         slot_server=slot_server(),
         vocoder=vocoder(),
