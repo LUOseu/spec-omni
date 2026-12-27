@@ -139,3 +139,16 @@ def test_local_server_cleanup(tmp_path, monkeypatch, fail):
         assert (tmp_path / "native.after.prom").read_bytes() == b"/metrics"
     assert child[0].returncode == -signal.SIGTERM
     assert (tmp_path / "native.commands.json").is_file()
+
+
+def test_cpu_offload_is_explicit_and_propagates(tmp_path):
+    native = sweep.parse(options(tmp_path))
+    command = sweep.commands(native, sweep.plan(native)[0], 30004)["server"]
+    assert "--cpu-offload-gb" not in command
+    args = sweep.parse(options(tmp_path, "smoke", "--gpus", "1", "--cpu-offload-gb", "28"))
+    for job in sweep.plan(args):
+        command = sweep.commands(args, job, 30004)["server"]
+        assert command[command.index("--cpu-offload-gb") + 1] == "28"
+        assert command[command.index("--tp-size") + 1] == "1"
+    with pytest.raises(SystemExit):
+        sweep.parse(options(tmp_path, "smoke", "--cpu-offload-gb", "-1"))

@@ -9,13 +9,14 @@ from functools import lru_cache
 from pathlib import Path
 
 from .audio_budget import (
-    METHODS,
+    SERVING_METHODS,
     BanditPolicy,
     budget_features,
     compress,
     keep_count,
     load_policy,
     load_prior,
+    transition_indices,
 )
 
 CONFIG = "PULSESPEC_AUDIO_CONFIG"
@@ -52,7 +53,7 @@ class AudioBudget:
                 if ratio not in (None, 1):
                     raise ValueError("full requires ratio 1")
                 self.ratio = 1.0
-            elif method in METHODS:
+            elif method in SERVING_METHODS:
                 keep_count(1, ratio)
             else:
                 raise ValueError("unknown audio selector")
@@ -173,7 +174,7 @@ class AudioBudget:
         result.mrope_position_delta = torch.zeros_like(delta)
         return result
 
-    def reduce(self, items, encoded):
+    def reduce(self, items, encoded, intermediate=None):
         import torch
 
         if not any(SPAN in x.model_specific_data for x in items):
@@ -188,7 +189,20 @@ class AudioBudget:
             lengths.append(n)
             kept.append(k)
         if encoded.ndim != 2 or encoded.size(0) != sum(lengths):
-            raise ValueError("packed audio encoder output does not match admission")
+            raise ValueError(
+                f"expected {sum(lengths)} audio rows from encoder, got shape {tuple(encoded.shape)}"
+            )
+        if self.selector == "tetris":
+            if intermediate is None or intermediate.ndim != 2 or len(intermediate) != len(encoded):
+                raise ValueError("expected matching intermediate encoder states")
+            return torch.cat(
+                [
+                    x.index_select(0, transition_indices(states, k))
+                    for x, states, k in zip(
+                        encoded.split(lengths), intermediate.split(lengths), kept, strict=True
+                    )
+                ]
+            )
         prior = None
         if self.prior is not None:
             if encoded.device not in self._on_device:
@@ -213,6 +227,35 @@ def prepare_request(output, rid, model_type):
     return runtime().prepare(output, rid)
 
 
+def _packed_states(states):
+    # SRT VisionAttention retains the singleton batch axis, while the
+    # Transformers encoder returns a two-dimensional packed sequence.
+    if states.ndim == 3 and states.size(0) == 1:
+        states = states.squeeze(0)
+    if states.ndim != 2:
+        raise ValueError(f"expected one packed sequence, got shape {tuple(states.shape)}")
+    return states
+
+
+def encode_clip(tower, packed, lengths, *, capture_middle):
+    """Run a single packed clip and optionally collect a transient mid-encoder tap."""
+    if not capture_middle:
+        return _packed_states(tower(packed, feature_lens=lengths).last_hidden_state), None
+    layers = getattr(tower, "layers", None)
+    if not layers:
+        raise ValueError("tetris requires an audio encoder exposing its layers")
+    captured = []
+
+    def capture(module, inputs, output):
+        captured.append(output[0] if isinstance(output, tuple) else output)
+
+    with layers[(len(layers) - 1) // 2].register_forward_hook(capture):
+        encoded = tower(packed, feature_lens=lengths).last_hidden_state
+    if len(captured) != 1:
+        raise ValueError("expected one middle encoder layer call")
+    return _packed_states(encoded), _packed_states(captured[0])
+
+
 def encode_audio(tower, items):
     """Preserve each clip's original mask even when the time dimensions differ."""
     import torch
@@ -229,7 +272,12 @@ def encode_audio(tower, items):
         x = item.feature.to(device=device, dtype=tower.dtype)
         packed = x.transpose(1, 2)[mask].T
         with torch.autograd.profiler.record_function("pulsespec.audio_encoder"):
-            encoded = tower(packed, feature_lens=mask.long().sum(1)).last_hidden_state
+            encoded, intermediate = encode_clip(
+                tower,
+                packed,
+                mask.long().sum(1),
+                capture_middle=budget.selector == "tetris" and SPAN in item.model_specific_data,
+            )
         with torch.autograd.profiler.record_function("pulsespec.audio_select"):
-            results.append(budget.reduce([item], encoded))
+            results.append(budget.reduce([item], encoded, intermediate))
     return torch.cat(results) if len(results) > 1 else results[0]

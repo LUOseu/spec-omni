@@ -24,6 +24,7 @@ from .audio_budget import (
     METHODS,
     POLICY_FORMAT,
     RATIOS,
+    SERVING_METHODS,
     keep_count,
     validate_features,
 )
@@ -317,7 +318,7 @@ def _join_trace(records, trace, out):
 def _validate_method(method, ratio):
     allowed = (
         RATIOS
-        if method in METHODS
+        if method in SERVING_METHODS
         else {
             "native": (1.0,),
             "full": (1.0,),
@@ -426,6 +427,10 @@ def _cluster_ratio(rows, numerator, denominator=None):
     return ratio(values), [draws[24], draws[974]]
 
 
+def _latency(samples):
+    return dict(**latency(samples), p99_ms=sorted(samples)[math.ceil(0.99 * len(samples)) - 1])
+
+
 def _metrics(records):
     ok = [r for r in records if "error" not in r]
     qa = [r for r in ok if r["task"] == "qa"]
@@ -457,8 +462,8 @@ def _metrics(records):
         qa=len(qa),
         asr=len(asr),
         capped=sum(r["finish_reason"] == "length" for r in ok),
-        ttft=latency([r["ttft_ms"] for r in ok]) if ok else None,
-        latency=latency([r["e2e_ms"] for r in ok]) if ok else None,
+        ttft=_latency([r["ttft_ms"] for r in ok]) if ok else None,
+        latency=_latency([r["e2e_ms"] for r in ok]) if ok else None,
         usage=usage,
         accuracy=sum(r["correct"] for r in qa) / len(qa) if qa else None,
         wer=sum(r["edits"] for r in asr) / sum(r["words"] for r in asr) if asr else None,

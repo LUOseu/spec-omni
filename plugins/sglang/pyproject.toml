@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulsespec-sglang-audio"
+version = "0.3.0.dev0"
+description = "Opt-in prefill audio compression for Qwen3-Omni on SGLang"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+  "pulsespec-audit[audio]>=0.3.0.dev0,<0.4",
+  "sglang>=1.0.1,<1.1; platform_system == 'Linux'",
+]
+
+[project.entry-points."sglang.srt.plugins"]
+pulsespec_audio = "pulsespec_sglang:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]

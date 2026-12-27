@@ -6,7 +6,7 @@ import math
 import string
 from collections import Counter
 
-from .audio_budget import METHODS, RATIOS, keep_count
+from .audio_budget import METHODS, RATIOS, SERVING_METHODS, keep_count
 
 CHECKPOINT = "Qwen3-Omni-30B-A3B-Instruct"
 # Text decoder only. No replication, padding, allocator overhead or shared prefixes.
@@ -47,6 +47,11 @@ def check_qa(trace, qa):
         or qa["prior_sha256"] != trace["prior_sha256"]
     ):
         raise ValueError("incompatible model, score or prior")
+    methods = METHODS
+    if "transition_layer_index" in qa:
+        if qa["transition_layer_index"] != 15:
+            raise ValueError("unexpected TETRIS layer for the 32-layer audio encoder")
+        methods = SERVING_METHODS
     sizes = {c["audio_id"]: c["source_tokens"] for c in trace["clips"]}
     output = {key: [] for key in sizes}
     seen = set()
@@ -68,7 +73,7 @@ def check_qa(trace, qa):
                 f"{method}_{int(ratio * 100)}": keep_count(sizes[audio], ratio)
                 for ratio in RATIOS
                 if ratio < 1
-                for method in METHODS
+                for method in methods
             }
         )
         arms = q["arms"]

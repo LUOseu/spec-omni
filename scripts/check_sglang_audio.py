@@ -1,6 +1,6 @@
 """Cross-check a real audio tower, SGLang input spans, selection and chunked CPU cache.
 
-No LLM weights, scheduler process or GPU. The patched Thinker method is called with
+No LLM weights, scheduler process or GPU. The registered Thinker hook is called with
 the Transformers audio tower to isolate feature handling from TP and attention kernels.
 """
 
@@ -22,7 +22,7 @@ from sglang.srt.managers.req_types import (
 )
 from sglang.srt.models.qwen3_omni_moe import Qwen3OmniMoeThinkerForConditionalGeneration
 from sglang.srt.multimodal.mrope_rope_index import get_rope_index_qwen3_omni
-from sglang_audio import engine_root, patched
+from sglang_audio import check_plugin
 from transformers import AutoConfig, AutoProcessor
 
 from pulsespec.audio_budget import compress, keep_count, load_prior
@@ -141,8 +141,6 @@ def main():
     group.add_argument("--mixed-width", action="store_true", help="test standalone upstream patch")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if not args.mixed_width and not patched(engine_root()):
-        parser.error("install the PulseSpec hooks first")
     processor = AutoProcessor.from_pretrained(args.model, local_files_only=True)
     config = AutoConfig.from_pretrained(args.model, local_files_only=True)
     os.environ.pop(CONFIG, None)
@@ -162,6 +160,8 @@ def main():
     options = dict(method="triage", ratio=0.5, prior=str(args.prior))
     os.environ[CONFIG] = json.dumps(options)
     runtime.cache_clear()
+    check_plugin()
+    method = Qwen3OmniMoeThinkerForConditionalGeneration.get_audio_feature
     y = prepare_request(x, row["id"], config.model_type)
     expected, idx = compress(full, keep_count(len(full), 0.5), "triage", load_prior(args.prior))
     mm_schedule.init_mm_embedding_cache(128 << 20)
