@@ -209,9 +209,13 @@ digest. Treat that digest as potentially identifying.
 
 - TTFA measures time to the first complete PCM sample observed by the client.
   Transport buffering affects it. HTTP headers alone do not count.
-- Playback starts immediately. A stall occurs when received audio runs
-  out before the next arrival. `stall_rate` is the fraction of requests
-  with any such gap. `stall_ms` sums gaps. No extra playback buffer is assumed.
+- Playback starts immediately by default. A stall occurs when received audio
+  runs out before the next arrival. `stall_rate` is the fraction of requests
+  with any such gap. `stall_ms` sums gaps. Use `--buffer-ms 100` to simulate
+  waiting 100 ms once after the first sample. The report then includes
+  `playout_ms` percentiles. TTFA, the TTFA deadline and transport throughput
+  do not change. The stall gate applies after the initial wait. The example
+  above needs 10 ms of added wait to play without an interruption.
 - RTF divides total request time by total audio duration. Request and audio
   throughput use elapsed time per cohort, so overlapping requests count once.
   `throughput_vs_c1` uses each arm's own c1. `baseline_spread` is the

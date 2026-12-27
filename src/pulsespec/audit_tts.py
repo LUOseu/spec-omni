@@ -126,6 +126,9 @@ def add_parser(subs):
     parser.add_argument("--streams", type=Path, help="replay measured stream JSONL")
     parser.add_argument("--ttfa-ms", type=float, help="strict warm time-to-first-audio budget")
     parser.add_argument(
+        "--buffer-ms", type=float, help="wait this long after first audio before starting playout"
+    )
+    parser.add_argument(
         "--max-stall-rate", type=float, help="max fraction of warm requests with gaps"
     )
     parser.add_argument("--base-url", help="HTTP /v1 base URL for raw PCM speech")
@@ -159,6 +162,8 @@ def add_parser(subs):
 def run(args):
     live = args.base_url or args.ws_url
     frames = args.reference or args.candidate
+    if args.buffer_ms is not None and not 0 <= args.buffer_ms < math.inf:
+        raise ValueError("use a nonnegative finite playout buffer in ms")
     if sum(map(bool, (frames, args.streams, args.base_url, args.ws_url))) != 1:
         raise ValueError("choose a trace pair, --streams, --base-url or --ws-url")
     if not live and any(
@@ -183,6 +188,7 @@ def run(args):
             not args.candidate
             or args.ttfa_ms is not None
             or args.max_stall_rate is not None
+            or args.buffer_ms is not None
             or args.check_repeat
         ):
             raise ValueError("provide two codebook files without streaming budgets")
@@ -203,6 +209,7 @@ def run(args):
                 args.ttfa_ms,
                 args.max_stall_rate,
                 args.check_repeat,
+                buffer_ms=args.buffer_ms,
             )
     args.options = (
         json.loads(args.request_options.read_text(encoding="utf-8")) if args.request_options else {}
@@ -246,7 +253,9 @@ def run(args):
     if args.trace_out and args.trace_out.exists():
         raise ValueError("use a new trace output path")
     rows = list(_acquire(args))
-    report = summarize(rows, args.ttfa_ms, args.max_stall_rate, args.check_repeat)
+    report = summarize(
+        rows, args.ttfa_ms, args.max_stall_rate, args.check_repeat, buffer_ms=args.buffer_ms
+    )
     if args.trace_out:
         with args.trace_out.open("x", encoding="utf-8") as file:
             for row in rows:

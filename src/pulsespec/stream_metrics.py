@@ -117,13 +117,20 @@ def _cohort(records, concurrency, ttfa_ms):
     return metrics
 
 
-def summarize(rows, ttfa_ms=None, max_stall_rate=None, check_repeat=False):
+def summarize(rows, ttfa_ms=None, max_stall_rate=None, check_repeat=False, *, buffer_ms=None):
     """Pool repeated runs by adding run spans, never summing concurrent latencies."""
+    if buffer_ms is not None and not _number(buffer_ms):
+        raise ValueError("use a nonnegative finite playout buffer in ms")
     groups = defaultdict(dict)
     first, digests = {}, {}
     rates = set()
     for row in rows:
         measured = _measure(row)
+        if buffer_ms is not None:
+            # At unit playback speed the total zero-buffer stall is the greatest
+            # cumulative shortfall. Subtract the initial wait once per request.
+            measured["playout_ms"] = measured["ttfa_ms"] + buffer_ms
+            measured["stall_ms"] = max(0.0, measured["stall_ms"] - buffer_ms)
         rates.add(row["rate"])
         arm, concurrency = row.get("arm", "candidate"), row["concurrency"]
         if row.get("phase") == "first":
@@ -166,6 +173,10 @@ def summarize(rows, ttfa_ms=None, max_stall_rate=None, check_repeat=False):
                 mismatches += a != b
         for arm in sorted(arms):
             metrics = _cohort(groups[arm, c], c, ttfa_ms)
+            if buffer_ms is not None:
+                metrics["playout_ms"] = _percentiles(
+                    [r["playout_ms"] for r in groups[arm, c].values()]
+                )
             if c == 1:
                 baseline[arm] = metrics["requests_per_s"]
             if arm in baseline:
@@ -183,6 +194,9 @@ def summarize(rows, ttfa_ms=None, max_stall_rate=None, check_repeat=False):
         if missed
         else ("IDENTICAL" if parity == "identical" or check_repeat else "MEASURED")
     )
+    slo = dict(ttfa_ms=ttfa_ms, max_stall_rate=max_stall_rate, missed=missed)
+    if buffer_ms is not None:
+        slo["buffer_ms"] = buffer_ms
     return dict(
         verdict=verdict,
         codebooks="unobserved",
@@ -192,5 +206,5 @@ def summarize(rows, ttfa_ms=None, max_stall_rate=None, check_repeat=False):
         rate=rates.pop(),
         first_requests=first,
         curve=curve,
-        slo=dict(ttfa_ms=ttfa_ms, max_stall_rate=max_stall_rate, missed=missed),
+        slo=slo,
     )

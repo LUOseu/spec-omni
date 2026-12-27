@@ -52,6 +52,7 @@ def test_serialized_loopback_fixture(monkeypatch):
             trace_out=None,
             deadline_ms=None,
             ttfa_ms=None,
+            buffer_ms=None,
             max_stall_rate=None,
         )
         report = run(args)

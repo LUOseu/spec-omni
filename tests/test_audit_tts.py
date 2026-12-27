@@ -291,3 +291,28 @@ def test_repeat_requires_measured_digests_and_repeated_rows(tmp_path):
         )
         == 2
     )
+
+
+def test_playout_delay_moves_stalls_without_changing_transport_or_debiting_every_gap(
+    capsys, tmp_path
+):
+    # With immediate playback there are two 10 ms gaps. Prebuffer only once.
+    trace = write(
+        tmp_path / "buffer.jsonl", [stream(chunks=[[10, 20], [40, 20], [70, 20]], ms=110)]
+    )
+    raw = run(capsys, "--streams", trace)["curve"][0]
+    assert raw["stall_ms"] == 20
+    buffered = run(
+        capsys, "--streams", trace, "--buffer-ms", "15", "--max-stall-rate", "0", status=1
+    )
+    result = buffered["curve"][0]
+    assert result["ttfa_ms"] == raw["ttfa_ms"] and result["requests_per_s"] == raw["requests_per_s"]
+    assert result["stall_ms"] == 5 and result["stall_rate"] == 1
+    assert result["playout_ms"] == dict(p50=25, p95=25, p99=25)
+    assert buffered["slo"]["buffer_ms"] == 15
+    enough = run(
+        capsys, "--streams", trace, "--buffer-ms", "20", "--max-stall-rate", "0", "--ttfa-ms", "11"
+    )
+    assert enough["curve"][0]["stall_rate"] == 0 and not enough["slo"]["missed"]
+    for value in ("nan", "inf", "-1"):
+        assert main(["audit-tts", "--streams", trace, "--buffer-ms", value]) == 2
