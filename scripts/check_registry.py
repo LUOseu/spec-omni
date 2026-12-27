@@ -61,7 +61,9 @@ def check():
         for status, key in enumerate(("control", "counterexample")):
             args = case[key]
             if args[0] not in ("audit-tts", "audit-lut", "audit-ssm", "law") or any(
-                s.startswith("--") and s not in ("--case", "--fault", "--negative-control")
+                s.startswith("--")
+                and s
+                not in ("--case", "--fault", "--negative-control", "--streams", "--check-repeat")
                 for s in args
             ):
                 raise ValueError("registry replays must be offline and read-only")

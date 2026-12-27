@@ -146,3 +146,24 @@ def test_summary_tolerates_libm_roundoff_without_changing_decision(report, monke
 
     monkeypatch.setattr(report, "decide", linux_libm)
     assert report.build() == before
+
+
+def test_http_omni_pilot_only_compares_equal_modes(report):
+    result = report.omni_pilot()
+    assert result["a1"]["stream"]["unique_pcm"] == 1
+    assert result["a1"]["single"]["unique_pcm"] == 160
+    assert result["b1"]["single"]["unique_pcm"] == 1
+    assert result["b1"]["stream"]["unique_pcm"] == 1
+    assert result["a1"]["stream"]["first_digest"] == result["b1"]["stream"]["first_digest"]
+    assert result["a1"]["stream"]["samples"] == 59520
+    assert result["a1"]["single"]["samples"] == 61440
+    assert all("ttfa_ms" not in cohort for arm in result.values() for cohort in arm.values())
+
+
+def test_omni_pilot_rejects_repeated_cohort_or_missing_requests(report):
+    raw = DATA / "omni-pilot/a1-single1.jsonl"
+    rows = [json.loads(s) for s in raw.read_text().splitlines()]
+    assert report.validate_stream(rows)["repeat_mismatches"] == 79
+    for bad in (rows[:-1], rows[1:], rows + rows[-1:], [dict(r, rate=48000) for r in rows]):
+        with pytest.raises(ValueError):
+            report.validate_stream(bad)

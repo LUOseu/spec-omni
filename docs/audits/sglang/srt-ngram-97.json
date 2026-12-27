@@ -54,7 +54,7 @@
   "version": "1.0.1",
   "hardware": "NVIDIA RTX A6000",
   "torch": "2.15.0+cu132",
-  "settings": {
+  "engine_options": {
     "random_seed": 97,
     "skip_tokenizer_init": true,
     "max_running_requests": 32,

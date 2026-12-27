@@ -76,6 +76,47 @@ The 1.7B CustomVoice speech tokenizer decoded fixed inputs. The recorded
 `deterministic` field is the process-wide cuDNN flag after construction.
 This check measures repeatability, not audibility or end-to-end speed.
 
+### Does this also affect HTTP requests?
+
+We started the packaged SGLang-Omni 0.3.0 service twice on an RTX A6000.
+The second launch replaced only `models/qwen3_tts/stages.py` with the
+[candidate factory](https://github.com/sgl-project/sglang-omni/pull/6466).
+Both launches enabled deterministic inference. With Ryan, seed 17, English,
+a 96-token cap and the same sentence, we requested raw signed PCM16 from
+`/v1/audio/speech`. We ran stream → single → single → stream, with one
+unscored request followed by 16 warm requests each at 1, 2, 4, 8 and 16
+clients for every block.
+
+| HTTP mode | Samples per response | Distinct PCM digests in 160 warm responses, stock | With candidate |
+|---|---:|---:|---:|
+| Stream | 59,520 | 1 | 1 |
+| Single response | 61,440 | 160 | 1 |
+
+The streaming digest also matched across builds. The two modes have different
+lengths, so this test compares repetitions **within** a mode. Another job
+joined the GPU during startup of the second service. We exclude this
+[pilot](audits/omni-pilot/) from latency and throughput comparisons. Replay
+the first non-streaming block for each build to reproduce the
+[regression](../registry/known-regressions/sglang-omni-vocoder.json).
+
+```bash
+pulsespec audit-tts --streams docs/audits/omni-pilot/a1-single1.jsonl --check-repeat
+pulsespec audit-tts --streams docs/audits/omni-pilot/b1-single1.jsonl --check-repeat
+```
+
+The first command exits 1 with 79 mismatches relative to its first warm
+request. The second exits 0. The [live runner](../scripts/bench_omni_streams.py)
+adds two further launches for a full ABBA comparison. It checks for a
+free device before each launch and rejects timings if it detects another
+GPU process during a run. In the environment containing `sgl-omni`, point
+`CANDIDATE` to a directory with a modified copy of the installed
+`sglang_omni` package. Omit `--execute` to print the plan.
+
+```bash
+python scripts/bench_omni_streams.py --gpu 0 --model "$TTS_MODEL" \
+  --candidate "$CANDIDATE" --out runs/omni-tts --execute
+```
+
 ## Did speculation preserve the known law?
 
 Each row summarizes three **separate** histograms at seeds 17, 41 and 97.

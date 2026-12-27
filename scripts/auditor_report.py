@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs/audits"
 SEEDS = (17, 41, 97)
 RVQ = ("rvq-cpu", "rvq-3090-bfloat16", "rvq-3090-float32", "rvq-gpu", "rvq-a6000-float32")
+SPEECH_ARMS = ("stream1", "single1", "single2", "stream2")
 RAW = {
+    *(f"omni-pilot/{label}-{arm}.jsonl" for label in ("a1", "b1") for arm in SPEECH_ARMS),
     "ssm/sglang-ar.json",
     "ssm/sglang-ngram.json",
     "vocoder/vocoder-factory-base.json",
@@ -201,7 +203,7 @@ def sglang():
     result = []
     for arm, seed in itertools.product(("ar", "ngram"), SEEDS):
         run = load(f"sglang/srt-{arm}-{seed}.json")
-        cfg = run["settings"]
+        cfg = run["engine_options"]
         require(
             run["version"] == "1.0.1"
             and run["mode"] == arm
@@ -246,6 +248,49 @@ def admission():
         failed=a["failed"] + b["failed"],
         capped=a["capped"] + b["capped"],
     )
+
+
+def validate_stream(rows):
+    expected = [("first", 1, "0")] + [
+        ("warm", level, str(i)) for level in (1, 2, 4, 8, 16) for i in range(16)
+    ]
+    require(
+        [(r["phase"], r["concurrency"], r["id"]) for r in rows] == expected
+        and all(r["arm"] == "candidate" and r["run"] == 0 and r["rate"] == 24000 for r in rows),
+        "unexpected speech client or stream count",
+    )
+    return summarize(rows, check_repeat=True)
+
+
+def mode_repeats(paths):
+    digests, samples = [], set()
+    for path in paths:
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        validate_stream(rows)
+        for r in rows[1:]:
+            digests.append(r["pcm_sha256"])
+            samples.add(sum(n for _, n in r["chunks"]))
+    require(len(samples) == 1, "audio length changed between repetitions")
+    return dict(
+        requests=len(digests),
+        unique_pcm=len(set(digests)),
+        first_digest=digests[0],
+        mismatches=sum(d != digests[0] for d in digests),
+        samples=samples.pop(),
+    )
+
+
+def omni_pilot():
+    # A tenant joined after the second launch. These results test only repeatability.
+    return {
+        label: {
+            mode: mode_repeats(
+                [DATA / f"omni-pilot/{label}-{mode}{repeat}.jsonl" for repeat in (1, 2)]
+            )
+            for mode in ("stream", "single")
+        }
+        for label in ("a1", "b1")
+    }
 
 
 def slots():
@@ -484,6 +529,7 @@ def build():
         slots=slots(),
         slot_server=slot_server(),
         vocoder=vocoder(),
+        omni_pilot=omni_pilot(),
         speech=speech(),
         packing=packing(),
         hf=hf(),

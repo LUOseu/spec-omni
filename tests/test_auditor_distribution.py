@@ -47,7 +47,7 @@ def test_regression_registry():
     spec = spec_from_file_location("registry", ROOT / "scripts/check_registry.py")
     mod = module_from_spec(spec)
     spec.loader.exec_module(mod)
-    assert mod.check() == {"measured": 3, "synthetic": 2}
+    assert mod.check() == {"measured": 4, "synthetic": 2}
     assert (ROOT / "docs/codebook-drift.svg").read_text() == mod.render()
     assert "51 / 96" in mod.render()
 

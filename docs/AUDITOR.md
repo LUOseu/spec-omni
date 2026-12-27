@@ -85,6 +85,18 @@ arrays. For `audit-lut --input FILE`, provide one case with `counts`. Optional
 case. Do not mix cases or seeds into the input. If included, `target`, `paths`,
 `settings` and `samples` must agree with the specified law and histogram.
 
+For example, replay the [SGLang n-gram capture](audits/sglang/srt-ngram-17.json)
+with the same per-arm threshold as the original two-arm test.
+
+```bash
+pulsespec audit-lut --input docs/audits/sglang/srt-ngram-17.json --alpha 0.0005
+```
+
+In the six SGLang captures we renamed the startup metadata field from
+`settings` to `engine_options`. The histograms and generation counters
+are unchanged. The optional `settings` field is reserved for the sampling
+law, including the prompt, temperature, output length and any processors.
+
 ### Decision rules
 
 Each selected case gets α divided by the number of cases (default family α

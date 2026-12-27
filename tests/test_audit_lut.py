@@ -185,3 +185,14 @@ def test_input_settings_must_match_case(tmp_path):
         table = tmp_path / "table.json"
         table.write_text(json.dumps(dict(counts=[400] * 16, **extra)))
         assert main(["audit-lut", "--input", str(table)]) == 2
+
+
+def test_srt_capture_is_portable_without_confusing_engine_settings(capsys):
+    captures = sorted((ROOT / "docs/audits/sglang").glob("srt-*.json"))
+    assert len(captures) == 6
+    for path in captures:
+        case = run(capsys, "--input", str(path), "--alpha", "0.0005")["cases"]["residual"]
+        archived = json.loads(path.read_text())
+        assert case["counts"] == archived["counts"]
+        assert case["pearson"]["p_value"] == pytest.approx(archived["p_value"])
+        assert archived["engine_options"]["random_seed"] == archived["seed"]

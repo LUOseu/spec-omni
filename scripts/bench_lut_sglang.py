@@ -79,7 +79,7 @@ def main():
             version=sglang.__version__,
             hardware=torch.cuda.get_device_name(),
             torch=torch.__version__,
-            settings={k: v for k, v in options.items() if k != "model_path"},
+            engine_options={k: v for k, v in options.items() if k != "model_path"},
         )
         with args.out.open("x", encoding="utf-8") as file:
             json.dump(record, file, allow_nan=False, indent=2)

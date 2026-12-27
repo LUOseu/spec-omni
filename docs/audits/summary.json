@@ -230,6 +230,40 @@
       1
     ]
   },
+  "omni_pilot": {
+    "a1": {
+      "stream": {
+        "requests": 160,
+        "unique_pcm": 1,
+        "first_digest": "389672f72fdc21c5b878b85ccaf001510f907a38fd5af0fe305cf3f02a01c764",
+        "mismatches": 0,
+        "samples": 59520
+      },
+      "single": {
+        "requests": 160,
+        "unique_pcm": 160,
+        "first_digest": "799328190880753b8ba66cd4cc77761980852dfde003aef5e149ee924b32e5ee",
+        "mismatches": 159,
+        "samples": 61440
+      }
+    },
+    "b1": {
+      "stream": {
+        "requests": 160,
+        "unique_pcm": 1,
+        "first_digest": "389672f72fdc21c5b878b85ccaf001510f907a38fd5af0fe305cf3f02a01c764",
+        "mismatches": 0,
+        "samples": 59520
+      },
+      "single": {
+        "requests": 160,
+        "unique_pcm": 1,
+        "first_digest": "062a0aa24b55ba91086f0f4c4da39084b28c5228b12f4bd7476ac96462b5126a",
+        "mismatches": 0,
+        "samples": 61440
+      }
+    }
+  },
   "speech": {
     "before": {
       "stable_across_seeds": 0,
