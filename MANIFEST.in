@@ -1,4 +1,4 @@
-include README.zh-CN.md CONTRIBUTING.md
+include README.zh-CN.md CONTRIBUTING.md docs/audio-results.csv
 recursive-include docs *.md *.html *.json *.png *.svg
 recursive-include docs/audits *.jsonl *.json.gz SHA256SUMS
 exclude docs/INTERVIEW*.md

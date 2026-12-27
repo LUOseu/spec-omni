@@ -302,6 +302,8 @@ def assess(folder, *, allow_gaps=False):
     curve_ids = [r["id"] for r in curve]
     warm_ids = {r["id"] for r in controls["native"]["cohorts"]["warmup"]}
     records, seen = {}, set()
+    namespaces, first_pass, repeat_changes = {}, {}, {}
+    responses = 0
     n_warm, n_curve, n_quality = protocol["records"]
     for entry in plan():
         name, method = entry["name"], entry["method"]
@@ -313,6 +315,7 @@ def assess(folder, *, allow_gaps=False):
             if not rows or rows[0]["run_id"] in seen:
                 raise ValueError("missing or repeated request batch")
             seen.add(rows[0]["run_id"])
+            responses += len(rows)
             if key == "warmup":
                 level = 1
                 if len(rows) != n_warm or {r["id"] for r in rows} != warm_ids:
@@ -342,12 +345,29 @@ def assess(folder, *, allow_gaps=False):
                 ratio=entry["ratio"],
                 partial=key in stats.get("gaps_ms", {}),
             )
+            if method != "native":
+                policy, repeat = name.rsplit("-", 1)
+                namespace = rows[0]["trace"]["namespace"]
+                if namespace != namespaces.setdefault(policy, namespace) or len(
+                    set(namespaces.values())
+                ) != len(namespaces):
+                    raise ValueError("unstable or aliased policy namespace")
+                if key == "quality":
+                    outputs = {r["id"]: (r["response"], r["finish_reason"]) for r in rows}
+                    if repeat == "1":
+                        first_pass[policy] = outputs
+                    else:
+                        repeat_changes[policy] = sum(
+                            answer != first_pass[policy][qid] for qid, answer in outputs.items()
+                        )
             if name == "full-1" and key == "c1" and (row["changed"] or row["capped"]):
                 raise ValueError("native and full c1 controls differ")
             measured["cohorts"][key] = dict(baseline=control, **row)
         records[name] = measured
     return dict(
         recordings=len(audio),
+        responses=responses,
+        repeat_changes=repeat_changes,
         audio_s=round(sum(lengths[key] for key in audio) / 16000, 3),
         clients=records,
     )

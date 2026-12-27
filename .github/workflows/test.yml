@@ -62,6 +62,12 @@ jobs:
       - run: python -m build --outdir "$PWD/dist" plugins/sglang
       - run: python -m build --outdir "$PWD/dist" plugins/vllm-omni
       - run: python -m twine check --strict dist/*
+      - name: Recompute published evidence from the source distribution
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdist"
+          tar -xzf dist/pulsespec_audit-*.tar.gz --strip-components=1 -C "$RUNNER_TEMP/sdist"
+          cd "$RUNNER_TEMP/sdist"
+          python -S scripts/reproduce_audit.py
       - name: Smoke test all wheels without accelerator dependencies
         run: |
           python -m venv "$RUNNER_TEMP/portable"

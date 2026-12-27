@@ -386,6 +386,7 @@ def main():
             "check_registry",
             "auditor_report",
             "audit_dashboard",
+            "audio_results",
             "evidence",
             "release",
         ):

@@ -4507,5 +4507,6869 @@
       "gained": 1,
       "changed": 3
     }
+  },
+  "mmau_matrix": {
+    "recordings": 904,
+    "responses": 17513,
+    "repeat_changes": {
+      "tetris-25": 0,
+      "tetris-50": 1,
+      "triage-25": 1,
+      "triage-50": 0,
+      "uniform-25": 0,
+      "uniform-50": 0,
+      "full": 4
+    },
+    "audio_s": 12981.39,
+    "clients": {
+      "native": {
+        "ready_s": 96.043,
+        "telemetry": {
+          "samples": 541,
+          "max_interval_ms": 6337,
+          "startup_peak_mib": 42520,
+          "gaps_ms": {
+            "warmup": [
+              6337
+            ]
+          }
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "native",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 5,
+            "categories": {
+              "race-rebuilt": [
+                5,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.5,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 4,
+                "prompt": 2315,
+                "ttft_ms": [
+                  2982.0,
+                  3345.09,
+                  3345.09
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 5139,
+                "prompt": 5478,
+                "ttft_ms": [
+                  3198.89,
+                  8757.16,
+                  8757.16
+                ]
+              }
+            },
+            "timing_status": "client_only",
+            "device_peak_mib": null,
+            "ttft_ms": [
+              3198.89,
+              8757.16,
+              8757.16
+            ],
+            "e2e_ms": [
+              4685.5,
+              10284.02,
+              10284.02
+            ],
+            "wall_s": 38.0326,
+            "requests_per_s": 0.18405,
+            "correct_per_s": 0.13147,
+            "source": 7286,
+            "kept": 7286,
+            "cached": 5143,
+            "prompt": 7793
+          },
+          "c1": {
+            "baseline": "native",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 188,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3211.16,
+                  3504.2,
+                  5743.2
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42933,
+            "ttft_ms": [
+              3211.16,
+              3504.2,
+              5743.2
+            ],
+            "e2e_ms": [
+              4628.11,
+              4956.02,
+              7200.78
+            ],
+            "wall_s": 225.0986,
+            "requests_per_s": 0.21324,
+            "correct_per_s": 0.1777,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 188,
+            "prompt": 11435
+          }
+        }
+      },
+      "full-1": {
+        "ready_s": 294.114,
+        "telemetry": {
+          "samples": 1803,
+          "max_interval_ms": 6790,
+          "startup_peak_mib": null,
+          "gaps_ms": {
+            "startup": [
+              6563
+            ],
+            "c1": [
+              3133,
+              3687
+            ],
+            "reset": [
+              2716
+            ],
+            "c2": [
+              2716
+            ],
+            "quality": [
+              6790
+            ]
+          }
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "native",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 5,
+            "categories": {
+              "race-rebuilt": [
+                5,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.5,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 4,
+                "prompt": 2315,
+                "ttft_ms": [
+                  8334.4,
+                  13023.23,
+                  13023.23
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 5139,
+                "prompt": 5478,
+                "ttft_ms": [
+                  3155.72,
+                  3417.87,
+                  3417.87
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3268.53,
+              13023.23,
+              13023.23
+            ],
+            "e2e_ms": [
+              4631.64,
+              14145.15,
+              14145.15
+            ],
+            "wall_s": 42.7763,
+            "requests_per_s": 0.16364,
+            "correct_per_s": 0.11689,
+            "source": 7286,
+            "kept": 7286,
+            "cached": 5143,
+            "prompt": 7793
+          },
+          "c1": {
+            "baseline": "native",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 188,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3202.44,
+                  3381.71,
+                  4546.5
+                ]
+              }
+            },
+            "timing_status": "client_only",
+            "device_peak_mib": null,
+            "ttft_ms": [
+              3202.44,
+              3381.71,
+              4546.5
+            ],
+            "e2e_ms": [
+              4601.46,
+              4766.96,
+              14313.85
+            ],
+            "wall_s": 230.9178,
+            "requests_per_s": 0.20787,
+            "correct_per_s": 0.17322,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 188,
+            "prompt": 11435
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 184,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3428.72,
+                  4029.36,
+                  10271.7
+                ]
+              }
+            },
+            "timing_status": "client_only",
+            "device_peak_mib": null,
+            "ttft_ms": [
+              3428.72,
+              4029.36,
+              10271.7
+            ],
+            "e2e_ms": [
+              4938.14,
+              5517.02,
+              13486.43
+            ],
+            "wall_s": 130.5001,
+            "requests_per_s": 0.36782,
+            "correct_per_s": 0.29885,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 184,
+            "prompt": 11435
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 176,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3883.76,
+                  4085.77,
+                  4094.72
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43061,
+            "ttft_ms": [
+              3883.76,
+              4085.77,
+              4094.72
+            ],
+            "e2e_ms": [
+              5383.86,
+              5757.21,
+              5760.02
+            ],
+            "wall_s": 65.0103,
+            "requests_per_s": 0.73834,
+            "correct_per_s": 0.61529,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 176,
+            "prompt": 11435
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 160,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3996.54,
+                  4134.04,
+                  4143.76
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43203,
+            "ttft_ms": [
+              3996.54,
+              4134.04,
+              4143.76
+            ],
+            "e2e_ms": [
+              5706.13,
+              5766.92,
+              5769.4
+            ],
+            "wall_s": 34.0299,
+            "requests_per_s": 1.41052,
+            "correct_per_s": 1.17544,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 160,
+            "prompt": 11435
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 128,
+                "prompt": 11435,
+                "ttft_ms": [
+                  4238.05,
+                  4490.71,
+                  5967.13
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43507,
+            "ttft_ms": [
+              4238.05,
+              4490.71,
+              5967.13
+            ],
+            "e2e_ms": [
+              6086.93,
+              7504.53,
+              7510.54
+            ],
+            "wall_s": 19.3826,
+            "requests_per_s": 2.47644,
+            "correct_per_s": 2.0637,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 128,
+            "prompt": 11435
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 775,
+            "categories": {
+              "music": [
+                254,
+                334
+              ],
+              "sound": [
+                273,
+                333
+              ],
+              "speech": [
+                248,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.7497527200791295,
+              0.8020100502512563
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 3552,
+                "prompt": 224638,
+                "ttft_ms": [
+                  3976.29,
+                  5859.6,
+                  8323.71
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 18158,
+                "prompt": 24018,
+                "ttft_ms": [
+                  3975.1,
+                  5841.33,
+                  8337.96
+                ]
+              }
+            },
+            "timing_status": "client_only",
+            "device_peak_mib": null,
+            "ttft_ms": [
+              3976.22,
+              5852.6,
+              8325.27
+            ],
+            "e2e_ms": [
+              5553.14,
+              7612.15,
+              9843.16
+            ],
+            "wall_s": 387.0185,
+            "requests_per_s": 2.58386,
+            "correct_per_s": 2.00249,
+            "source": 186325,
+            "kept": 186325,
+            "cached": 21710,
+            "prompt": 248656
+          }
+        }
+      },
+      "uniform-50-1": {
+        "ready_s": 172.061,
+        "telemetry": {
+          "samples": 1506,
+          "max_interval_ms": 6603,
+          "startup_peak_mib": 42520,
+          "gaps_ms": {
+            "c4": [
+              6603
+            ]
+          }
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-1",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 5,
+            "categories": {
+              "race-rebuilt": [
+                5,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.5,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 1,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 1224,
+                "ttft_ms": [
+                  3129.56,
+                  3620.51,
+                  3620.51
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 2587,
+                "prompt": 2926,
+                "ttft_ms": [
+                  3209.98,
+                  3665.7,
+                  3665.7
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3209.98,
+              3665.7,
+              3665.7
+            ],
+            "e2e_ms": [
+              4644.41,
+              5348.69,
+              5348.69
+            ],
+            "wall_s": 33.7217,
+            "requests_per_s": 0.20758,
+            "correct_per_s": 0.14827,
+            "source": 7286,
+            "kept": 3643,
+            "cached": 2587,
+            "prompt": 4150
+          },
+          "c1": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3277.71,
+                  3510.24,
+                  3579.79
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42933,
+            "ttft_ms": [
+              3277.71,
+              3510.24,
+              3579.79
+            ],
+            "e2e_ms": [
+              4784.96,
+              5039.66,
+              5061.52
+            ],
+            "wall_s": 229.1857,
+            "requests_per_s": 0.20944,
+            "correct_per_s": 0.17453,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 1,
+            "lost": 0,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0625
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3226.27,
+                  3506.17,
+                  3553.33
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42937,
+            "ttft_ms": [
+              3226.27,
+              3506.17,
+              3553.33
+            ],
+            "e2e_ms": [
+              4705.18,
+              4970.97,
+              5037.44
+            ],
+            "wall_s": 113.6662,
+            "requests_per_s": 0.42229,
+            "correct_per_s": 0.35191,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3502.3,
+                  7670.97,
+                  7681.6
+                ]
+              }
+            },
+            "timing_status": "client_only",
+            "device_peak_mib": null,
+            "ttft_ms": [
+              3502.3,
+              7670.97,
+              7681.6
+            ],
+            "e2e_ms": [
+              4943.61,
+              9049.81,
+              9056.41
+            ],
+            "wall_s": 63.5769,
+            "requests_per_s": 0.75499,
+            "correct_per_s": 0.61343,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 92,
+            "prompt": 7257
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 1,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3638.97,
+                  3734.12,
+                  3743.49
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43057,
+            "ttft_ms": [
+              3638.97,
+              3734.12,
+              3743.49
+            ],
+            "e2e_ms": [
+              5096.58,
+              5220.68,
+              5226.96
+            ],
+            "wall_s": 30.7192,
+            "requests_per_s": 1.56254,
+            "correct_per_s": 1.26956,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 88,
+            "prompt": 7257
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3832.49,
+                  4133.54,
+                  4146.18
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43227,
+            "ttft_ms": [
+              3832.49,
+              4133.54,
+              4146.18
+            ],
+            "e2e_ms": [
+              5296.75,
+              5645.49,
+              5653.11
+            ],
+            "wall_s": 16.1876,
+            "requests_per_s": 2.96524,
+            "correct_per_s": 2.34748,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 68,
+            "prompt": 7257
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 763,
+            "categories": {
+              "music": [
+                249,
+                334
+              ],
+              "sound": [
+                270,
+                333
+              ],
+              "speech": [
+                244,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.736318407960199,
+              0.7901606425702812
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 94,
+            "lost": 40,
+            "recovered": 28,
+            "accuracy_delta_ci95": [
+              -0.028913260219341975,
+              0.004911591355599214
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2464,
+                "prompt": 140349,
+                "ttft_ms": [
+                  3644.05,
+                  3847.03,
+                  3921.78
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 9427,
+                "prompt": 15287,
+                "ttft_ms": [
+                  3597.86,
+                  3758.18,
+                  3861.52
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43719,
+            "ttft_ms": [
+              3639.9,
+              3842.58,
+              3921.76
+            ],
+            "e2e_ms": [
+              5147.01,
+              5335.43,
+              5364.08
+            ],
+            "wall_s": 325.3453,
+            "requests_per_s": 3.07366,
+            "correct_per_s": 2.3452,
+            "source": 186325,
+            "kept": 93305,
+            "cached": 11891,
+            "prompt": 155636
+          }
+        }
+      },
+      "uniform-25-1": {
+        "ready_s": 268.113,
+        "telemetry": {
+          "samples": 1658,
+          "max_interval_ms": 1670,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-1",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 3,
+            "categories": {
+              "race-rebuilt": [
+                3,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.25,
+              0.6666666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.3333333333333333,
+              -0.25
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 679,
+                "ttft_ms": [
+                  3100.44,
+                  3269.12,
+                  3269.12
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 1312,
+                "prompt": 1651,
+                "ttft_ms": [
+                  3171.21,
+                  3265.12,
+                  3265.12
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3171.21,
+              3269.12,
+              3269.12
+            ],
+            "e2e_ms": [
+              4675.91,
+              4806.76,
+              4806.76
+            ],
+            "wall_s": 32.7192,
+            "requests_per_s": 0.21394,
+            "correct_per_s": 0.09169,
+            "source": 7286,
+            "kept": 1823,
+            "cached": 1312,
+            "prompt": 2330
+          },
+          "c1": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 9,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3225.16,
+                  3360.73,
+                  3477.74
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42925,
+            "ttft_ms": [
+              3225.16,
+              3360.73,
+              3477.74
+            ],
+            "e2e_ms": [
+              4703.18,
+              4844.55,
+              5013.23
+            ],
+            "wall_s": 225.6097,
+            "requests_per_s": 0.21276,
+            "correct_per_s": 0.14184,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 11,
+            "lost": 8,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.041666666666666664
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3279.45,
+                  3362.94,
+                  3650.3
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3279.45,
+              3362.94,
+              3650.3
+            ],
+            "e2e_ms": [
+              4766.71,
+              4878.66,
+              5117.65
+            ],
+            "wall_s": 114.6081,
+            "requests_per_s": 0.41882,
+            "correct_per_s": 0.27921,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 9,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3349.65,
+                  3466.99,
+                  3478.18
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3349.65,
+              3466.99,
+              3478.18
+            ],
+            "e2e_ms": [
+              4862.03,
+              5045.83,
+              5052.39
+            ],
+            "wall_s": 58.5113,
+            "requests_per_s": 0.82035,
+            "correct_per_s": 0.5469,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 92,
+            "prompt": 5179
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 10,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3422.23,
+                  3505.28,
+                  3510.41
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3422.23,
+              3505.28,
+              3510.41
+            ],
+            "e2e_ms": [
+              4936.98,
+              4960.24,
+              4962.22
+            ],
+            "wall_s": 29.6089,
+            "requests_per_s": 1.62113,
+            "correct_per_s": 1.08076,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 88,
+            "prompt": 5179
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 10,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3582.65,
+                  5262.03,
+                  5276.93
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43081,
+            "ttft_ms": [
+              3582.65,
+              5262.03,
+              5276.93
+            ],
+            "e2e_ms": [
+              5070.47,
+              6780.97,
+              6784.74
+            ],
+            "wall_s": 16.9407,
+            "requests_per_s": 2.83341,
+            "correct_per_s": 1.88894,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 88,
+            "prompt": 5179
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 704,
+            "categories": {
+              "music": [
+                245,
+                334
+              ],
+              "sound": [
+                261,
+                333
+              ],
+              "speech": [
+                198,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.6753507014028056,
+              0.7333333333333333
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 190,
+            "lost": 110,
+            "recovered": 39,
+            "accuracy_delta_ci95": [
+              -0.09594460929772503,
+              -0.04909819639278557
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2560,
+                "prompt": 98413,
+                "ttft_ms": [
+                  3595.78,
+                  3766.98,
+                  5290.61
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 5088,
+                "prompt": 10948,
+                "ttft_ms": [
+                  3564.08,
+                  3656.78,
+                  3786.88
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43457,
+            "ttft_ms": [
+              3590.26,
+              3762.57,
+              5287.37
+            ],
+            "e2e_ms": [
+              5089.38,
+              5269.39,
+              6808.95
+            ],
+            "wall_s": 323.7838,
+            "requests_per_s": 3.08848,
+            "correct_per_s": 2.17429,
+            "source": 186325,
+            "kept": 47030,
+            "cached": 7648,
+            "prompt": 109361
+          }
+        }
+      },
+      "triage-50-1": {
+        "ready_s": 128.06,
+        "telemetry": {
+          "samples": 1361,
+          "max_interval_ms": 1400,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-1",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 5,
+            "categories": {
+              "race-rebuilt": [
+                5,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.5,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 1224,
+                "ttft_ms": [
+                  3331.86,
+                  3509.22,
+                  3509.22
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 2587,
+                "prompt": 2926,
+                "ttft_ms": [
+                  3039.41,
+                  3082.81,
+                  3082.81
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3041.98,
+              3509.22,
+              3509.22
+            ],
+            "e2e_ms": [
+              4377.92,
+              4849.25,
+              4849.25
+            ],
+            "wall_s": 31.4519,
+            "requests_per_s": 0.22256,
+            "correct_per_s": 0.15897,
+            "source": 7286,
+            "kept": 3643,
+            "cached": 2587,
+            "prompt": 4150
+          },
+          "c1": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3107.14,
+                  3127.61,
+                  3133.25
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42933,
+            "ttft_ms": [
+              3107.14,
+              3127.61,
+              3133.25
+            ],
+            "e2e_ms": [
+              4449.83,
+              4474.0,
+              4479.24
+            ],
+            "wall_s": 212.2784,
+            "requests_per_s": 0.22612,
+            "correct_per_s": 0.17901,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 1,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0625
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3144.31,
+                  3167.27,
+                  3626.21
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42937,
+            "ttft_ms": [
+              3144.31,
+              3167.27,
+              3626.21
+            ],
+            "e2e_ms": [
+              4491.07,
+              4521.8,
+              4921.51
+            ],
+            "wall_s": 108.1326,
+            "requests_per_s": 0.4439,
+            "correct_per_s": 0.36067,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6666666666666666,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3127.11,
+                  3371.94,
+                  3379.06
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3127.11,
+              3371.94,
+              3379.06
+            ],
+            "e2e_ms": [
+              4522.47,
+              4721.42,
+              4729.39
+            ],
+            "wall_s": 54.8837,
+            "requests_per_s": 0.87458,
+            "correct_per_s": 0.69237,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 92,
+            "prompt": 7257
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3406.42,
+                  3583.63,
+                  3591.55
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43035,
+            "ttft_ms": [
+              3406.42,
+              3583.63,
+              3591.55
+            ],
+            "e2e_ms": [
+              4758.12,
+              4935.47,
+              4939.64
+            ],
+            "wall_s": 28.7657,
+            "requests_per_s": 1.66865,
+            "correct_per_s": 1.28625,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 88,
+            "prompt": 7257
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.041666666666666664
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3757.61,
+                  3881.7,
+                  3894.96
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43233,
+            "ttft_ms": [
+              3757.61,
+              3881.7,
+              3894.96
+            ],
+            "e2e_ms": [
+              5107.24,
+              5261.77,
+              5272.36
+            ],
+            "wall_s": 15.5166,
+            "requests_per_s": 3.09345,
+            "correct_per_s": 2.51343,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 68,
+            "prompt": 7257
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 757,
+            "categories": {
+              "music": [
+                249,
+                334
+              ],
+              "sound": [
+                270,
+                333
+              ],
+              "speech": [
+                238,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.7294589178356713,
+              0.7839444995044599
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 77,
+            "lost": 38,
+            "recovered": 20,
+            "accuracy_delta_ci95": [
+              -0.03350253807106599,
+              -0.003952569169960474
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2464,
+                "prompt": 140349,
+                "ttft_ms": [
+                  3573.58,
+                  3793.78,
+                  3832.38
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 9427,
+                "prompt": 15287,
+                "ttft_ms": [
+                  3576.03,
+                  3732.64,
+                  3797.37
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43681,
+            "ttft_ms": [
+              3573.94,
+              3791.29,
+              3828.48
+            ],
+            "e2e_ms": [
+              4933.45,
+              5141.88,
+              5180.42
+            ],
+            "wall_s": 312.0293,
+            "requests_per_s": 3.20483,
+            "correct_per_s": 2.42605,
+            "source": 186325,
+            "kept": 93305,
+            "cached": 11891,
+            "prompt": 155636
+          }
+        }
+      },
+      "triage-25-1": {
+        "ready_s": 130.056,
+        "telemetry": {
+          "samples": 1365,
+          "max_interval_ms": 1722,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-1",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 4,
+            "categories": {
+              "race-rebuilt": [
+                4,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.25,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.25,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 679,
+                "ttft_ms": [
+                  2776.2,
+                  3125.61,
+                  3125.61
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 1312,
+                "prompt": 1651,
+                "ttft_ms": [
+                  3036.21,
+                  3069.53,
+                  3069.53
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3036.21,
+              3125.61,
+              3125.61
+            ],
+            "e2e_ms": [
+              4378.86,
+              4466.34,
+              4466.34
+            ],
+            "wall_s": 30.3488,
+            "requests_per_s": 0.23065,
+            "correct_per_s": 0.1318,
+            "source": 7286,
+            "kept": 1823,
+            "cached": 1312,
+            "prompt": 2330
+          },
+          "c1": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3052.08,
+                  3120.8,
+                  3181.06
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42923,
+            "ttft_ms": [
+              3052.08,
+              3120.8,
+              3181.06
+            ],
+            "e2e_ms": [
+              4400.55,
+              4476.18,
+              4570.13
+            ],
+            "wall_s": 212.0268,
+            "requests_per_s": 0.22639,
+            "correct_per_s": 0.17451,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 5,
+            "lost": 3,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.125,
+              0.041666666666666664
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3069.32,
+                  3167.25,
+                  3632.35
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3069.32,
+              3167.25,
+              3632.35
+            ],
+            "e2e_ms": [
+              4463.09,
+              4536.57,
+              4970.81
+            ],
+            "wall_s": 107.9588,
+            "requests_per_s": 0.44461,
+            "correct_per_s": 0.34272,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 36,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.625,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 5,
+            "lost": 4,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.16666666666666666,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3208.4,
+                  3235.68,
+                  3244.11
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3208.4,
+              3235.68,
+              3244.11
+            ],
+            "e2e_ms": [
+              4556.04,
+              4637.05,
+              4640.16
+            ],
+            "wall_s": 54.8188,
+            "requests_per_s": 0.87561,
+            "correct_per_s": 0.65671,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 92,
+            "prompt": 5179
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3196.34,
+                  3324.56,
+                  3340.19
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3196.34,
+              3324.56,
+              3340.19
+            ],
+            "e2e_ms": [
+              4587.53,
+              4716.73,
+              4720.76
+            ],
+            "wall_s": 27.7399,
+            "requests_per_s": 1.73036,
+            "correct_per_s": 1.33382,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 88,
+            "prompt": 5179
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3704.08,
+                  3853.49,
+                  3856.63
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43167,
+            "ttft_ms": [
+              3704.08,
+              3853.49,
+              3856.63
+            ],
+            "e2e_ms": [
+              5058.48,
+              5225.36,
+              5230.53
+            ],
+            "wall_s": 15.3567,
+            "requests_per_s": 3.12568,
+            "correct_per_s": 2.40938,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 68,
+            "prompt": 5179
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 731,
+            "categories": {
+              "music": [
+                246,
+                334
+              ],
+              "sound": [
+                258,
+                333
+              ],
+              "speech": [
+                227,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.7031093279839519,
+              0.7584493041749503
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 144,
+            "lost": 76,
+            "recovered": 32,
+            "accuracy_delta_ci95": [
+              -0.06368159203980099,
+              -0.023762376237623763
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2512,
+                "prompt": 98413,
+                "ttft_ms": [
+                  3608.6,
+                  3737.68,
+                  3762.99
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 5088,
+                "prompt": 10948,
+                "ttft_ms": [
+                  3590.1,
+                  3708.64,
+                  3773.42
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43483,
+            "ttft_ms": [
+              3607.33,
+              3733.29,
+              3762.99
+            ],
+            "e2e_ms": [
+              4955.66,
+              5082.67,
+              5110.77
+            ],
+            "wall_s": 313.2767,
+            "requests_per_s": 3.19207,
+            "correct_per_s": 2.3334,
+            "source": 186325,
+            "kept": 47030,
+            "cached": 7600,
+            "prompt": 109361
+          }
+        }
+      },
+      "tetris-50-1": {
+        "ready_s": 148.337,
+        "telemetry": {
+          "samples": 1390,
+          "max_interval_ms": 763,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-1",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 4,
+            "categories": {
+              "race-rebuilt": [
+                4,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.25,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.25,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 1224,
+                "ttft_ms": [
+                  2753.07,
+                  3151.56,
+                  3151.56
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 2587,
+                "prompt": 2926,
+                "ttft_ms": [
+                  3013.02,
+                  3043.0,
+                  3043.0
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3013.02,
+              3151.56,
+              3151.56
+            ],
+            "e2e_ms": [
+              4377.66,
+              4490.52,
+              4490.52
+            ],
+            "wall_s": 30.2742,
+            "requests_per_s": 0.23122,
+            "correct_per_s": 0.13213,
+            "source": 7286,
+            "kept": 3643,
+            "cached": 2587,
+            "prompt": 4150
+          },
+          "c1": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6666666666666666,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3112.58,
+                  3140.55,
+                  3141.7
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42935,
+            "ttft_ms": [
+              3112.58,
+              3140.55,
+              3141.7
+            ],
+            "e2e_ms": [
+              4451.54,
+              4475.11,
+              4492.77
+            ],
+            "wall_s": 212.4491,
+            "requests_per_s": 0.22594,
+            "correct_per_s": 0.17887,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 1,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0625
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3162.1,
+                  3173.83,
+                  3413.52
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42937,
+            "ttft_ms": [
+              3162.1,
+              3173.83,
+              3413.52
+            ],
+            "e2e_ms": [
+              4506.5,
+              4521.87,
+              4764.68
+            ],
+            "wall_s": 108.494,
+            "requests_per_s": 0.44242,
+            "correct_per_s": 0.35947,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6666666666666666,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3234.51,
+                  3381.55,
+                  3392.34
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42989,
+            "ttft_ms": [
+              3234.51,
+              3381.55,
+              3392.34
+            ],
+            "e2e_ms": [
+              4584.12,
+              4731.51,
+              4742.15
+            ],
+            "wall_s": 55.1506,
+            "requests_per_s": 0.87034,
+            "correct_per_s": 0.68902,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 92,
+            "prompt": 7257
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3239.0,
+                  3435.94,
+                  3444.02
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43059,
+            "ttft_ms": [
+              3239.0,
+              3435.94,
+              3444.02
+            ],
+            "e2e_ms": [
+              4635.69,
+              4786.64,
+              4794.54
+            ],
+            "wall_s": 28.1021,
+            "requests_per_s": 1.70806,
+            "correct_per_s": 1.3878,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 88,
+            "prompt": 7257
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3770.38,
+                  3869.43,
+                  3877.37
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43229,
+            "ttft_ms": [
+              3770.38,
+              3869.43,
+              3877.37
+            ],
+            "e2e_ms": [
+              5115.26,
+              5255.29,
+              5261.05
+            ],
+            "wall_s": 15.5152,
+            "requests_per_s": 3.09373,
+            "correct_per_s": 2.51366,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 68,
+            "prompt": 7257
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 767,
+            "categories": {
+              "music": [
+                252,
+                334
+              ],
+              "sound": [
+                268,
+                333
+              ],
+              "speech": [
+                247,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.7415841584158416,
+              0.7941767068273092
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 107,
+            "lost": 44,
+            "recovered": 36,
+            "accuracy_delta_ci95": [
+              -0.026892430278884463,
+              0.00992063492063492
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2464,
+                "prompt": 140349,
+                "ttft_ms": [
+                  3661.03,
+                  3838.88,
+                  3883.89
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 9427,
+                "prompt": 15287,
+                "ttft_ms": [
+                  3588.16,
+                  3767.68,
+                  3834.14
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43675,
+            "ttft_ms": [
+              3654.19,
+              3835.21,
+              3883.12
+            ],
+            "e2e_ms": [
+              4999.84,
+              5181.07,
+              5232.27
+            ],
+            "wall_s": 314.4175,
+            "requests_per_s": 3.18048,
+            "correct_per_s": 2.43943,
+            "source": 186325,
+            "kept": 93305,
+            "cached": 11891,
+            "prompt": 155636
+          }
+        }
+      },
+      "tetris-25-1": {
+        "ready_s": 128.057,
+        "telemetry": {
+          "samples": 1351,
+          "max_interval_ms": 1598,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-1",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 3,
+            "categories": {
+              "race-rebuilt": [
+                3,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.0,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.5,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 679,
+                "ttft_ms": [
+                  2703.47,
+                  3050.52,
+                  3050.52
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 1312,
+                "prompt": 1651,
+                "ttft_ms": [
+                  2980.2,
+                  3020.26,
+                  3020.26
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              2980.2,
+              3050.52,
+              3050.52
+            ],
+            "e2e_ms": [
+              4369.02,
+              4436.86,
+              4436.86
+            ],
+            "wall_s": 30.2522,
+            "requests_per_s": 0.23139,
+            "correct_per_s": 0.09917,
+            "source": 7286,
+            "kept": 1823,
+            "cached": 1312,
+            "prompt": 2330
+          },
+          "c1": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 34,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                9,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5833333333333334,
+              0.8333333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 7,
+            "lost": 6,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.22916666666666666,
+              -0.041666666666666664
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3102.8,
+                  3119.1,
+                  3134.88
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42927,
+            "ttft_ms": [
+              3102.8,
+              3119.1,
+              3134.88
+            ],
+            "e2e_ms": [
+              4448.59,
+              4466.78,
+              4478.71
+            ],
+            "wall_s": 212.1766,
+            "requests_per_s": 0.22623,
+            "correct_per_s": 0.16024,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 35,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6041666666666666,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 7,
+            "lost": 5,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.1875,
+              0.020833333333333332
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3143.7,
+                  3160.93,
+                  3540.1
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3143.7,
+              3160.93,
+              3540.1
+            ],
+            "e2e_ms": [
+              4494.53,
+              4512.18,
+              4815.43
+            ],
+            "wall_s": 108.0668,
+            "requests_per_s": 0.44417,
+            "correct_per_s": 0.32387,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 35,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6041666666666666,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 6,
+            "lost": 5,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.1875,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3222.05,
+                  3378.29,
+                  3389.29
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42931,
+            "ttft_ms": [
+              3222.05,
+              3378.29,
+              3389.29
+            ],
+            "e2e_ms": [
+              4575.16,
+              4735.46,
+              4741.23
+            ],
+            "wall_s": 54.8435,
+            "requests_per_s": 0.87522,
+            "correct_per_s": 0.63818,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 92,
+            "prompt": 5179
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 35,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6041666666666666,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 6,
+            "lost": 5,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.1875,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3394.87,
+                  3755.57,
+                  3759.38
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42991,
+            "ttft_ms": [
+              3394.87,
+              3755.57,
+              3759.38
+            ],
+            "e2e_ms": [
+              4742.85,
+              5101.72,
+              5104.39
+            ],
+            "wall_s": 28.7385,
+            "requests_per_s": 1.67024,
+            "correct_per_s": 1.21788,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 88,
+            "prompt": 5179
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 36,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.625,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 6,
+            "lost": 4,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.16666666666666666,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3740.89,
+                  3840.15,
+                  3855.77
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43167,
+            "ttft_ms": [
+              3740.89,
+              3840.15,
+              3855.77
+            ],
+            "e2e_ms": [
+              5096.69,
+              5239.78,
+              5244.78
+            ],
+            "wall_s": 15.4777,
+            "requests_per_s": 3.10123,
+            "correct_per_s": 2.32592,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 68,
+            "prompt": 5179
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 715,
+            "categories": {
+              "music": [
+                239,
+                334
+              ],
+              "sound": [
+                265,
+                333
+              ],
+              "speech": [
+                211,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.6859421734795613,
+              0.7422885572139304
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 192,
+            "lost": 105,
+            "recovered": 45,
+            "accuracy_delta_ci95": [
+              -0.083248730964467,
+              -0.03803803803803804
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2512,
+                "prompt": 98413,
+                "ttft_ms": [
+                  3542.72,
+                  3724.3,
+                  3839.23
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 5088,
+                "prompt": 10948,
+                "ttft_ms": [
+                  3538.99,
+                  3658.39,
+                  3711.07
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43485,
+            "ttft_ms": [
+              3541.93,
+              3721.54,
+              3835.49
+            ],
+            "e2e_ms": [
+              4901.43,
+              5067.98,
+              5186.98
+            ],
+            "wall_s": 309.8858,
+            "requests_per_s": 3.227,
+            "correct_per_s": 2.3073,
+            "source": 186325,
+            "kept": 47030,
+            "cached": 7600,
+            "prompt": 109361
+          }
+        }
+      },
+      "tetris-25-2": {
+        "ready_s": 134.059,
+        "telemetry": {
+          "samples": 1360,
+          "max_interval_ms": 1505,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-2",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 3,
+            "categories": {
+              "race-rebuilt": [
+                3,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.0,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.5,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 679,
+                "ttft_ms": [
+                  2669.87,
+                  3055.58,
+                  3055.58
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 1312,
+                "prompt": 1651,
+                "ttft_ms": [
+                  2984.12,
+                  3019.2,
+                  3019.2
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              2984.12,
+              3055.58,
+              3055.58
+            ],
+            "e2e_ms": [
+              4373.53,
+              4442.62,
+              4442.62
+            ],
+            "wall_s": 30.1874,
+            "requests_per_s": 0.23189,
+            "correct_per_s": 0.09938,
+            "source": 7286,
+            "kept": 1823,
+            "cached": 1312,
+            "prompt": 2330
+          },
+          "c1": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 34,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                9,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5833333333333334,
+              0.8333333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 7,
+            "lost": 6,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.22916666666666666,
+              -0.041666666666666664
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3102.84,
+                  3122.78,
+                  3146.06
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42927,
+            "ttft_ms": [
+              3102.84,
+              3122.78,
+              3146.06
+            ],
+            "e2e_ms": [
+              4446.59,
+              4463.19,
+              4482.65
+            ],
+            "wall_s": 212.0488,
+            "requests_per_s": 0.22636,
+            "correct_per_s": 0.16034,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c2": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 35,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6041666666666666,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 6,
+            "lost": 5,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.1875,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3137.85,
+                  3151.37,
+                  3374.37
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42931,
+            "ttft_ms": [
+              3137.85,
+              3151.37,
+              3374.37
+            ],
+            "e2e_ms": [
+              4493.4,
+              4531.08,
+              4716.67
+            ],
+            "wall_s": 108.0158,
+            "requests_per_s": 0.44438,
+            "correct_per_s": 0.32403,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c4": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 35,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6041666666666666,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 6,
+            "lost": 5,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.1875,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3220.8,
+                  3378.53,
+                  3388.91
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42931,
+            "ttft_ms": [
+              3220.8,
+              3378.53,
+              3388.91
+            ],
+            "e2e_ms": [
+              4573.2,
+              4738.55,
+              4743.65
+            ],
+            "wall_s": 54.9589,
+            "requests_per_s": 0.87338,
+            "correct_per_s": 0.63684,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 92,
+            "prompt": 5179
+          },
+          "c8": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 35,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6041666666666666,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 6,
+            "lost": 5,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.1875,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3214.72,
+                  3408.41,
+                  3413.54
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42989,
+            "ttft_ms": [
+              3214.72,
+              3408.41,
+              3413.54
+            ],
+            "e2e_ms": [
+              4664.62,
+              4771.4,
+              4773.94
+            ],
+            "wall_s": 28.1167,
+            "requests_per_s": 1.70717,
+            "correct_per_s": 1.24481,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 88,
+            "prompt": 5179
+          },
+          "c16": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 35,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6041666666666666,
+              0.8333333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 6,
+            "lost": 5,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.1875,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3707.12,
+                  3853.45,
+                  3860.42
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43169,
+            "ttft_ms": [
+              3707.12,
+              3853.45,
+              3860.42
+            ],
+            "e2e_ms": [
+              5056.8,
+              5228.77,
+              5235.19
+            ],
+            "wall_s": 15.3815,
+            "requests_per_s": 3.12064,
+            "correct_per_s": 2.27546,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 68,
+            "prompt": 5179
+          },
+          "quality": {
+            "baseline": "full-2",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 715,
+            "categories": {
+              "music": [
+                239,
+                334
+              ],
+              "sound": [
+                265,
+                333
+              ],
+              "speech": [
+                211,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.6859421734795613,
+              0.7422885572139304
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 193,
+            "lost": 105,
+            "recovered": 45,
+            "accuracy_delta_ci95": [
+              -0.08358208955223881,
+              -0.03788634097706879
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2512,
+                "prompt": 98413,
+                "ttft_ms": [
+                  3631.25,
+                  3742.98,
+                  3788.86
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 5088,
+                "prompt": 10948,
+                "ttft_ms": [
+                  3578.81,
+                  3688.97,
+                  3742.39
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43485,
+            "ttft_ms": [
+              3621.57,
+              3740.42,
+              3788.39
+            ],
+            "e2e_ms": [
+              4970.26,
+              5088.53,
+              5135.61
+            ],
+            "wall_s": 312.9194,
+            "requests_per_s": 3.19571,
+            "correct_per_s": 2.28493,
+            "source": 186325,
+            "kept": 47030,
+            "cached": 7600,
+            "prompt": 109361
+          }
+        }
+      },
+      "tetris-50-2": {
+        "ready_s": 132.051,
+        "telemetry": {
+          "samples": 1369,
+          "max_interval_ms": 1289,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-2",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 4,
+            "categories": {
+              "race-rebuilt": [
+                4,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.25,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.25,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 1224,
+                "ttft_ms": [
+                  2952.66,
+                  3035.68,
+                  3035.68
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 2587,
+                "prompt": 2926,
+                "ttft_ms": [
+                  2972.6,
+                  3052.94,
+                  3052.94
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              2972.6,
+              3052.94,
+              3052.94
+            ],
+            "e2e_ms": [
+              4343.73,
+              4420.89,
+              4420.89
+            ],
+            "wall_s": 30.6136,
+            "requests_per_s": 0.22866,
+            "correct_per_s": 0.13066,
+            "source": 7286,
+            "kept": 3643,
+            "cached": 2587,
+            "prompt": 4150
+          },
+          "c1": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6666666666666666,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3104.98,
+                  3127.46,
+                  3130.3
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42935,
+            "ttft_ms": [
+              3104.98,
+              3127.46,
+              3130.3
+            ],
+            "e2e_ms": [
+              4448.8,
+              4472.47,
+              4506.38
+            ],
+            "wall_s": 212.2502,
+            "requests_per_s": 0.22615,
+            "correct_per_s": 0.17903,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c2": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3154.68,
+                  3318.11,
+                  3653.68
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42939,
+            "ttft_ms": [
+              3154.68,
+              3318.11,
+              3653.68
+            ],
+            "e2e_ms": [
+              4502.44,
+              4762.46,
+              4988.71
+            ],
+            "wall_s": 109.3941,
+            "requests_per_s": 0.43878,
+            "correct_per_s": 0.35651,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c4": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6666666666666666,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3225.35,
+                  3438.36,
+                  3441.74
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3225.35,
+              3438.36,
+              3441.74
+            ],
+            "e2e_ms": [
+              4587.32,
+              4788.49,
+              4790.41
+            ],
+            "wall_s": 55.3128,
+            "requests_per_s": 0.86779,
+            "correct_per_s": 0.687,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 92,
+            "prompt": 7257
+          },
+          "c8": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3305.27,
+                  3424.1,
+                  3432.79
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43059,
+            "ttft_ms": [
+              3305.27,
+              3424.1,
+              3432.79
+            ],
+            "e2e_ms": [
+              4700.89,
+              4770.16,
+              4779.6
+            ],
+            "wall_s": 28.2456,
+            "requests_per_s": 1.69938,
+            "correct_per_s": 1.38075,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 88,
+            "prompt": 7257
+          },
+          "c16": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3761.94,
+                  3875.75,
+                  3886.58
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43231,
+            "ttft_ms": [
+              3761.94,
+              3875.75,
+              3886.58
+            ],
+            "e2e_ms": [
+              5112.52,
+              5254.65,
+              5263.23
+            ],
+            "wall_s": 15.5212,
+            "requests_per_s": 3.09254,
+            "correct_per_s": 2.51269,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 68,
+            "prompt": 7257
+          },
+          "quality": {
+            "baseline": "full-2",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 768,
+            "categories": {
+              "music": [
+                252,
+                334
+              ],
+              "sound": [
+                269,
+                333
+              ],
+              "speech": [
+                247,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.7417417417417418,
+              0.7956564659427443
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 108,
+            "lost": 44,
+            "recovered": 37,
+            "accuracy_delta_ci95": [
+              -0.02576808721506442,
+              0.011
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2464,
+                "prompt": 140349,
+                "ttft_ms": [
+                  3650.31,
+                  3844.6,
+                  3894.15
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 9427,
+                "prompt": 15287,
+                "ttft_ms": [
+                  3565.97,
+                  3766.98,
+                  3810.61
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43677,
+            "ttft_ms": [
+              3642.24,
+              3841.15,
+              3887.32
+            ],
+            "e2e_ms": [
+              4995.06,
+              5192.03,
+              5243.61
+            ],
+            "wall_s": 314.664,
+            "requests_per_s": 3.17799,
+            "correct_per_s": 2.4407,
+            "source": 186325,
+            "kept": 93305,
+            "cached": 11891,
+            "prompt": 155636
+          }
+        }
+      },
+      "triage-25-2": {
+        "ready_s": 130.05,
+        "telemetry": {
+          "samples": 1356,
+          "max_interval_ms": 1730,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-2",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 4,
+            "categories": {
+              "race-rebuilt": [
+                4,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.25,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.25,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 679,
+                "ttft_ms": [
+                  2800.66,
+                  3129.34,
+                  3129.34
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 1312,
+                "prompt": 1651,
+                "ttft_ms": [
+                  3030.15,
+                  3068.53,
+                  3068.53
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3030.15,
+              3129.34,
+              3129.34
+            ],
+            "e2e_ms": [
+              4370.26,
+              4469.94,
+              4469.94
+            ],
+            "wall_s": 30.4198,
+            "requests_per_s": 0.23011,
+            "correct_per_s": 0.13149,
+            "source": 7286,
+            "kept": 1823,
+            "cached": 1312,
+            "prompt": 2330
+          },
+          "c1": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3097.15,
+                  3108.68,
+                  3110.32
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42923,
+            "ttft_ms": [
+              3097.15,
+              3108.68,
+              3110.32
+            ],
+            "e2e_ms": [
+              4439.69,
+              4449.94,
+              4455.37
+            ],
+            "wall_s": 211.6884,
+            "requests_per_s": 0.22675,
+            "correct_per_s": 0.17479,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c2": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3136.42,
+                  3157.76,
+                  3440.01
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3136.42,
+              3157.76,
+              3440.01
+            ],
+            "e2e_ms": [
+              4484.83,
+              4509.27,
+              4767.24
+            ],
+            "wall_s": 107.7895,
+            "requests_per_s": 0.44531,
+            "correct_per_s": 0.34326,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c4": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 36,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                10,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.625,
+              0.8541666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 5,
+            "lost": 4,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.16666666666666666,
+              -0.020833333333333332
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3218.28,
+                  3241.21,
+                  3242.53
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3218.28,
+              3241.21,
+              3242.53
+            ],
+            "e2e_ms": [
+              4571.39,
+              4619.52,
+              4623.27
+            ],
+            "wall_s": 54.8442,
+            "requests_per_s": 0.87521,
+            "correct_per_s": 0.6564,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 92,
+            "prompt": 5179
+          },
+          "c8": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3377.77,
+                  3556.15,
+                  3568.97
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3377.77,
+              3556.15,
+              3568.97
+            ],
+            "e2e_ms": [
+              4733.12,
+              4914.51,
+              4923.38
+            ],
+            "wall_s": 28.376,
+            "requests_per_s": 1.69157,
+            "correct_per_s": 1.30392,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 88,
+            "prompt": 5179
+          },
+          "c16": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                11,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 76,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3466.17,
+                  5432.88,
+                  5437.01
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43067,
+            "ttft_ms": [
+              3466.17,
+              5432.88,
+              5437.01
+            ],
+            "e2e_ms": [
+              4864.71,
+              6871.64,
+              6878.6
+            ],
+            "wall_s": 16.6042,
+            "requests_per_s": 2.89084,
+            "correct_per_s": 2.22835,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 76,
+            "prompt": 5179
+          },
+          "quality": {
+            "baseline": "full-2",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 731,
+            "categories": {
+              "music": [
+                246,
+                334
+              ],
+              "sound": [
+                258,
+                333
+              ],
+              "speech": [
+                227,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.7031093279839519,
+              0.7584493041749503
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 143,
+            "lost": 76,
+            "recovered": 32,
+            "accuracy_delta_ci95": [
+              -0.06370070778564206,
+              -0.023928215353938187
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2524,
+                "prompt": 98413,
+                "ttft_ms": [
+                  3638.66,
+                  3769.73,
+                  4976.2
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 5088,
+                "prompt": 10948,
+                "ttft_ms": [
+                  3557.36,
+                  3698.81,
+                  4309.78
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43459,
+            "ttft_ms": [
+              3629.27,
+              3765.04,
+              4973.17
+            ],
+            "e2e_ms": [
+              4987.21,
+              5659.36,
+              7206.94
+            ],
+            "wall_s": 319.5799,
+            "requests_per_s": 3.12911,
+            "correct_per_s": 2.28738,
+            "source": 186325,
+            "kept": 47030,
+            "cached": 7612,
+            "prompt": 109361
+          }
+        }
+      },
+      "triage-50-2": {
+        "ready_s": 210.158,
+        "telemetry": {
+          "samples": 1472,
+          "max_interval_ms": 1298,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-2",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 5,
+            "categories": {
+              "race-rebuilt": [
+                5,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.5,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 1224,
+                "ttft_ms": [
+                  3173.53,
+                  3265.72,
+                  3265.72
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 2587,
+                "prompt": 2926,
+                "ttft_ms": [
+                  2967.54,
+                  2990.31,
+                  2990.31
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              2969.42,
+              3265.72,
+              3265.72
+            ],
+            "e2e_ms": [
+              4354.28,
+              4638.24,
+              4638.24
+            ],
+            "wall_s": 31.0803,
+            "requests_per_s": 0.22522,
+            "correct_per_s": 0.16087,
+            "source": 7286,
+            "kept": 3643,
+            "cached": 2587,
+            "prompt": 4150
+          },
+          "c1": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3105.34,
+                  3677.69,
+                  4390.64
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42933,
+            "ttft_ms": [
+              3105.34,
+              3677.69,
+              4390.64
+            ],
+            "e2e_ms": [
+              4443.82,
+              4819.78,
+              5977.34
+            ],
+            "wall_s": 214.2154,
+            "requests_per_s": 0.22407,
+            "correct_per_s": 0.17739,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c2": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.041666666666666664
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3377.81,
+                  4840.3,
+                  6202.89
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42937,
+            "ttft_ms": [
+              3377.81,
+              4840.3,
+              6202.89
+            ],
+            "e2e_ms": [
+              4613.63,
+              6381.53,
+              8617.07
+            ],
+            "wall_s": 116.7361,
+            "requests_per_s": 0.41118,
+            "correct_per_s": 0.33409,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c4": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                12,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.041666666666666664
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3265.79,
+                  3728.85,
+                  3738.21
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3265.79,
+              3728.85,
+              3738.21
+            ],
+            "e2e_ms": [
+              4617.0,
+              4932.47,
+              4941.48
+            ],
+            "wall_s": 56.0861,
+            "requests_per_s": 0.85583,
+            "correct_per_s": 0.69536,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 92,
+            "prompt": 7257
+          },
+          "c8": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 37,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                12,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6458333333333334,
+              0.875
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 3,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.14583333333333334,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3418.51,
+                  3555.18,
+                  3564.09
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43061,
+            "ttft_ms": [
+              3418.51,
+              3555.18,
+              3564.09
+            ],
+            "e2e_ms": [
+              4765.24,
+              4910.39,
+              4921.22
+            ],
+            "wall_s": 28.6206,
+            "requests_per_s": 1.67711,
+            "correct_per_s": 1.29277,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 88,
+            "prompt": 7257
+          },
+          "c16": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3777.66,
+                  3890.22,
+                  3902.17
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43229,
+            "ttft_ms": [
+              3777.66,
+              3890.22,
+              3902.17
+            ],
+            "e2e_ms": [
+              5132.71,
+              5272.29,
+              5280.91
+            ],
+            "wall_s": 15.5628,
+            "requests_per_s": 3.08428,
+            "correct_per_s": 2.44172,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 68,
+            "prompt": 7257
+          },
+          "quality": {
+            "baseline": "full-2",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 757,
+            "categories": {
+              "music": [
+                249,
+                334
+              ],
+              "sound": [
+                270,
+                333
+              ],
+              "speech": [
+                238,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.7294589178356713,
+              0.7839444995044599
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 78,
+            "lost": 39,
+            "recovered": 21,
+            "accuracy_delta_ci95": [
+              -0.03403403403403404,
+              -0.002967359050445104
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2464,
+                "prompt": 140349,
+                "ttft_ms": [
+                  3454.17,
+                  3794.45,
+                  3841.67
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 9427,
+                "prompt": 15287,
+                "ttft_ms": [
+                  3410.42,
+                  3709.06,
+                  3812.43
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43697,
+            "ttft_ms": [
+              3450.59,
+              3791.03,
+              3840.63
+            ],
+            "e2e_ms": [
+              4847.17,
+              5143.94,
+              5195.72
+            ],
+            "wall_s": 308.6554,
+            "requests_per_s": 3.23986,
+            "correct_per_s": 2.45257,
+            "source": 186325,
+            "kept": 93305,
+            "cached": 11891,
+            "prompt": 155636
+          }
+        }
+      },
+      "uniform-25-2": {
+        "ready_s": 176.076,
+        "telemetry": {
+          "samples": 1387,
+          "max_interval_ms": 780,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-2",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 3,
+            "categories": {
+              "race-rebuilt": [
+                3,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.25,
+              0.6666666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 3,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.3333333333333333,
+              -0.25
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 679,
+                "ttft_ms": [
+                  2822.48,
+                  3035.65,
+                  3035.65
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 1312,
+                "prompt": 1651,
+                "ttft_ms": [
+                  2958.28,
+                  2988.58,
+                  2988.58
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              2958.28,
+              3035.65,
+              3035.65
+            ],
+            "e2e_ms": [
+              4342.79,
+              4413.64,
+              4413.64
+            ],
+            "wall_s": 30.4117,
+            "requests_per_s": 0.23017,
+            "correct_per_s": 0.09865,
+            "source": 7286,
+            "kept": 1823,
+            "cached": 1312,
+            "prompt": 2330
+          },
+          "c1": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 9,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3027.69,
+                  3055.46,
+                  3099.42
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42925,
+            "ttft_ms": [
+              3027.69,
+              3055.46,
+              3099.42
+            ],
+            "e2e_ms": [
+              4408.58,
+              4433.63,
+              4443.69
+            ],
+            "wall_s": 210.5907,
+            "requests_per_s": 0.22793,
+            "correct_per_s": 0.15195,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c2": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 10,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3058.97,
+                  3079.78,
+                  3411.63
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3058.97,
+              3079.78,
+              3411.63
+            ],
+            "e2e_ms": [
+              4446.24,
+              4469.75,
+              4738.74
+            ],
+            "wall_s": 107.0496,
+            "requests_per_s": 0.44839,
+            "correct_per_s": 0.29893,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 96,
+            "prompt": 5179
+          },
+          "c4": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 9,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3110.97,
+                  3234.05,
+                  3250.33
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42929,
+            "ttft_ms": [
+              3110.97,
+              3234.05,
+              3250.33
+            ],
+            "e2e_ms": [
+              4504.29,
+              4597.53,
+              4611.02
+            ],
+            "wall_s": 54.1975,
+            "requests_per_s": 0.88565,
+            "correct_per_s": 0.59043,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 92,
+            "prompt": 5179
+          },
+          "c8": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 10,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3196.1,
+                  3321.58,
+                  3334.48
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3196.1,
+              3321.58,
+              3334.48
+            ],
+            "e2e_ms": [
+              4590.42,
+              4709.73,
+              4715.81
+            ],
+            "wall_s": 27.717,
+            "requests_per_s": 1.73179,
+            "correct_per_s": 1.15453,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 88,
+            "prompt": 5179
+          },
+          "c16": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 32,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                14,
+                16
+              ],
+              "speech": [
+                8,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.5208333333333334,
+              0.7916666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 8,
+            "lost": 8,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.2708333333333333,
+              -0.08333333333333333
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 5179,
+                "ttft_ms": [
+                  3413.16,
+                  5035.34,
+                  5038.39
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43097,
+            "ttft_ms": [
+              3413.16,
+              5035.34,
+              5038.39
+            ],
+            "e2e_ms": [
+              4795.17,
+              6456.06,
+              6461.7
+            ],
+            "wall_s": 16.0862,
+            "requests_per_s": 2.98392,
+            "correct_per_s": 1.98928,
+            "source": 8369,
+            "kept": 2113,
+            "cached": 68,
+            "prompt": 5179
+          },
+          "quality": {
+            "baseline": "full-2",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 704,
+            "categories": {
+              "music": [
+                245,
+                334
+              ],
+              "sound": [
+                261,
+                333
+              ],
+              "speech": [
+                198,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.6753507014028056,
+              0.7333333333333333
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 189,
+            "lost": 109,
+            "recovered": 38,
+            "accuracy_delta_ci95": [
+              -0.09547738693467336,
+              -0.04880478087649402
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2520,
+                "prompt": 98413,
+                "ttft_ms": [
+                  3381.92,
+                  3474.79,
+                  3581.14
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 5088,
+                "prompt": 10948,
+                "ttft_ms": [
+                  3356.44,
+                  3435.99,
+                  3586.91
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43461,
+            "ttft_ms": [
+              3378.89,
+              3470.94,
+              3582.21
+            ],
+            "e2e_ms": [
+              4764.31,
+              4890.9,
+              6377.86
+            ],
+            "wall_s": 303.3518,
+            "requests_per_s": 3.2965,
+            "correct_per_s": 2.32074,
+            "source": 186325,
+            "kept": 47030,
+            "cached": 7608,
+            "prompt": 109361
+          }
+        }
+      },
+      "uniform-50-2": {
+        "ready_s": 106.416,
+        "telemetry": {
+          "samples": 1297,
+          "max_interval_ms": 1687,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "full-2",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 5,
+            "categories": {
+              "race-rebuilt": [
+                5,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.5,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 1,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 0,
+                "prompt": 1224,
+                "ttft_ms": [
+                  2751.32,
+                  3053.57,
+                  3053.57
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 2587,
+                "prompt": 2926,
+                "ttft_ms": [
+                  2975.93,
+                  3031.89,
+                  3031.89
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              2975.93,
+              3053.57,
+              3053.57
+            ],
+            "e2e_ms": [
+              4372.38,
+              4447.69,
+              4447.69
+            ],
+            "wall_s": 30.38,
+            "requests_per_s": 0.23041,
+            "correct_per_s": 0.16458,
+            "source": 7286,
+            "kept": 3643,
+            "cached": 2587,
+            "prompt": 4150
+          },
+          "c1": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3048.2,
+                  3061.33,
+                  3064.92
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42933,
+            "ttft_ms": [
+              3048.2,
+              3061.33,
+              3064.92
+            ],
+            "e2e_ms": [
+              4437.69,
+              4446.33,
+              4457.18
+            ],
+            "wall_s": 211.8562,
+            "requests_per_s": 0.22657,
+            "correct_per_s": 0.18881,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c2": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 96,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3069.9,
+                  3092.73,
+                  3436.84
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42937,
+            "ttft_ms": [
+              3069.9,
+              3092.73,
+              3436.84
+            ],
+            "e2e_ms": [
+              4457.45,
+              4485.84,
+              4760.78
+            ],
+            "wall_s": 107.4372,
+            "requests_per_s": 0.44677,
+            "correct_per_s": 0.37231,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 96,
+            "prompt": 7257
+          },
+          "c4": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 2,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 92,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3120.77,
+                  3236.87,
+                  3251.1
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42987,
+            "ttft_ms": [
+              3120.77,
+              3236.87,
+              3251.1
+            ],
+            "e2e_ms": [
+              4511.41,
+              4642.99,
+              4649.74
+            ],
+            "wall_s": 54.3735,
+            "requests_per_s": 0.88278,
+            "correct_per_s": 0.71726,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 92,
+            "prompt": 7257
+          },
+          "c8": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 39,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7083333333333334,
+              0.9166666666666666
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 1,
+            "lost": 1,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.0625,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 88,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3228.52,
+                  3369.65,
+                  3394.0
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43059,
+            "ttft_ms": [
+              3228.52,
+              3369.65,
+              3394.0
+            ],
+            "e2e_ms": [
+              4624.19,
+              4767.36,
+              4782.58
+            ],
+            "wall_s": 27.9205,
+            "requests_per_s": 1.71916,
+            "correct_per_s": 1.39682,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 88,
+            "prompt": 7257
+          },
+          "c16": {
+            "baseline": "full-2",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 38,
+            "categories": {
+              "music": [
+                10,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                13,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.6875,
+              0.8958333333333334
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 2,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              -0.10416666666666667,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 68,
+                "prompt": 7257,
+                "ttft_ms": [
+                  3463.89,
+                  5042.06,
+                  5059.17
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43239,
+            "ttft_ms": [
+              3463.89,
+              5042.06,
+              5059.17
+            ],
+            "e2e_ms": [
+              4857.67,
+              6470.43,
+              6471.83
+            ],
+            "wall_s": 16.2158,
+            "requests_per_s": 2.96008,
+            "correct_per_s": 2.3434,
+            "source": 8369,
+            "kept": 4191,
+            "cached": 68,
+            "prompt": 7257
+          },
+          "quality": {
+            "baseline": "full-2",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 763,
+            "categories": {
+              "music": [
+                249,
+                334
+              ],
+              "sound": [
+                270,
+                333
+              ],
+              "speech": [
+                244,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.736318407960199,
+              0.7901606425702812
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 95,
+            "lost": 41,
+            "recovered": 29,
+            "accuracy_delta_ci95": [
+              -0.029441624365482234,
+              0.005030181086519115
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 2464,
+                "prompt": 140349,
+                "ttft_ms": [
+                  3406.24,
+                  3564.53,
+                  3669.09
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 9427,
+                "prompt": 15287,
+                "ttft_ms": [
+                  3363.75,
+                  3475.99,
+                  3701.28
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43753,
+            "ttft_ms": [
+              3403.47,
+              3559.89,
+              3669.09
+            ],
+            "e2e_ms": [
+              4794.46,
+              4953.09,
+              5053.59
+            ],
+            "wall_s": 304.2618,
+            "requests_per_s": 3.28664,
+            "correct_per_s": 2.50771,
+            "source": 186325,
+            "kept": 93305,
+            "cached": 11891,
+            "prompt": 155636
+          }
+        }
+      },
+      "full-2": {
+        "ready_s": 116.053,
+        "telemetry": {
+          "samples": 1377,
+          "max_interval_ms": 767,
+          "startup_peak_mib": 42520
+        },
+        "cohorts": {
+          "warmup": {
+            "baseline": "native",
+            "requests": 7,
+            "recordings": 2,
+            "correct": 5,
+            "categories": {
+              "race-rebuilt": [
+                5,
+                7
+              ]
+            },
+            "accuracy_ci95": [
+              0.5,
+              1.0
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 2,
+                "cached": 4,
+                "prompt": 2315,
+                "ttft_ms": [
+                  3102.84,
+                  3119.16,
+                  3119.16
+                ]
+              },
+              "followup": {
+                "requests": 5,
+                "cached": 5139,
+                "prompt": 5478,
+                "ttft_ms": [
+                  2995.01,
+                  3047.02,
+                  3047.02
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43545,
+            "ttft_ms": [
+              3011.55,
+              3119.16,
+              3119.16
+            ],
+            "e2e_ms": [
+              4409.35,
+              4538.18,
+              4538.18
+            ],
+            "wall_s": 31.2297,
+            "requests_per_s": 0.22415,
+            "correct_per_s": 0.1601,
+            "source": 7286,
+            "kept": 7286,
+            "cached": 5143,
+            "prompt": 7793
+          },
+          "c1": {
+            "baseline": "native",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 1,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 188,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3057.67,
+                  3087.62,
+                  3119.34
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42933,
+            "ttft_ms": [
+              3057.67,
+              3087.62,
+              3119.34
+            ],
+            "e2e_ms": [
+              4445.01,
+              4479.63,
+              4496.2
+            ],
+            "wall_s": 212.3669,
+            "requests_per_s": 0.22602,
+            "correct_per_s": 0.18835,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 188,
+            "prompt": 11435
+          },
+          "c2": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 1,
+            "lost": 0,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0625
+            ],
+            "peak_inflight": 2,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 184,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3091.51,
+                  3195.87,
+                  3437.38
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 42991,
+            "ttft_ms": [
+              3091.51,
+              3195.87,
+              3437.38
+            ],
+            "e2e_ms": [
+              4487.98,
+              4595.18,
+              4780.57
+            ],
+            "wall_s": 108.2078,
+            "requests_per_s": 0.44359,
+            "correct_per_s": 0.36966,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 184,
+            "prompt": 11435
+          },
+          "c4": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 4,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 176,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3148.48,
+                  3237.32,
+                  3297.51
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43069,
+            "ttft_ms": [
+              3148.48,
+              3237.32,
+              3297.51
+            ],
+            "e2e_ms": [
+              4550.87,
+              4693.81,
+              4700.3
+            ],
+            "wall_s": 54.8866,
+            "requests_per_s": 0.87453,
+            "correct_per_s": 0.72877,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 176,
+            "prompt": 11435
+          },
+          "c8": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 0,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 8,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 160,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3312.72,
+                  3424.79,
+                  3433.88
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43203,
+            "ttft_ms": [
+              3312.72,
+              3424.79,
+              3433.88
+            ],
+            "e2e_ms": [
+              4694.3,
+              4835.93,
+              4838.77
+            ],
+            "wall_s": 28.3335,
+            "requests_per_s": 1.69411,
+            "correct_per_s": 1.41175,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 160,
+            "prompt": 11435
+          },
+          "c16": {
+            "baseline": "full-1",
+            "requests": 48,
+            "recordings": 48,
+            "correct": 40,
+            "categories": {
+              "music": [
+                11,
+                16
+              ],
+              "sound": [
+                15,
+                16
+              ],
+              "speech": [
+                14,
+                16
+              ]
+            },
+            "accuracy_ci95": [
+              0.7291666666666666,
+              0.9375
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 1,
+            "lost": 0,
+            "recovered": 0,
+            "accuracy_delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 48,
+                "cached": 128,
+                "prompt": 11435,
+                "ttft_ms": [
+                  3643.98,
+                  3776.0,
+                  5282.64
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43507,
+            "ttft_ms": [
+              3643.98,
+              3776.0,
+              5282.64
+            ],
+            "e2e_ms": [
+              5060.68,
+              6729.94,
+              6734.81
+            ],
+            "wall_s": 16.8104,
+            "requests_per_s": 2.85538,
+            "correct_per_s": 2.37948,
+            "source": 8369,
+            "kept": 8369,
+            "cached": 128,
+            "prompt": 11435
+          },
+          "quality": {
+            "baseline": "full-1",
+            "requests": 1000,
+            "recordings": 904,
+            "correct": 775,
+            "categories": {
+              "music": [
+                255,
+                334
+              ],
+              "sound": [
+                272,
+                333
+              ],
+              "speech": [
+                248,
+                333
+              ]
+            },
+            "accuracy_ci95": [
+              0.75,
+              0.8012048192771084
+            ],
+            "capped": 0,
+            "failed": 0,
+            "changed": 4,
+            "lost": 1,
+            "recovered": 1,
+            "accuracy_delta_ci95": [
+              -0.0029910269192422734,
+              0.002997002997002997
+            ],
+            "peak_inflight": 16,
+            "phases": {
+              "first": {
+                "requests": 904,
+                "cached": 3552,
+                "prompt": 224638,
+                "ttft_ms": [
+                  3521.69,
+                  5165.66,
+                  5266.3
+                ]
+              },
+              "followup": {
+                "requests": 96,
+                "cached": 18158,
+                "prompt": 24018,
+                "ttft_ms": [
+                  3486.52,
+                  3955.28,
+                  5129.17
+                ]
+              }
+            },
+            "timing_status": "sampled",
+            "device_peak_mib": 43705,
+            "ttft_ms": [
+              3518.67,
+              5154.8,
+              5262.22
+            ],
+            "e2e_ms": [
+              4911.51,
+              6664.79,
+              6704.34
+            ],
+            "wall_s": 346.4794,
+            "requests_per_s": 2.88617,
+            "correct_per_s": 2.23679,
+            "source": 186325,
+            "kept": 186325,
+            "cached": 21710,
+            "prompt": 248656
+          }
+        }
+      }
+    }
   }
 }

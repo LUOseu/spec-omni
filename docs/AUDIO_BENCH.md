@@ -4,6 +4,15 @@ Measure audio-in, text-out generation on a private [SGLang Chat Completions serv
 
 ## Single-GPU QA matrix
 
+[Measured comparisons](AUDIT_REPORT.md#mmau-test-mini-on-a-single-gpu) · [Per-cohort CSV](audio-results.csv) · [Interactive dashboard](auditor.html)
+
+The CSV keeps the launch and cohort as separate columns. The `ready_s` and
+`startup_peak_mib` fields repeat launch-level information on each row.
+Empty fields indicate withheld or inapplicable observations. The `low`
+and `high` columns are recording-cluster bootstrap endpoints as fractions.
+Regenerate the CSV after validating the archive with
+`python scripts/audio_results.py --write`.
+
 The [matrix runner](../scripts/bench_audio_matrix.py) uses a fresh loopback
 SGLang server per policy and repetition. Native SGLang is a serial
 admission control. Compare its first-question responses to Full at c1.

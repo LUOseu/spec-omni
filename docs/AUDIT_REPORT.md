@@ -14,7 +14,7 @@ checkpoint. That requires an independent voice-cloning evaluation.
 - SGLang-Omni 在同一段 13 帧码本上重复 10 次，得到 10 份不同 PCM。复验上游 [#6466](https://github.com/sgl-project/sglang-omni/pull/6466) 后，6 种长度的重复结果各自一致。4 次独立服务启动的交叉实验中，非流式的 320 份不同 PCM 收敛到 1 份。流式输出保持一致，16 并发时两版仍会卡顿。
 - 四种引擎的查表模型检验均未拒绝各自的目标路径分布。统计结果只覆盖表中的版本和输入，不授予引擎整体无损认证。
 - 免训练残差验证在两张 NVIDIA 卡的 FP32 对照上逐帧匹配，BF16 下均发生分叉。没有据此前向次数推算速度，也没有把该路径设为默认。
-- 单张 RTX A6000 加 30 GiB CPU 权重卸载，完成 24 次 Qwen3-Omni 服务启动和 168 次问答。两条开发录音里，50% Triage 的答案和停止原因全部匹配。均匀采样同样答对 5/7，却改变了一个错误选项。这个小样本无法确定整体精度或速度。
+- [MMAU test-mini 实测](#mmau-test-mini-on-a-single-gpu)覆盖 904 条录音和 1,000 题。单张 RTX A6000 加 30 GiB CPU 卸载，完整音频两轮均为 775 分。保留一半时 TETRIS 前置信号为 767 / 768，保留四分之一时 Triage 为 731 / 731。即使两次完整音频总分相同，也有 4 道题换了选项。没有一种压缩策略保持全部答案不变。
 
 ## A sampler that lost a third of the target mass
 
@@ -453,6 +453,83 @@ proportional change in allocated memory. The two Full wall times in
 one block differed by up to 10.74% of their mean. With that variability
 we make no speed claim. See the [reproduction commands](AUDIO_BENCH.md#reproduce-the-seven-question-integration-pilot)
 and [per-launch statistics](audits/summary.json).
+
+### MMAU test-mini on a single GPU
+
+On 1,000 questions from 904 recordings, keeping half of the audio tokens
+with the TETRIS signal gave the closest observed total to Full among the
+three selectors. **It still lost 44 answers that Full got right in each
+pass.** The first pass also recovered 36 errors. A net change of eight
+answers hides 80 transitions between right and wrong.
+
+[Raw launches](audits/mmau-matrix/) · [All client cohorts as CSV](audio-results.csv) · [Interactive results in Chinese](auditor.html) · [Protocol](AUDIO_BENCH.md#single-gpu-qa-matrix)
+
+Each pair below gives the forward and reverse passes in chronological
+order. We compare each compressed run to Full in that pass. “Changed”
+counts a different response or stop reason, even when both answers were
+wrong. Full compares against the first Full run. The two repeated Full
+runs differ on **four questions**, despite identical totals. One answer
+was lost and one recovered. Two wrong choices changed to other wrong choices.
+
+| Policy | Audio tokens | Correct / 1,000 | Changed | Lost | Recovered | Different across repeats |
+|---|---:|---:|---:|---:|---:|---:|
+| Full | 186,325 | 775 / 775 | 0 / 4 | 0 / 1 | 0 / 1 | 4 |
+| Uniform 50% | 93,305 | 763 / 763 | 94 / 95 | 40 / 41 | 28 / 29 | 0 |
+| Triage 50% | 93,305 | 757 / 757 | 77 / 78 | 38 / 39 | 20 / 21 | 0 |
+| TETRIS signal 50% | 93,305 | 767 / 768 | 107 / 108 | 44 / 44 | 36 / 37 | 1 |
+| Uniform 25% | 47,030 | 704 / 704 | 190 / 189 | 110 / 109 | 39 / 38 | 0 |
+| Triage 25% | 47,030 | 731 / 731 | 144 / 143 | 76 / 76 | 32 / 32 | 1 |
+| TETRIS signal 25% | 47,030 | 715 / 715 | 192 / 193 | 105 / 105 | 45 / 45 | 0 |
+
+At 25% retention Triage had the highest measured total among selectors.
+On the speech subset its two runs both scored 227/333, compared with
+198/333 for Uniform, 211/333 for the transition signal and 248/333 for
+Full. No policy preserved all answers. Triage uses a published linear
+prior. TETRIS here uses only the intermediate audio encoder signal,
+without decoder pruning. The budget controller remains experimental.
+
+For the first 50% TETRIS run the paired accuracy change was −0.8 percentage
+points, with a 95% recording-level bootstrap interval of −2.69 to +0.99.
+For 25% Triage it was −4.4 points, interval −6.37 to −2.38. These are
+descriptive intervals from 1,000 resamples of whole recordings per pair,
+without correction for selecting among policies. Repeated passes use the
+same items. We neither pool them nor infer an accuracy tie from an interval
+containing zero. Counts are for our letter-only prompt and exact parser on
+the [pinned export](audits/mmau-manifest.json). They are not official
+leaderboard scores.
+
+**Serving conditions.** One RTX A6000 per launch, 30 GiB CPU weight
+offload, Qwen3-Omni-30B-A3B-Instruct, SGLang 1.0.1, BF16, eager generation,
+temperature 0 and a 16-token limit. There were 15 fresh servers and
+17,513 successful requests, including warmup and the concurrency tests.
+No request hit the output limit. Each Full serial control matched native
+on the same 48 cold-cache questions. Each client sweep used a balanced
+48-recording subset at 1, 2, 4, 8 and 16 clients. All 14 instrumented
+launches reached 16 overlapping requests for distinct recordings. This
+is the highest tested load. The separate quality pass used 16 clients
+and kept repeat questions for a recording serial.
+
+| Quality pass | TTFT p50 / p95 / p99 ms, first | TTFT p50 / p95 / p99 ms, second | Sampled peak MiB, first / second |
+|---|---:|---:|---:|
+| Full | 3,976 / 5,853 / 8,325 | 3,519 / 5,155 / 5,262 | gap / 43,705 |
+| Uniform 50% | 3,640 / 3,843 / 3,922 | 3,403 / 3,560 / 3,669 | 43,719 / 43,753 |
+| Triage 50% | 3,574 / 3,791 / 3,828 | 3,451 / 3,791 / 3,841 | 43,681 / 43,697 |
+| TETRIS signal 50% | 3,654 / 3,835 / 3,883 | 3,642 / 3,841 / 3,887 | 43,675 / 43,677 |
+| Uniform 25% | 3,590 / 3,763 / 5,287 | 3,379 / 3,471 / 3,582 | 43,457 / 43,461 |
+| Triage 25% | 3,607 / 3,733 / 3,763 | 3,629 / 3,765 / 4,973 | 43,483 / 43,459 |
+| TETRIS signal 25% | 3,542 / 3,722 / 3,835 | 3,622 / 3,740 / 3,788 | 43,485 / 43,485 |
+
+The 96 follow-ups in the first Full quality pass reported 18,158 cached
+prompt tokens out of 24,018. This includes text. Cache flushes separate
+cohorts. Whole-device memory includes preallocated KV capacity. Startup
+to the healthy marker ranged from 96.0 to 294.1 s. The CSV separates
+startup, primer, concurrency levels and quality. Peaks are withheld when
+device sampling had a gap over 2.5 s, including 6.79 s during the first
+Full quality run. No foreign GPU worker was observed in the accepted
+launches. Host bandwidth was shared, and there were periods without
+device samples. The two Full client windows took 387.02 and 346.48 s,
+an 11.05% difference relative to their mean. These timings do not establish
+a speedup.
 
 ## Reproduction
 

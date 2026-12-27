@@ -42,7 +42,15 @@ PROCESSORS = (
     ("full", 100),
     *itertools.product(("uniform", "triage", "tetris"), (50, 25)),
 )
+MATRICES = ("mmau",)
 RAW = {
+    "mmau-manifest.json",
+    "race-manifest.json",
+    *(
+        f"{dataset}-matrix/{name}"
+        for dataset in MATRICES
+        for name in ("protocol.json", *(run["name"] + ".json.gz" for run in audio_matrix.plan()))
+    ),
     "checkpoints.json",
     "segmented/float32.json",
     "segmented/bfloat16.json",
@@ -123,7 +131,14 @@ def reference(name):
     """Classify the reference independently from the backend that executed a run."""
     family = name.split("/")[0]
     if name == "checkpoints.json" or name.endswith(
-        ("/plan.json", "/telemetry.json", "/startup.json", "/device.jsonl")
+        (
+            "-manifest.json",
+            "/protocol.json",
+            "/plan.json",
+            "/telemetry.json",
+            "/startup.json",
+            "/device.jsonl",
+        )
     ):
         return "metadata", []
     if family in {"hf", "hf-contracts"}:
@@ -598,6 +613,46 @@ def pcm_inputs(data):
         changed_samples=sum(r["different"] for r in data["unequal"]),
         max_abs=max(r["maximum"] for r in data["unequal"]),
     )
+
+
+def check_protocol(dataset, plan):
+    probe = load("qa-tetris.json")
+    metadata = load(f"{dataset}-manifest.json")
+    mmau = dataset == "mmau"
+    require(
+        plan["dataset"] == dataset
+        and metadata["subset"] == ("mmau-test-mini" if mmau else "race-rebuilt")
+        and (metadata["questions"], metadata["recordings"]) == ((1000, 904) if mmau else (63, 20))
+        and plan["manifest"] == metadata["sha256"]
+        and (not mmau or metadata["sha256"] == load("mmau-inputs.json")["candidate_sha256"])
+        and plan["warmup"] == (probe["manifest_sha256"] if mmau else None)
+        and plan["prior"] == probe["prior_sha256"]
+        and plan["cpu_offload_gb"] == 30
+        and plan["model_config"]
+        == load("checkpoints.json")["omni-thinker"]["config.json"]["sha256"],
+        "wrong audio dataset, warmup, offload, prior or model",
+    )
+
+
+def matrix_results(dataset):
+    folder = f"{dataset}-matrix"
+    protocol = load(f"{folder}/protocol.json")
+    check_protocol(dataset, protocol)
+    result = audio_matrix.assess(DATA / folder, allow_gaps=True)
+    require(
+        result["recordings"] == (904 if dataset == "mmau" else 16),
+        "unexpected evaluation recording count",
+    )
+    if dataset == "mmau":
+        pcm = load("mmau-inputs.json")
+        require(
+            round(pcm["samples"] / 16000, 3) == result["audio_s"]
+            and all(
+                protocol["samples"].get(r["candidate_hash"]) == r["samples"] for r in pcm["unequal"]
+            ),
+            "MMAU audio export mismatch",
+        )
+    return result
 
 
 def race_pilot():
@@ -1172,6 +1227,8 @@ def build():
         qa=measured,
     )
 
+    for dataset in MATRICES:
+        summary[dataset + "_matrix"] = matrix_results(dataset)
     # libm implementations differ in the last few bits of the chi-square tail.
     # Round only the rendered p-values, after validating full-precision decisions.
     for record in summary["vllm_current"]:

@@ -52,7 +52,7 @@ pulsespec audit-tts src/pulsespec/fixtures/upstream.jsonl src/pulsespec/fixtures
 在仓库根目录运行 `python -S scripts/reproduce_audit.py`，一次核对采样、状态、语音、缓存和历史记录。要采集新结果，参阅[实测配置指南](docs/REPRODUCTION.md)。
 
 - [引擎体检报告](docs/AUDIT_REPORT.md)和[原始记录](docs/audits/)包含路径统计、语音分叉、真实流式回放与音频压缩对照。[回归库](registry/known-regressions/)分别标明实测问题和人工注入故障。
-- [音频输入压缩](docs/SGLANG.md)在 KV 分配前缩短 Qwen3-Omni 音频跨度。独立安装 [SGLang 插件](plugins/sglang/)或 [vLLM-Omni 实验插件](plugins/vllm-omni/)。改变预算可能导致答案变化。
+- [音频输入压缩](docs/SGLANG.md)在 KV 分配前缩短 Qwen3-Omni 音频跨度。独立安装 [SGLang 插件](plugins/sglang/)或 [vLLM-Omni 实验插件](plugins/vllm-omni/)。[MMAU 千题实测](docs/AUDIT_REPORT.md#mmau-test-mini-on-a-single-gpu)中，TETRIS 前置信号首轮保留 50% 时，44 题从对变错，36 题从错变对。
 - [Qwen3-TTS 分段图](docs/SPEECH.md)保留为单流参考实现。[归档的 5.03×](docs/V02_RESULTS.md)来自 24 个预热后的顺序请求，输出均匹配，未包含首轮捕获和并发服务。
 - [混合解码器](src/pulsespec/hybrid.py)和 [GDN 算子](docs/RESULTS.md#isolated-gdn-verify-and-commit)可用于状态诊断。[Ora 与策略实验](experiments/)保留完整历史记录与负结果。
 

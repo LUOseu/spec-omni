@@ -363,3 +363,41 @@ def test_vllm_036_recomputes_fine_and_folded_laws_and_partial_rounds(report):
     slot["traces"][1]["counts"]["partial_min"] = 1
     with pytest.raises(ValueError):
         report.checked_slots(slot, "ngram")
+
+
+def test_qa_matrix_checks_model_prior_and_dataset_pairing(report):
+    probe = load("qa-tetris.json")
+    manifests = load("mmau-inputs.json")
+    protocol = dict(
+        dataset="mmau",
+        cpu_offload_gb=30,
+        model_config=load("checkpoints.json")["omni-thinker"]["config.json"]["sha256"],
+        prior=probe["prior_sha256"],
+        manifest=manifests["candidate_sha256"],
+        warmup=probe["manifest_sha256"],
+    )
+    report.check_protocol("mmau", protocol)
+    for field in ("model_config", "prior", "manifest", "warmup", "dataset", "cpu_offload_gb"):
+        with pytest.raises(ValueError):
+            report.check_protocol("mmau", dict(protocol, **{field: None}))
+
+
+def test_mmau_qa_matrix_repeats_are_not_pooled(report):
+    results = report.matrix_results("mmau")
+    clients = results["clients"]
+    assert results["recordings"] == 904
+    assert len(clients) == 15
+    a, b = [clients[f"full-{i}"]["cohorts"]["quality"] for i in [1, 2]]
+    assert a["requests"] == b["requests"] == 1000
+    assert a["correct"] == b["correct"] == 775
+    assert b["changed"] == 4 and b["lost"] == b["recovered"]
+    assert a["device_peak_mib"] is None and b["device_peak_mib"] > 0
+    assert a["timing_status"] == "client_only"
+    assert a["phases"]["followup"]["requests"] == 96
+    assert results["repeat_changes"]["full"] == 4
+    assert results["repeat_changes"]["tetris-50"] == 1
+    assert results["responses"] == 17513
+    assert clients["triage-50-2"]["cohorts"]["quality"]["baseline"] == "full-2"
+    assert (
+        sum(c["cohorts"].get("quality", {}).get("requests", 0) for c in clients.values()) == 14000
+    )
