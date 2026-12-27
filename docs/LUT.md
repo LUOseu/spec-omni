@@ -65,3 +65,83 @@ The original 0.11.0 pilot did not store the model length and concurrency inside
 its n-gram JSON. Its counts were identical on the subsequent run with the
 longer context. The archived copies are not independent samples. Current
 runner output includes both settings.
+
+## Auditor replay on additional backends
+
+The [sampling guide](AUDITOR.md#sampling) covers the four contracts and the
+TV lower bound. Keep each seed and each backend in a separate file. The
+following examples use the fixture directory made with `lut export`.
+Install the local project into the target environment without installing its
+`lut` extra there. The engine provides its own Torch and Transformers versions.
+
+```bash
+for seed in 17 41 97; do
+  for mode in ar ngram; do
+    python scripts/bench_lut_sglang.py --root /tmp/pulse-lut --seed "$seed" \
+      --mode "$mode" --out "/tmp/srt-$mode-$seed.json"
+  done
+done
+```
+
+The SGLang 1.0.1 runner uses native integer inputs, FP16, 32 running requests,
+Triton attention and a three-position verification block. It disables Radix
+and prefill/decode CUDA graphs. The code counts verification calls explicitly
+and rejects a speculative run with zero verifications. SGLang reports proposal
+slots as the number of verification calls times the configured width minus
+the bonus per call. N-gram trees need not occupy every such slot. The
+[vLLM runner](../scripts/bench_lut_vllm.py) accepts the same loop parameters
+for vLLM 0.11.0. Its proposal counts come from engine counters.
+
+To test a smaller assistant, use a fresh directory.
+
+```bash
+pulsespec lut export --narrow-draft --directory /tmp/abc-draft
+```
+
+The exported draft has exactly three embedding and projection rows. They
+are the upper-left 3 × 3 submatrix of the original draft. D is available
+only to the four-token target. Use `--case vocab` on a deployment that can
+serve different vocabulary widths. Rejection of the model at startup is a
+compatibility result. It provides no distribution evidence.
+
+### llama.cpp
+
+Use [build b13368](https://github.com/ggml-org/llama.cpp/releases/tag/b13368)
+for the recorded configuration. The GGUF writer stores the four active
+tokens plus BOS, EOS and unknown entries. Each special token has logit
+−1024 on active inputs. Its exponential underflows to zero at the tested
+temperatures in FP32. Automatic BOS/EOS insertion is disabled. A four-entry
+SentencePiece vocabulary without explicit special IDs caused the server
+to treat C as EOS in a pilot. Keep the special IDs out of the active set.
+
+```bash
+python -m pip install '.[gguf]'
+pulsespec lut gguf --directory /tmp/abcd-gguf
+python scripts/bench_lut_llama.py --root /tmp/abcd-gguf \
+  --server /path/to/llama-server --out /tmp/llama.json
+```
+
+The runner starts an authenticated loopback-only process for each of AR,
+draft-simple and ngram-simple, and closes it on exit. Each response must
+contain three letters ending on the length limit. A two-token limit yielded
+zero proposals on this build. The three-token law uses temperature 2 with
+top-k and min-p disabled. Full settings, sample counts and version belong
+with the result. See the [archived run](audits/llama.json).
+
+### Qwen3.5 slot model
+
+Generate the checkpoint with Transformers 5.11.0. The optional conditional
+wrapper supplies the architecture recognized by SGLang and an unused vision
+tower. The exported text configuration explicitly sets an interval of four.
+
+```bash
+pulsespec audit-ssm --conditional --export-model /tmp/sglang-slots
+# Switch to the SGLang 1.0.1 environment
+python scripts/bench_ssm_sglang.py --mode ar --model /tmp/sglang-slots --out /tmp/slots-ar.json
+python scripts/bench_ssm_sglang.py --mode ngram --model /tmp/sglang-slots --out /tmp/slots-ngram.json
+```
+
+The four probes run greedy BF16 decoding with raw IDs. Each per-request
+histogram counts rounds accepting 0, 1, … drafts. In a block with two
+proposal slots, the second bin confirms actual partial acceptance. Matching
+the expected continuation does not imply equality of every state tensor.

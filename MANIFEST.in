@@ -1,8 +1,16 @@
 include README.zh-CN.md CONTRIBUTING.md
-recursive-include docs *.md *.html *.json *.png
+recursive-include docs *.md *.html *.json *.png *.svg
+recursive-include docs/audits *.jsonl SHA256SUMS
 exclude docs/INTERVIEW*.md
 recursive-include patches *.patch
-recursive-include examples *.py *.json *.jsonl
+recursive-include examples *.py *.json *.jsonl *.yml
 recursive-include scripts *.py *.in
 recursive-include results *.json *.txt SHA256SUMS
 recursive-include tests *.py
+recursive-include experiments *.py *.md
+recursive-include registry *.json *.jsonl *.md
+include plugins/sglang/README.md plugins/sglang/LICENSE plugins/sglang/pyproject.toml
+recursive-include plugins/sglang/src/pulsespec_sglang *.py
+include action.yml
+include plugins/vllm-omni/README.md plugins/vllm-omni/LICENSE plugins/vllm-omni/pyproject.toml
+recursive-include plugins/vllm-omni/src/pulsespec_vllm_omni *.py

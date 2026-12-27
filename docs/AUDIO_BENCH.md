@@ -29,7 +29,7 @@ python scripts/audio_report.py .scratch/audio/full.jsonl .scratch/audio/half.jso
 ```
 
 - Start with a two-clip smoke test. For the unmodified server use `--method native` without `--trace`. Check the 100% path with `python scripts/compare_audio.py native.jsonl full.jsonl --require-exact`. It returns 1 for differing response text or stop reasons. This checks external outputs only.
-- Compare `full` with `uniform`, `merge` and `triage` at fixed budgets 0.25, 0.5, 0.75 or 1 on the entire held-out manifest. For a trained policy use `--method adaptive` and omit the ratio. Its trace gives the per-request budget.
+- Compare `full` with `uniform`, `merge`, `tetris` and `triage` at fixed budgets 0.25, 0.5, 0.75 or 1 on the entire held-out manifest. For a trained policy use `--method adaptive` and omit the ratio. Its trace gives the per-request budget.
 - Sweep `--concurrency` 1, 4, 8 and 16 separately. Use the same non-overlapping warm-up clips after every restart for comparable warm trials. Measure cold launches separately. Neither warm-up nor cache flushing happens implicitly. Keep other traffic off the server. Use a distinct output path for each run.
 - Each completion is flushed to JSONL. The sibling `*.summary.json` contains the run summary. The tools refuse to overwrite existing files. HTTP errors, broken streams and invalid stop reasons are recorded, produce exit 1 and suppress throughput. Invalid inputs or failed trace joins produce exit 2. A failed join leaves the original response log for diagnosis. Discard failed runs before training or comparing.
 - Each request has a unique `rid`. The client joins only its own request IDs in the server JSONL. It rejects missing or duplicate matches, mixed namespaces, label conflicts, inconsistent feature vectors and retention counts. With feature collection enabled, the unpadded log-Mel summary is copied to `features` in each joined row. The original trace is also retained. Compare the trace's planned token counts with the observed server usage and profiling before claiming a performance gain.
@@ -53,7 +53,7 @@ The paired audit matches question IDs, input audio and prompt digests, reference
 
 ## Automated two-GPU sweep
 
-Use the isolated, patched SGLang environment on Linux. All invocations below **print the plan only**. Append `--execute` to run a selected preset on an allocated pair of empty A6000 cards. Supply physical GPU indices. Choose a new output directory per execution. The sweep never installs packages, downloads weights, stops existing jobs, or connects to a remote host.
+Use the isolated SGLang environment with the [separate plugin](../plugins/sglang/) on Linux. All invocations below **print the plan only**. Append `--execute` to run a selected preset on one or two allocated, idle cards with sufficient memory. Supply physical GPU indices. Choose a new output directory per execution. The sweep never installs packages, downloads weights, stops existing jobs, or connects to a remote host.
 
 ```bash
 python scripts/sweep_audio.py --preset smoke --model "$MODEL" --gpus 0,1 \
@@ -73,3 +73,22 @@ python scripts/sweep_audio.py --preset eval --model "$MODEL" --gpus 0,1 \
 Use `--cache on` for standard caching, `--cache off` to disable radix KV reuse while retaining the embedding cache, or `--cache none` to disable both. The last setting isolates uncached audio encoding and prefill on a loaded model. Choose at least as many distinct recordings as the concurrency target for grouped or interleaved runs. The two-clip smoke manifest permits at most two simultaneous requests in these modes.
 
 The script checks both cards before each launch and selects a free loopback port starting at `--port` (default 30000). It records commands, GPU snapshots, server logs, client logs, metrics before and after the measured requests, raw completions and paired comparisons. Stop with Ctrl+C to terminate the server process group created by this invocation. The GPU check samples current use and cannot reserve the cards. Respect your lab's scheduler and assignments.
+
+## Device count and repeat order
+
+A single GPU index selects TP1. A pair selects TP2. The sweep checks that
+each selected card is idle before every cell. `--cpu-offload-gb 30` stages
+up to 30 GiB of weights per GPU on the host. This mode uses Triton attention
+and disables prefill and decode graph captures. It needs a compatible CUDA
+compiler and development headers in addition to the runtime libraries.
+It can be dominated by host transfer costs. Report it separately.
+
+For `--preset eval --abba` the planner emits four independent service
+launches for each budget, order, cache mode and client count. A1 and A2
+are full controls. B1 is paired to A1 and B2 to A2. A2 versus A1 reports
+the observed baseline variability. Keep all four raw streams when a run
+fails. P99 uses the same nearest-rank convention as P95. Use `--orders
+manifest` to permit simultaneous questions from a single recording.
+With grouped or interleaved scheduling, only one question per recording can
+be in flight at a time. Two clips cannot sustain sixteen simultaneous
+independent audio streams.

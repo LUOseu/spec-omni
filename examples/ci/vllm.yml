@@ -1,0 +1,43 @@
+name: Audit vLLM path counts
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: Artifact containing ar.json and ngram.json from an attested vLLM run
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  path-law:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [ar, ngram]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.artifact }}
+          path: measured
+      - name: Require actual n-gram proposals
+        if: matrix.arm == 'ngram'
+        run: |
+          python -I - <<'PY'
+          import json, pathlib
+          run = json.loads(pathlib.Path("measured/ngram.json").read_text())
+          if run["mode"] != "ngram" or run["metrics"]["vllm:spec_decode_num_draft_tokens"] <= 0:
+              raise SystemExit("missing proposals")
+          PY
+      - uses: LUOseu/spec-omni@feat/pulsespec-auditor
+        id: audit
+        with:
+          args: '["audit-lut","--input","measured/${{ matrix.arm }}.json","--alpha","0.0005"]'
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.audit.outputs.report != ''
+        with:
+          name: path-law-${{ matrix.arm }}
+          path: ${{ steps.audit.outputs.report }}

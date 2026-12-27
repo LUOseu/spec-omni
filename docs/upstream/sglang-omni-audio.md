@@ -45,3 +45,22 @@ PYTHONPATH="$SGLANG/python:$PWD/src" CUDA_VISIBLE_DEVICES="" \
 python scripts/check_sglang_audio.py --mixed-width --model "$MODEL" \
   --manifest .scratch/data/race.jsonl --out .scratch/mixed.json
 ```
+
+## Follow-up on the existing upstream fix
+
+Three related changes were already open when this work was prepared,
+[35895](https://github.com/sgl-project/sglang/pull/35895),
+[52148](https://github.com/sgl-project/sglang/pull/52148) and
+[55719](https://github.com/sgl-project/sglang/pull/55719). The last one
+fixed mixed widths but flattened multiple masks within an item into one
+length. [The follow-up PR](https://github.com/Killer-Queue/sglang/pull/1)
+targets the source branch of 55719 so its author can include the correction.
+It preserves the per-recording sums when packing a mixed batch.
+
+On the 1.0.1 CPU stack the [stock file](../audits/packing/stock-audio.jsonl)
+failed on both mixed orders. [6198681](../audits/packing/proposed-audio.jsonl)
+packed all frames but collapsed B's mask lengths 2 and 1 into 3. This changes
+the number of encoded rows. The [updated file](../audits/packing/fixed-audio.jsonl)
+matches the separate masks for A, B, AA, BB, AB and BA. The input masks were
+`[[1,1,0]]` and `[[1,1],[1,0]]`. An instrumented tower inspected both frames
+and lengths. These records concern the packing contract, with no speed claim.

@@ -80,11 +80,11 @@ The [policy](https://huggingface.co/Amazon-FAR/Ora-BF16/tree/88b958391af7f29bcbb
 
 ```bash
 python -m pip install -e .
-python scripts/bench_ora.py --download --out /tmp/ora.json
-python scripts/check_codec.py --device cuda --out /tmp/codec.json
+python experiments/ora/bench_ora.py --download --out /tmp/ora.json
+python experiments/ora/check_codec.py --device cuda --out /tmp/codec.json
 # For the policy install Transformers separately from qwen-tts.
 python -m pip install 'transformers==5.11.0' 'accelerate==1.12.0' 'torch==2.8.0'
-python scripts/bench_policy.py --model "$ORA_BF16" --out /tmp/policy.json
+python experiments/ora/bench_policy.py --model "$ORA_BF16" --out /tmp/policy.json
 ```
 
 **FSQ.** Use 32 linearly interpolated chunks per seed, normalized motion endpoints in [−0.5, 0.5] and grippers in [0, 1]. These are synthetic inputs, not measured poses. Encode five slots of four base-eight digits. Change exactly one digit by ±1 wherever legal. Also log adjacent integer IDs across a carry, a uniformly selected different ID, and an unchanged control per slot. Hold batch shape and row position fixed. For each of five output steps, report RMS over 18 normalized motion channels, plus the maximum absolute gripper change over both arms and all steps. Values are not physical distances.
@@ -101,10 +101,28 @@ Tested with Python 3.10, torch 2.1.0, torch_npu 2.1.0.post3 and CANN 8.0.RC2 on 
 
 ```bash
 python scripts/gelu_probe.py --device npu
-python scripts/codec_ops.py --device npu --out /tmp/ops.json
-python scripts/check_codec.py --device npu --out /tmp/default.json
-python scripts/check_codec.py --device npu --keep-dtype --out /tmp/keep.json
-python scripts/check_codec.py --device npu --erf --out /tmp/erf.json
+python experiments/ora/codec_ops.py --device npu --out /tmp/ops.json
+python experiments/ora/check_codec.py --device npu --out /tmp/default.json
+python experiments/ora/check_codec.py --device npu --keep-dtype --out /tmp/keep.json
+python experiments/ora/check_codec.py --device npu --erf --out /tmp/erf.json
 ```
 
 Feed each operator the same CPU activations. Test the largest observed discrepancy independently on a fixed grid against Python math.erf. Compare whole-codec IDs on identical action inputs and decoder error on identical CPU codes. The scoped `explicit_gelu` context changes only exact GELU modules. Native tanh approximations explicitly requested by other models are left unchanged.
+
+## Auditor release checks
+
+The [current guide](AUDITOR.md) separates paired traces, known laws,
+slot-table observations and PCM arrival traces. Optional GPU and model
+dependencies stay isolated. The original 0.1 and 0.2 reports remain
+reproducible through their own closed manifests. The [experiment
+archive](../experiments/) retains the independent Ora and policy scripts.
+
+```bash
+python -m pip install -e '.[test,ws,gguf]'
+pulsespec self-test
+python scripts/check_registry.py
+python scripts/auditor_report.py
+python scripts/evidence.py --check
+python scripts/release.py --check
+python -m pytest -q
+```
