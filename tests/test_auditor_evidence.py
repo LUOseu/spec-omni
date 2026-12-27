@@ -184,3 +184,79 @@ def test_development_audio_uses_independent_baselines_and_observed_tokens(report
         assert all(r["peak"] == 1 and r["requests"] == 7 for r in row["arms"])
         assert b1["correct"] == 5 - b1["lost"] + b1["recovered"]
         assert b2["correct"] == 5 - b2["lost"] + b2["recovered"]
+
+
+def test_real_hf_contract_counters_and_settings(report):
+    results = report.hf_contracts()
+    assert len(results) == 48
+    for row in results:
+        assert row["samples"] == 4096 and 0 <= row["p_value"] <= 1
+        assert row["verified_starts"] == (4096 if row["mode"] == "assisted" else 0)
+    assert sum(r["verified_starts"] for r in results) == 98304
+
+
+def test_reject_relabelled_known_law_or_missing_assistance(report):
+    archived = load("hf-contracts/rng-assisted-17.json")
+    for patch in (
+        dict(mode="ar"),
+        dict(seed=21),
+        dict(first_queries={"5": 4096}),
+        dict(verified_starts=0),
+        dict(settings={}),
+        dict(counts=[64] * 64),
+    ):
+        with pytest.raises(ValueError):
+            report.checked_hf_contract({**archived, **patch}, "rng", "assisted", 17)
+
+
+def test_speech_http_retries_and_control_noise(report):
+    result = report.omni_live()
+    assert list(result["startup"]) == ["a1", "b1", "b2", "a2"]
+    for build in ("a", "b"):
+        for mode in ("stream", "single"):
+            row = result[build][mode]
+            assert row["requests"] == 320
+            assert row["unique_pcm"] == (320 if build == "a" and mode == "single" else 1)
+            assert [r["peak_inflight"] for r in row["curve"]] == [1, 2, 4, 8, 16]
+            assert all(r["runs"] == 4 and r["requests"] == 64 for r in row["curve"])
+    assert result["a"]["stream"]["first_digest"] == result["b"]["stream"]["first_digest"]
+    assert result["b"]["single"]["samples"] == 61440
+    for build in ("a", "b"):
+        assert result[build]["stream"]["stalls_with_100_ms"] == [0, 0, 0, 0, 64]
+        assert all(r["stall_rate"] == 1 for r in result[build]["stream"]["curve"])
+
+
+def test_speech_http_rejects_altered_candidate_and_startup(report, monkeypatch):
+    original = report.load
+
+    def changed(name):
+        data = original(name)
+        if name == "omni-speech/plan.json":
+            data["changed"]["extra.py"] = ["a", "b"]
+        return data
+
+    monkeypatch.setattr(report, "load", changed)
+    with pytest.raises(ValueError, match="factory"):
+        report.omni_live()
+
+
+def test_public_dataset_pcm_change_is_local_to_low_sample_bits(report):
+    diff = load("mmau-inputs.json")
+    assert report.pcm_inputs(diff) == dict(
+        questions=1000,
+        recordings=904,
+        samples=207702234,
+        changed_recordings=41,
+        changed_samples=9923,
+        max_abs=1,
+    )
+    first = diff["unequal"][0]
+    for changes in (
+        dict(maximum=0),
+        dict(different=first["samples"] + 1),
+        dict(reference_hash=first["candidate_hash"]),
+    ):
+        broken = copy.deepcopy(diff)
+        broken["unequal"][0].update(changes)
+        with pytest.raises(ValueError):
+            report.pcm_inputs(broken)

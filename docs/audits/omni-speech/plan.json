@@ -1,0 +1,30 @@
+{
+  "builds": [
+    "a1",
+    "b1",
+    "b2",
+    "a2"
+  ],
+  "modes": [
+    "stream1",
+    "single1",
+    "single2",
+    "stream2"
+  ],
+  "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "requests": 16,
+  "seed": 17,
+  "text": "The last train leaves at nine.",
+  "changed": {
+    "models/qwen3_tts/stages.py": [
+      "9b8929aa81d11cc3ba37d4a2ac10da31eb78fa9c7230b376e06e91929ecb009e",
+      "7b2935780d906371d4fc8844a27d504827376ac337d1109faff3f190979648ca"
+    ]
+  }
+}

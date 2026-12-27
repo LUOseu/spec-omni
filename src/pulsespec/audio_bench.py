@@ -499,6 +499,11 @@ def read_run(path):
     """Revalidate a completed run and return the request records indexed by question ID."""
     with Path(path).open(encoding="utf-8") as file:
         rows = [json.loads(line) for line in file]
+    return validate_rows(rows, path)
+
+
+def validate_rows(rows, path="records"):
+    """Apply the same checks to a JSONL file or an in-memory archive."""
     if not rows or any(not isinstance(row, dict) for row in rows):
         raise ValueError(f"{path}: expected nonempty response JSONL")
     for field in ("run_size", "run_id", "model", "concurrency", "method", "ratio", "order"):
@@ -542,7 +547,11 @@ def read_run(path):
 
 def compare_runs(baseline, candidate):
     """Match identical requests, then estimate paired task deltas (candidate minus baseline)."""
-    left, right = read_run(baseline), read_run(candidate)
+    return compare_rows(read_run(baseline), read_run(candidate))
+
+
+def compare_rows(left, right):
+    """Compare two complete, validated runs indexed by request ID."""
     if left.keys() != right.keys():
         raise ValueError("unpaired request IDs")
     qa, asr, changed = [], [], []

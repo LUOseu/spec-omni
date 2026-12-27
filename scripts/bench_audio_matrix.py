@@ -1,6 +1,7 @@
 """One private SGLang server per policy and repetition, with cache flushes between workloads."""
 
 import argparse
+import gzip
 import hashlib
 import http.client
 import json
@@ -9,6 +10,7 @@ import signal
 import socket
 import sys
 import time
+import wave
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -25,6 +27,17 @@ def write(path, data):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def inventory(rows):
+    """Verify all exported WAV bytes and return only their hashes and sample counts."""
+    clips = {}
+    for path, key in {(r["audio"], r["audio_id"]) for r in rows}:
+        if digest(path) != key:
+            raise ValueError("recording differs from manifest")
+        with wave.open(str(path), "rb") as wav:
+            clips[key] = wav.getnframes()
+    return dict(sorted(clips.items()))
 
 
 def flush(port):
@@ -160,9 +173,35 @@ def check_completed(path):
         raise ValueError(f"{path} contains changed or missing evidence")
 
 
+def pack_launch(path, out):
+    """Export the original response and sampler records, never the environment or server logs."""
+    check_completed(path)
+
+    def rows(name):
+        return [json.loads(line) for line in (path / f"{name}.jsonl").read_text().splitlines()]
+
+    keys = ["warmup", "c1"]
+    if path.name != "native":
+        keys += [f"c{level}" for level in audio_matrix.LEVELS[1:]] + ["quality"]
+    data = dict(
+        name=path.name,
+        ready_s=json.loads((path / "startup.json").read_text())["ready_s"],
+        device=rows("device"),
+        cohorts={name: rows(name) for name in keys},
+    )
+    with (
+        out.open("xb") as file,
+        gzip.GzipFile(fileobj=file, mode="wb", filename="", mtime=0) as compressed,
+    ):
+        compressed.write(json.dumps(data, separators=(",", ":"), allow_nan=False).encode())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument(
+        "--archive", type=Path, help="package completed records without launching servers"
+    )
     parser.add_argument("--resume", action="store_true", help="skip completed, verified launches")
     parser.add_argument("--dataset", choices=("race", "mmau"), required=True)
     parser.add_argument("--gpu", type=int, required=True, help="physical GPU index")
@@ -181,16 +220,15 @@ def main():
         native_concurrency=1,
         cache="on, flushed between runs",
     )
-    if not args.execute:
+    if args.archive and (args.execute or args.resume):
+        parser.error("archive a completed run separately from collection")
+    if not args.execute and not args.archive:
         print(json.dumps(plan, indent=2))
         return
     rows = audio_bench.read_manifest(args.manifest)
     warmup = audio_bench.read_manifest(args.warmup) if args.warmup else None
     workloads = audio_matrix.workloads(args.dataset, rows, warmup)
-    for group in workloads:
-        for path, key in {(r["audio"], r["audio_id"]) for r in group}:
-            if digest(path) != key:
-                raise ValueError("recording differs from manifest")
+    lengths = inventory([*workloads[0], *workloads[2]])
     plan.update(
         manifest=digest(args.manifest),
         warmup=digest(args.warmup) if args.warmup else None,
@@ -199,12 +237,20 @@ def main():
         gpu=args.gpu,
         records=[len(group) for group in workloads],
     )
-    if args.resume:
+    if args.resume or args.archive:
         if json.loads((args.out / "plan.json").read_text()) != plan:
             parser.error("plan differs from the original run")
     else:
         args.out.mkdir(exist_ok=False, parents=True)
         write(args.out / "plan.json", plan)
+    if args.archive:
+        args.archive.mkdir(exist_ok=False, parents=True)
+        del plan["gpu"]
+        write(args.archive / "protocol.json", dict(**plan, samples=lengths))
+        for run in plan["runs"]:
+            name = run["name"]
+            pack_launch(args.out / name, args.archive / f"{name}.json.gz")
+        return
 
     def interrupt(*_):
         raise KeyboardInterrupt

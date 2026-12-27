@@ -21,12 +21,39 @@ DATA = ROOT / "docs/audits"
 SEEDS = (17, 41, 97)
 RVQ = ("rvq-cpu", "rvq-3090-bfloat16", "rvq-3090-float32", "rvq-gpu", "rvq-a6000-float32")
 SPEECH_ARMS = ("stream1", "single1", "single2", "stream2")
+LAUNCHES = ("a1", "b1", "b2", "a2")
+HF_CASES = (
+    "residual",
+    "presence",
+    "repetition",
+    "min-tokens",
+    "stop",
+    "grammar",
+    "thinking",
+    "rng",
+)
 PILOTS = {
     f"{method}-r{budget}": (method, budget)
     for method, budget in itertools.product(("uniform", "triage", "tetris"), (50, 25))
 }
 PILOT_ORDER = ("-full-1", "-1", "-2", "-full-2")
 RAW = {
+    "mmau-inputs.json",
+    "omni-speech/plan.json",
+    *(
+        f"omni-speech/{launch}/{item}"
+        for launch in LAUNCHES
+        for item in (
+            "startup.json",
+            "primer.json",
+            "device.jsonl",
+            *(f"{arm}.jsonl" for arm in SPEECH_ARMS),
+        )
+    ),
+    *(
+        f"hf-contracts/{case}-{mode}-{seed}.json"
+        for case, mode, seed in itertools.product(HF_CASES, ("ar", "assisted"), SEEDS)
+    ),
     "race-pilot/telemetry.json",
     *(f"race-pilot/{name}{suffix}.jsonl" for name in PILOTS for suffix in PILOT_ORDER),
     *(f"omni-pilot/{label}-{arm}.jsonl" for label in ("a1", "b1") for arm in SPEECH_ARMS),
@@ -153,6 +180,51 @@ def hf():
     return results
 
 
+def checked_hf_contract(data, case, mode, seed):
+    assisted = mode == "assisted"
+    alpha = 0.001 / (len(HF_CASES) * 2 * len(SEEDS))
+    result = decide(case, data["counts"], alpha)
+    prompt = len(result["settings"]["prompt"])
+    first = str(prompt + (result["settings"]["max_tokens"] - 1 if assisted else 0))
+    require(
+        data["engine"] == "transformers"
+        and data["version"] == "5.11.0"
+        and data["mode"] == mode
+        and data["case"] == case
+        and data["seed"] == seed
+        and data["rng_seed"] == 100000 + 100 * seed + 10 * HF_CASES.index(case) + int(assisted)
+        and data["samples"] == result["pearson"]["samples"] == 4096
+        and data["verified_starts"] == (4096 if assisted else 0)
+        and data["first_queries"] == {first: 4096}
+        and data["query_lengths"].get(first) == 4096
+        and data["query_lengths"].keys() <= {first, "1", "2"}
+        and all(type(v) is int and v > 0 for v in data["query_lengths"].values()),
+        "incorrect HF generation or query coverage",
+    )
+    require(
+        concordant(result["pearson"], data["pearson"])
+        and math.isclose(result["tv_lower"], data["tv_lower"])
+        and all(data[k] == result[k] for k in ("settings", "paths", "contract", "verdict"))
+        and all(math.isclose(x, y) for x, y in zip(result["target"], data["target"], strict=True)),
+        "incorrect HF contract or law",
+    )
+    return dict(
+        case=case,
+        mode=mode,
+        seed=seed,
+        verified_starts=data["verified_starts"],
+        tv_lower=result["tv_lower"],
+        **result["pearson"],
+    )
+
+
+def hf_contracts():
+    return [
+        checked_hf_contract(load(f"hf-contracts/{case}-{mode}-{seed}.json"), case, mode, seed)
+        for case, mode, seed in itertools.product(HF_CASES, ("ar", "assisted"), SEEDS)
+    ]
+
+
 def residual(data):
     prompts = json.loads((ROOT / "examples/prompts.json").read_text())
     require(
@@ -258,6 +330,34 @@ def admission():
     )
 
 
+def pcm_inputs(data):
+    refs, candidates = set(), set()
+    for row in data["unequal"]:
+        a, b = row["reference_hash"], row["candidate_hash"]
+        first = row["first"]
+        require(
+            a != b
+            and a not in refs
+            and b not in candidates
+            and len(bytes.fromhex(a)) == len(bytes.fromhex(b)) == 32
+            and 0 < row["different"] <= row["samples"] <= data["samples"]
+            and 0 <= first["offset"] < row["samples"]
+            and 0 < abs(first["reference"] - first["candidate"]) <= row["maximum"] <= 65535,
+            "invalid PCM discrepancy",
+        )
+        refs.add(a)
+        candidates.add(b)
+    require(len(refs) <= data["recordings"] <= data["questions"], "invalid input counts")
+    return dict(
+        questions=data["questions"],
+        recordings=data["recordings"],
+        samples=data["samples"],
+        changed_recordings=len(refs),
+        changed_samples=sum(r["different"] for r in data["unequal"]),
+        max_abs=max(r["maximum"] for r in data["unequal"]),
+    )
+
+
 def race_pilot():
     timings = load("race-pilot/telemetry.json")
     require(
@@ -357,6 +457,83 @@ def omni_pilot():
         }
         for label in ("a1", "b1")
     }
+
+
+def omni_live():
+    plan = load("omni-speech/plan.json")
+    require(
+        plan["changed"]
+        == {
+            "models/qwen3_tts/stages.py": [
+                "9b8929aa81d11cc3ba37d4a2ac10da31eb78fa9c7230b376e06e91929ecb009e",
+                "7b2935780d906371d4fc8844a27d504827376ac337d1109faff3f190979648ca",
+            ]
+        },
+        "expected only the verified vocoder factory change",
+    )
+    require(
+        plan["builds"] == list(LAUNCHES)
+        and plan["modes"] == list(SPEECH_ARMS)
+        and plan["concurrency"] == [1, 2, 4, 8, 16]
+        and plan["seed"] == 17
+        and plan["requests"] == 16
+        and plan["text"] == "The last train leaves at nine.",
+        "incorrect paired speech workload",
+    )
+    result = {"startup": {}, "a": {}, "b": {}}
+    for label in LAUNCHES:
+        root = f"omni-speech/{label}"
+        boot = load(root + "/startup.json")
+        require(
+            0 < boot["pipeline_s"] < boot["ready_s"] <= boot["observed_s"]
+            and 0 < boot["warmup_s"] < boot["ready_s"],
+            "invalid startup timings",
+        )
+        samples = [json.loads(s) for s in (DATA / root / "device.jsonl").read_text().splitlines()]
+        phases, metadata = audio_matrix.device_log(samples, ["primer", *SPEECH_ARMS])
+        require(
+            all(r["workers"] > 0 for name in SPEECH_ARMS for r in phases[name]),
+            "no active model process during speech measurement",
+        )
+        primers = load(root + "/primer.json")
+        require(
+            len(primers) == 2
+            and all(
+                r["rate"] == 24000 and r["phase"] == "first" and 0 < r["chunks"][0][0] <= r["ms"]
+                for r in primers
+            ),
+            "incorrect speech primer",
+        )
+        result["startup"][label] = dict(
+            **boot,
+            **metadata,
+            primer_ttfa_ms=[round(row["chunks"][0][0], 2) for row in primers],
+            device_peak_mib=max(r["used_mib"] for r in samples),
+        )
+    for build in ("a", "b"):
+        for mode in ("stream", "single"):
+            paths = [
+                DATA / f"omni-speech/{launch}/{arm}.jsonl"
+                for launch in LAUNCHES
+                if launch.startswith(build)
+                for arm in SPEECH_ARMS
+                if arm.startswith(mode)
+            ]
+            identity = mode_repeats(paths)
+            warm = [
+                dict(json.loads(s), run=i)
+                for i, path in enumerate(paths)
+                for s in path.read_text().splitlines()[1:]
+            ]
+            measured = summarize(warm, check_repeat=True)
+            require(measured["repeat_mismatches"] == identity["mismatches"], "PCM count mismatch")
+            result[build][mode] = dict(**identity, curve=measured["curve"])
+            if mode == "stream":
+                buffered = summarize(warm, buffer_ms=100)
+                result[build][mode]["stalls_with_100_ms"] = [
+                    round(r["stall_rate"] * r["requests"]) for r in buffered["curve"]
+                ]
+    return result
 
 
 def slots():
@@ -593,13 +770,16 @@ def build():
         sglang=sglang(),
         admission=admission(),
         race_pilot=race_pilot(),
+        mmau_inputs=pcm_inputs(load("mmau-inputs.json")),
         slots=slots(),
         slot_server=slot_server(),
         vocoder=vocoder(),
         omni_pilot=omni_pilot(),
+        omni_live=omni_live(),
         speech=speech(),
         packing=packing(),
         hf=hf(),
+        hf_contracts=hf_contracts(),
         llama=llama(load("llama.json")),
         rvq={name: residual(load(name + ".json")) for name in RVQ},
         qa=measured,
@@ -607,7 +787,7 @@ def build():
 
     # libm implementations differ in the last few bits of the chi-square tail.
     # Round only the rendered p-values, after validating full-precision decisions.
-    for family in ("vllm", "sglang", "hf", "llama"):
+    for family in ("vllm", "sglang", "hf", "hf_contracts", "llama"):
         for record in summary[family]:
             record["p_value"] = float(format(record["p_value"], ".11g"))
     return summary

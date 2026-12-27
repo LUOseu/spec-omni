@@ -199,3 +199,203 @@ def test_native_is_a_serial_admission_control_only(tmp_path):
             *[(f"c{level}", curve, level) for level in (1, 2, 4, 8, 16)],
             ("quality", qa, 16),
         ]
+
+
+def test_validate_packed_records_and_recompute_exact_pair():
+    from pulsespec import audio_bench
+
+    source = SCRIPT.parents[1] / "docs/audits/omni"
+    native = audio_bench.read_run(source / "native.jsonl")
+    full = audio_bench.read_run(source / "full.jsonl")
+    rows = list(full.values())
+    assert audio_bench.validate_rows(rows) == full
+    paired = audio_bench.compare_rows(native, full)
+    assert paired == audio_bench.compare_runs(source / "native.jsonl", source / "full.jsonl")
+    with pytest.raises(ValueError):
+        audio_bench.validate_rows(rows[1:])
+    with pytest.raises(ValueError):
+        audio_bench.validate_rows([dict(rows[0], correct=not rows[0]["correct"]), *rows[1:]])
+
+
+def test_matrix_summary_requires_active_process_and_consistent_fields():
+    from pulsespec import audio_bench
+
+    folder = SCRIPT.parents[1] / "docs/audits/omni"
+    rows = list(audio_bench.read_run(folder / "full.jsonl").values())
+    native = audio_bench.read_run(folder / "native.jsonl")
+    samples = [
+        dict(ms=i * 500, phase="c1", used_mib=42000 + i, util_pct=60, workers=1, foreign=0)
+        for i in range(1, 63)
+    ]
+    result = audio_matrix.measurement(rows, native, samples, level=1, method="full", ratio=None)
+    assert result["correct"] == 5 and result["changed"] == 0 and result["requests"] == 7
+    assert result["peak_inflight"] == 1 and result["device_peak_mib"] == 42062
+    assert result["kept"] == result["source"] == 7286
+    assert result["categories"] == {"race-rebuilt": [5, 7]}
+    for bad in ([], [dict(s, foreign=1) for s in samples], [dict(s, workers=0) for s in samples]):
+        with pytest.raises(ValueError):
+            audio_matrix.measurement(rows, native, bad, level=1, method="full", ratio=None)
+    with pytest.raises(ValueError):
+        audio_matrix.measurement(rows, native, samples, level=2, method="full", ratio=None)
+    with pytest.raises(ValueError):
+        audio_matrix.measurement(rows, native, samples, level=1, method="triage", ratio=0.5)
+
+
+def test_pack_one_launch_only_contains_measurements_and_is_reproducible(tmp_path):
+    import gzip
+    import shutil
+
+    spec = importlib.util.spec_from_file_location("matrix_runner", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    path = tmp_path / "native"
+    path.mkdir()
+    (path / "startup.json").write_text('{"ready_s":99.0}')
+    (path / "device.jsonl").write_text(
+        '{"ms":1000,"phase":"startup","workers":0,"foreign":0,"used_mib":98,"util_pct":0}\n'
+    )
+    for name in ("warmup", "c1"):
+        shutil.copyfile(
+            SCRIPT.parents[1] / "docs/audits/omni/native.jsonl", path / (name + ".jsonl")
+        )
+    (path / "completed.json").write_text(
+        json.dumps({p.name: module.digest(p) for p in path.iterdir()})
+    )
+    (path / "server.log").write_text("private cloud information")
+    outs = [tmp_path / "first.json.gz", tmp_path / "second.json.gz"]
+    for out in outs:
+        module.pack_launch(path, out)
+    assert outs[0].read_bytes() == outs[1].read_bytes()
+    serial = gzip.decompress(outs[0].read_bytes())
+    assert b"private" not in serial
+    raw = json.loads(serial)
+    assert sorted(raw) == ["cohorts", "device", "name", "ready_s"]
+    assert sorted(raw["cohorts"]) == ["c1", "warmup"] and len(raw["cohorts"]["c1"]) == 7
+    assert raw["ready_s"] == 99 and raw["name"] == "native"
+    with pytest.raises(FileExistsError):
+        module.pack_launch(path, outs[0])
+    (path / "warmup.jsonl").write_text("stale")
+    with pytest.raises(ValueError):
+        module.pack_launch(path, tmp_path / "bad.json.gz")
+
+
+def test_device_log_for_archived_matrix_must_be_contiguous_and_owned():
+    samples = [
+        dict(
+            ms=i * 500,
+            phase="startup" if i < 2 else "c1",
+            used_mib=42000 + i,
+            util_pct=60,
+            workers=int(i >= 2),
+            foreign=0,
+        )
+        for i in range(1, 63)
+    ]
+    phases, summary = audio_matrix.device_log(samples, ["c1"])
+    assert len(phases["c1"]) == 61
+    assert summary == {"max_interval_ms": 500, "samples": 62, "startup_peak_mib": 42001}
+    for bad in (
+        samples[1:],
+        samples[:1],
+        samples[:1] + samples[9:],
+        [dict(s, foreign=1) for s in samples],
+        list(reversed(samples)),
+    ):
+        with pytest.raises(ValueError):
+            audio_matrix.device_log(bad, ["c1"])
+
+
+def test_release_metadata_excludes_paths_and_checks_manifest(tmp_path):
+    import hashlib
+    import os
+    import wave
+
+    from pulsespec import audio_bench
+
+    wav = tmp_path / "test.wav"
+    with wave.open(str(wav), "wb") as file:
+        file.setparams((1, 2, 16000, 0, "NONE", ""))
+        file.writeframes(b"\0\0" * 8000)
+    manifest = tmp_path / "input.jsonl"
+    record = dict(
+        id="demo",
+        audio_id=hashlib.sha256(wav.read_bytes()).hexdigest(),
+        audio=wav.name,
+        task="qa",
+        question="private text",
+        choices=["speaker", "music"],
+        answer="A",
+        category="speech",
+    )
+    manifest.write_text(json.dumps(record) + "\n")
+    spec = importlib.util.spec_from_file_location("matrix_runner", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    rows = audio_bench.read_manifest(manifest)
+    actual = module.inventory(rows)
+    assert actual == {record["audio_id"]: 8000}
+    assert "private" not in json.dumps(actual) and os.fspath(tmp_path) not in json.dumps(actual)
+    with pytest.raises(ValueError):
+        module.inventory([dict(rows[0], audio_id="other")])
+
+
+def test_matrix_catches_a_curve_artificially_reusing_quality_ids():
+    folder = SCRIPT.parents[1] / "docs/audits/omni"
+    records = [json.loads(s) for s in (folder / "full.jsonl").read_text().splitlines()]
+    sorted_first = list({r["audio_id"]: r for r in records}.values())
+    for bad in [
+        records[:2],
+        sorted_first[:-1],
+        [dict(sorted_first[0], prompt_sha256="changed"), *sorted_first[1:]],
+    ]:
+        with pytest.raises(ValueError):
+            audio_matrix.verify_curve(bad, records, expected_count=2)
+    audio_matrix.verify_curve(sorted_first, records, expected_count=2)
+
+
+def test_protocol_and_closed_launch_set_checked_before_replay(tmp_path):
+    protocol = dict(
+        dataset="race",
+        levels=[1, 2, 4, 8, 16],
+        runs=audio_matrix.plan(),
+        quality_concurrency=16,
+        native_concurrency=1,
+        cache="on, flushed between runs",
+        records=[2, 16, 50],
+        cpu_offload_gb=30,
+        samples={f"{k:064x}": 80_000 for k in range(18)},
+    )
+    (tmp_path / "protocol.json").write_text(json.dumps(protocol))
+    with pytest.raises(ValueError, match="incomplete"):
+        audio_matrix.assess(tmp_path)
+    for name in audio_matrix.plan():
+        (tmp_path / (name["name"] + ".json.gz")).touch()
+    for change in (
+        dict(levels=[1]),
+        dict(runs=protocol["runs"][:-1]),
+        dict(quality_concurrency=8),
+        dict(cache="off"),
+        dict(samples={"a": -1}),
+        dict(native_concurrency=4),
+    ):
+        (tmp_path / "protocol.json").write_text(json.dumps(dict(protocol, **change)))
+        with pytest.raises(ValueError, match="protocol"):
+            audio_matrix.assess(tmp_path)
+
+
+def test_matrix_loader_uses_first_control_for_noise_and_never_relaxes_id_pairing(tmp_path):
+    import gzip
+
+    label = "native"
+    records = [
+        json.loads(s)
+        for s in (SCRIPT.parents[1] / "docs/audits/omni/native.jsonl").read_text().splitlines()
+    ]
+    launch = dict(name=label, ready_s=101.2, device=[], cohorts={"warmup": records, "c1": records})
+    path = tmp_path / (label + ".json.gz")
+    for changes in (dict(name="full-1"), dict(ready_s=-1), dict(cohorts={"warmup": records})):
+        path.write_bytes(gzip.compress(json.dumps(dict(launch, **changes)).encode()))
+        with pytest.raises(ValueError, match="launch"):
+            audio_matrix.read_launch(tmp_path, label)
+    path.write_bytes(gzip.compress(json.dumps(launch).encode()))
+    assert audio_matrix.read_launch(tmp_path, label) == launch

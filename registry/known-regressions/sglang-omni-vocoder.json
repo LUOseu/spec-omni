@@ -8,7 +8,7 @@
   "settings": "CustomVoice 1.7B, Ryan, English, BF16, seed 17, max_new_tokens 96, PCM16 mono 24 kHz. Compare within each build. Control changes stages.py to PR 6466 at 0cc899f.",
   "source": "scripts/bench_omni_streams.py",
   "fixed_by": "https://github.com/sgl-project/sglang-omni/pull/6466",
-  "control": ["audit-tts", "--streams", "docs/audits/omni-pilot/b1-single1.jsonl", "--check-repeat"],
-  "counterexample": ["audit-tts", "--streams", "docs/audits/omni-pilot/a1-single1.jsonl", "--check-repeat"],
+  "control": ["audit-tts", "--streams", "docs/audits/omni-speech/b1/single1.jsonl", "--check-repeat"],
+  "counterexample": ["audit-tts", "--streams", "docs/audits/omni-speech/a1/single1.jsonl", "--check-repeat"],
   "expected": ["IDENTICAL", "DIVERGED"]
 }

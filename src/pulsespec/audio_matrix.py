@@ -1,6 +1,10 @@
 """Prespecified QA workloads and controls for single-GPU Qwen3-Omni measurements."""
 
+import gzip
 import hashlib
+import json
+import math
+import re
 from collections import defaultdict
 
 LEVELS = (1, 2, 4, 8, 16)
@@ -114,4 +118,200 @@ def sampled(timing):
         active_peak_mib=max(active),
         samples=len(timing["device"]),
         max_interval_ms=largest,
+    )
+
+
+def measurement(rows, baseline, samples, *, level, method, ratio):
+    """Report one homogeneous warm QA cohort and preserve paired gains and losses."""
+    from .audio_bench import compare_rows, validate_rows
+
+    records = validate_rows(rows)
+    if any(
+        r["method"] != method
+        or r["ratio"] != (1.0 if ratio is None else ratio)
+        or r["concurrency"] != level
+        or r["order"] != "grouped"
+        or r["task"] != "qa"
+        or r["temperature"] != 0
+        or r["max_tokens"] != 16
+        or r["audio_id"] != r["audio_sha256"]
+        or ("trace" in r) != (method != "native")
+        for r in rows
+    ):
+        raise ValueError("unexpected QA settings or missing server trace")
+    if not samples or any(
+        s["foreign"] != 0 or s["workers"] < 1 or s["used_mib"] <= 0 or not 0 <= s["util_pct"] <= 100
+        for s in samples
+    ):
+        raise ValueError("missing or shared GPU during active requests")
+    pair = compare_rows(baseline, records)
+    metrics = pair["candidate"]
+    usage = metrics["usage"]
+    by_category = defaultdict(lambda: [0, 0])
+    for row in rows:
+        counts = by_category[row["category"]]
+        counts[0] += row["correct"]
+        counts[1] += 1
+    return dict(
+        requests=len(rows),
+        recordings=len({r["audio_id"] for r in rows}),
+        correct=sum(r["correct"] for r in rows),
+        categories=dict(sorted(by_category.items())),
+        accuracy_ci95=metrics["accuracy_ci95"],
+        capped=metrics["capped"],
+        failed=metrics["failed"],
+        changed=len(pair["changed_ids"]),
+        lost=pair["qa_regressions"],
+        recovered=pair["qa_recoveries"],
+        accuracy_delta_ci95=pair["accuracy_delta_ci95"],
+        peak_inflight=peak(rows),
+        device_peak_mib=max(r["used_mib"] for r in samples),
+        ttft_ms=[round(metrics["ttft"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
+        e2e_ms=[round(metrics["latency"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
+        wall_s=round(metrics["wall_s"], 4),
+        requests_per_s=round(metrics["requests_per_s"], 5),
+        correct_per_s=round(metrics["correct_per_s"], 5),
+        source=usage.get("source_tokens", usage["audio_tokens"]),
+        kept=usage.get("kept_tokens", usage["audio_tokens"]),
+        cached=usage["cached_tokens"],
+        prompt=usage["prompt_tokens"],
+    )
+
+
+def device_log(samples, cohorts):
+    """Separate observed launch and request intervals and reject shared or gapped traces."""
+    previous = largest = 0
+    phases = defaultdict(list)
+    allowed = {"startup", "reset", "validation", *cohorts}
+    for s in samples:
+        if (
+            s["phase"] not in allowed
+            or s["foreign"] != 0
+            or s["ms"] < previous
+            or not 0 <= s["util_pct"] <= 100
+            or s["workers"] < 0
+            or s["used_mib"] < 0
+        ):
+            raise ValueError("device changed, shared use or invalid telemetry")
+        largest = max(largest, s["ms"] - previous)
+        previous = s["ms"]
+        phases[s["phase"]].append(s)
+    if largest > 2500 or any(not phases[phase] for phase in ["startup", *cohorts]):
+        raise ValueError("missing device samples during a required phase")
+    return phases, dict(
+        samples=len(samples),
+        max_interval_ms=largest,
+        startup_peak_mib=max(s["used_mib"] for s in phases["startup"]),
+    )
+
+
+def verify_curve(curve, quality, *, expected_count):
+    """The concurrency curve reuses questions. Never double-count them as quality trials."""
+    keyed = {r["id"]: r for r in quality}
+    if len(curve) != expected_count or len({r["audio_id"] for r in curve}) != expected_count:
+        raise ValueError("need a distinct recording for every timing question")
+    for row in curve:
+        if row["id"] not in keyed or any(
+            row[k] != keyed[row["id"]][k]
+            for k in ("category", "audio_id", "answer", "prompt_sha256")
+        ):
+            raise ValueError("timing question differs from quality pass")
+
+
+def read_launch(folder, name):
+    """Read one self-contained service lifetime, including startup and all cold-cache runs."""
+    with gzip.open(folder / f"{name}.json.gz", "rt", encoding="utf-8") as file:
+        data = json.load(file)
+    keys = {"warmup", "c1"}
+    if name != "native":
+        keys.update(f"c{level}" for level in LEVELS)
+        keys.add("quality")
+    if data["name"] != name or not 0 < data["ready_s"] < math.inf or data["cohorts"].keys() != keys:
+        raise ValueError(f"{name}: invalid launch record")
+    return data
+
+
+def assess(folder):
+    """Regenerate the per-arm results and paired comparisons for a published QA matrix."""
+    from .audio_bench import validate_rows
+
+    protocol = json.loads((folder / "protocol.json").read_text())
+    lengths = protocol["samples"]
+    dataset = protocol["dataset"]
+    expected = {"race": [2, 16, 50], "mmau": [7, 48, 1000]}
+    if (
+        dataset not in expected
+        or protocol["records"] != expected[dataset]
+        or protocol["levels"] != list(LEVELS)
+        or protocol["runs"] != plan()
+        or protocol["quality_concurrency"] != 16
+        or protocol["native_concurrency"] != 1
+        or protocol["cache"] != "on, flushed between runs"
+        or protocol["cpu_offload_gb"] < 0
+        or not all(
+            re.fullmatch(r"[a-f0-9]{64}", digest) and type(n) is int and n > 0
+            for digest, n in lengths.items()
+        )
+    ):
+        raise ValueError("unrecognized measurement protocol")
+    if {p.name for p in folder.iterdir()} != {
+        "protocol.json",
+        *[r["name"] + ".json.gz" for r in plan()],
+    }:
+        raise ValueError("incomplete or unexpected matrix files")
+    controls = {name: read_launch(folder, name) for name in ("native", "full-1", "full-2")}
+    quality = controls["full-1"]["cohorts"]["quality"]
+    audio = {r["audio_id"] for r in quality}
+    warm = {r["audio_id"] for r in controls["native"]["cohorts"]["warmup"]}
+    if warm & audio or warm | audio != lengths.keys():
+        raise ValueError("overlapping or incomplete input inventory")
+    if dataset == "race":
+        curve = [
+            r for r in sorted(quality, key=lambda r: r["manifest_index"]) if r["phase"] == "first"
+        ]
+    else:
+        _, curve, _ = workloads(dataset, quality, controls["native"]["cohorts"]["warmup"])
+    curve_ids = [r["id"] for r in curve]
+    warm_ids = {r["id"] for r in controls["native"]["cohorts"]["warmup"]}
+    records, seen = {}, set()
+    n_warm, n_curve, n_quality = protocol["records"]
+    for entry in plan():
+        name, method = entry["name"], entry["method"]
+        data = controls[name] if name in controls else read_launch(folder, name)
+        cohorts = data["cohorts"]
+        phases, stats = device_log(data["device"], cohorts)
+        measured = dict(ready_s=round(data["ready_s"], 3), telemetry=stats, cohorts={})
+        for key, rows in cohorts.items():
+            if not rows or rows[0]["run_id"] in seen:
+                raise ValueError("missing or repeated request batch")
+            seen.add(rows[0]["run_id"])
+            if key == "warmup":
+                level = 1
+                if len(rows) != n_warm or {r["id"] for r in rows} != warm_ids:
+                    raise ValueError("warmup question mismatch")
+            elif key == "quality":
+                level = 16
+                if len(rows) != n_quality:
+                    raise ValueError("incomplete quality workload")
+            else:
+                level = int(key[1:])
+                verify_curve(rows, quality, expected_count=n_curve)
+                if [r["id"] for r in sorted(rows, key=lambda r: r["manifest_index"])] != curve_ids:
+                    raise ValueError("incorrect timing sample or question order")
+            if method == "native" or (method == "full" and key in ("c1", "warmup")):
+                control = "native"
+            elif method == "full":
+                control = "full-1"
+            else:
+                control = entry["baseline"]
+            baseline = validate_rows(controls[control]["cohorts"][key])
+            row = measurement(
+                rows, baseline, phases[key], level=level, method=method, ratio=entry["ratio"]
+            )
+            measured["cohorts"][key] = dict(baseline=control, **row)
+        records[name] = measured
+    return dict(
+        recordings=len(audio),
+        audio_s=round(sum(lengths[key] for key in audio) / 16000, 3),
+        clients=records,
     )

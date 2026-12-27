@@ -1,0 +1,96 @@
+{
+  "engine": "transformers",
+  "version": "5.11.0",
+  "torch": "2.8.0",
+  "mode": "ar",
+  "case": "thinking",
+  "seed": 97,
+  "rng_seed": 109760,
+  "samples": 4096,
+  "first_queries": {
+    "5": 4096
+  },
+  "query_lengths": {
+    "5": 4096,
+    "1": 4096
+  },
+  "verified_starts": 0,
+  "contract": "processors",
+  "verdict": "MATCHES_CORRECT",
+  "settings": {
+    "prompt": [
+      0,
+      1,
+      2,
+      3,
+      0
+    ],
+    "max_tokens": 2,
+    "temperature": 1.0,
+    "thinking_token_budget": 1
+  },
+  "paths": [
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "BA",
+    "BB",
+    "BC",
+    "BD",
+    "CA",
+    "CB",
+    "CC",
+    "CD",
+    "DA",
+    "DB",
+    "DC",
+    "DD"
+  ],
+  "counts": [
+    0,
+    0,
+    0,
+    2208,
+    0,
+    0,
+    0,
+    781,
+    0,
+    0,
+    0,
+    820,
+    0,
+    0,
+    0,
+    287
+  ],
+  "target": [
+    0.0,
+    0.0,
+    0.0,
+    0.5344466453885229,
+    0.0,
+    0.0,
+    0.0,
+    0.19661193324148185,
+    0.0,
+    0.0,
+    0.0,
+    0.19661193324148185,
+    0.0,
+    0.0,
+    0.0,
+    0.07232948812851327
+  ],
+  "pearson": {
+    "samples": 4096,
+    "tv": 0.008199233869995118,
+    "alpha": 2.0833333333333333e-05,
+    "statistic": 1.4549198276096411,
+    "df": 3,
+    "p_value": 0.6927131957140676,
+    "verdict": "NOT_REJECTED"
+  },
+  "tv_lower": 0.0
+}

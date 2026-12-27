@@ -11,7 +11,7 @@ checkpoint. That requires an independent voice-cloning evaluation.
 ## 中文摘要
 
 - 在 faster-qwen3-tts 中定位到两个可独立复现的采样问题。一个丢掉让累计概率达到 top-p 阈值的词元，另一个在用户关闭采样后仍使用带采样的残差图。已分别提报 [#157](https://github.com/andimarafioti/faster-qwen3-tts/pull/157) 和 [#158](https://github.com/andimarafioti/faster-qwen3-tts/pull/158)。两份补丁分别测试。
-- SGLang-Omni 在同一段 13 帧码本上重复 10 次，得到 10 份不同 PCM。复验上游 [#6466](https://github.com/sgl-project/sglang-omni/pull/6466) 的改动后，6 种长度的重复结果各自一致。
+- SGLang-Omni 在同一段 13 帧码本上重复 10 次，得到 10 份不同 PCM。复验上游 [#6466](https://github.com/sgl-project/sglang-omni/pull/6466) 后，6 种长度的重复结果各自一致。4 次独立服务启动的交叉实验中，非流式的 320 份不同 PCM 收敛到 1 份。流式输出保持一致，16 并发时两版仍会卡顿。
 - 四种引擎的查表模型检验均未拒绝各自的目标路径分布。统计结果只覆盖表中的版本和输入，不授予引擎整体无损认证。
 - 免训练残差验证在两张 NVIDIA 卡的 FP32 对照上逐帧匹配，BF16 下均发生分叉。没有据此前向次数推算速度，也没有把该路径设为默认。
 - 单张 RTX A6000 加 30 GiB CPU 权重卸载，完成 24 次 Qwen3-Omni 服务启动和 168 次问答。两条开发录音里，50% Triage 的答案和停止原因全部匹配。均匀采样同样答对 5/7，却改变了一个错误选项。这个小样本无法确定整体精度或速度。
@@ -101,8 +101,8 @@ the first non-streaming block for each build to reproduce the
 [regression](../registry/known-regressions/sglang-omni-vocoder.json).
 
 ```bash
-pulsespec audit-tts --streams docs/audits/omni-pilot/a1-single1.jsonl --check-repeat
-pulsespec audit-tts --streams docs/audits/omni-pilot/b1-single1.jsonl --check-repeat
+pulsespec audit-tts --streams docs/audits/omni-speech/a1/single1.jsonl --check-repeat
+pulsespec audit-tts --streams docs/audits/omni-speech/b1/single1.jsonl --check-repeat
 ```
 
 The first command exits 1 with 79 mismatches relative to its first warm
@@ -117,6 +117,71 @@ GPU process during a run. In the environment containing `sgl-omni`, point
 python scripts/bench_omni_streams.py --gpu 0 --model "$TTS_MODEL" \
   --candidate "$CANDIDATE" --out runs/omni-tts --execute
 ```
+
+### Four fresh launches, same PCM test
+
+We repeated the workload in [A1](audits/omni-speech/a1/),
+[B1](audits/omni-speech/b1/), [B2](audits/omni-speech/b2/),
+[A2](audits/omni-speech/a2/) order. A is stock 0.3.0. B changes only the
+factory in [PR 6466](https://github.com/sgl-project/sglang-omni/pull/6466).
+No other GPU process was observed. The longest sample interval was 1.53 s.
+The [source hashes and workload](audits/omni-speech/plan.json) are recorded.
+Each process ran a server warmup, one client primer per mode, then four
+measurement blocks as in the pilot. The first request of each block stays
+separate. That leaves **1,280 warm HTTP requests** across the four launches.
+
+| Launch | Server ready s | Reported warmup s | First stream TTFA ms | First single TTFA ms | Peak sampled MiB |
+|---|---:|---:|---:|---:|---:|
+| A1 | 51.87 | 3.9 | 131 | 1,705 | 42,519 |
+| B1 | 38.99 | 4.4 | 126 | 1,624 | 42,515 |
+| B2 | 39.97 | 5.1 | 145 | 1,625 | 42,519 |
+| A2 | 38.85 | 3.6 | 127 | 1,625 | 42,519 |
+
+Ready time is the service's reported elapsed time, including warmup.
+The first request columns use the client primers. The first process on
+the machine may pay a different file cache or kernel setup cost.
+
+**All 320 non-streaming warm responses on stock had different digests.**
+The candidate returned one digest across all 320. The 640 streaming
+responses shared a single digest across both builds. A PCM match does
+not identify the sequence of codec IDs.
+
+Each cell below pools 64 warm observations. TTFA is p50 / p95 / p99 in
+milliseconds. RTF is request duration divided by audio duration across
+the cohort. Throughput divides completions by elapsed client windows.
+
+| Mode | Clients | A TTFA | B TTFA | A / B RTF | A / B requests per s |
+|---|---:|---:|---:|---:|---:|
+| Stream | 1 | 132 / 136 / 140 | 132 / 136 / 137 | 0.610 / 0.611 | 0.661 / 0.660 |
+| Stream | 2 | 183 / 194 / 200 | 185 / 194 / 202 | 0.634 / 0.635 | 1.271 / 1.271 |
+| Stream | 4 | 200 / 220 / 236 | 202 / 223 / 236 | 0.643 / 0.644 | 2.508 / 2.502 |
+| Stream | 8 | 229 / 280 / 287 | 230 / 282 / 289 | 0.663 / 0.663 | 4.858 / 4.859 |
+| Stream | 16 | 332 / 439 / 448 | 333 / 441 / 456 | 0.713 / 0.713 | 8.988 / 8.982 |
+| Single | 1 | 1,545 / 1,559 / 1,560 | 1,543 / 1,546 / 1,547 | 0.605 / 0.603 | 0.646 / 0.648 |
+| Single | 2 | 1,624 / 1,638 / 1,640 | 1,622 / 1,629 / 1,630 | 0.635 / 0.634 | 1.230 / 1.233 |
+| Single | 4 | 1,650 / 1,656 / 1,658 | 1,650 / 1,657 / 1,660 | 0.645 / 0.645 | 2.421 / 2.421 |
+| Single | 8 | 1,718 / 1,777 / 1,779 | 1,717 / 1,776 / 1,779 | 0.673 / 0.669 | 4.622 / 4.641 |
+| Single | 16 | 1,823 / 1,865 / 1,868 | 1,797 / 1,864 / 1,871 | 0.695 / 0.693 | 8.523 / 8.530 |
+
+At 16 streaming clients, throughput differed by 0.07% between A and B.
+The range of the four A block rates divided by their median was 1.21%.
+The shared-GPU pilot slowdown did not recur here. This short, fixed-input
+test cannot rule out costs on other workloads or models.
+
+**Faster-than-realtime synthesis can still underrun.** Starting playback
+at the first sample left a gap in every streaming response, on both builds.
+In an exploratory replay, adding 100 ms before playback removed all gaps
+at 1–8 clients. At 16 clients all 64 streams per build still stalled.
+The single-response mode had no measured gaps once playback started. It
+delivered the first sample much later. These are client arrival times.
+No audio hardware or network outside loopback was measured.
+
+```bash
+pulsespec audit-tts --streams docs/audits/omni-speech/b1/stream1.jsonl \
+  --check-repeat --buffer-ms 100 --max-stall-rate 0
+```
+
+This exits 1 on the stall gate even with consistent PCM.
 
 ## Did speculation preserve the known law?
 
@@ -137,8 +202,9 @@ levels. A zero lower bound does not bound the maximum possible drift.
 | llama.cpp draft-simple | 3 tokens | 1,750 accepted / 12,288 proposed | 0.174–0.805 |
 | llama.cpp ngram-simple | 3 tokens | 1,768 accepted / 7,558 proposed | 0.174–0.805 |
 
-The two-token tests start from ABCDA with temperature 1 and α 0.0005
-per arm. The three-token test uses temperature 2 and α 0.001/9. Early
+The two-token tests start from ABCDA on SGLang and vLLM and A on
+Transformers. All end on A, so the lookup law is identical. Temperature
+is 1 and α is 0.0005 per arm. The three-token test uses temperature 2 and α 0.001/9. Early
 llama.cpp trials with a two-token limit recorded zero draft proposals.
 The final [runner](../scripts/bench_lut_llama.py) uses a three-token limit
 and checks counter deltas. For each seed its three modes returned the same
@@ -152,6 +218,37 @@ was available for a fresh GPU replay. The older [0.22.1 draft-model
 records](LUT.md#second-model-proposals-in-vllm-0221) remain separate.
 The Transformers seed-17 histogram repeats an archived fixture and is counted
 once. A non-rejection cannot rule out bugs on other workloads.
+
+### Processor and two-proposal controls
+
+We collected a [second set](audits/hf-contracts/) on CPU with Transformers
+5.11.0 and PyTorch 2.8.0. Each of eight cases has three seeds and two arms
+of 4,096 paths, for 196,608 draws. The [runner](../scripts/bench_lut_hf.py)
+derives separate RNG seeds for every histogram. All 98,304 assisted
+requests showed a first target query longer than the prompt. The RNG case
+verified two draft positions in the first call. Other cases verified one.
+The table gives the range over six separate histograms per case.
+
+| Case | Intervention | Pearson p range | Largest empirical TV |
+|---|---|---:|---:|
+| Residual | Same four-token rejection fixture | 0.186–0.958 | 0.0315 |
+| Presence | Custom processor on generated IDs only | 0.0156–0.901 | 0.0269 |
+| Repetition | Native penalty 1.8 including prompt | 0.0698–0.925 | 0.0234 |
+| Min tokens | Prevent EOS D for the first two positions | 0.0488–0.923 | 0.0235 |
+| Stop | EOS C, including an empty stopped path | 0.0460–0.944 | 0.0285 |
+| Grammar | Prefix callback permits AB then CD, one token from each | 0.182–0.784 | 0.0141 |
+| Thinking boundary | Custom processor forces D after one token | 0.0350–0.935 | 0.0201 |
+| RNG | Two proposals, three target tokens, temperature 2 | 0.0725–0.9998 | 0.0544 |
+
+At α = 0.001 / 48, no histogram rejected its law and every TV lower
+bound was zero. The two custom processors exercise the verification
+interface. They do not measure native reasoning or presence controls in a
+production API. Heterogeneous vocabulary and tree padding require separate
+engine instrumentation. Run the full CPU set in the LUT environment.
+
+```bash
+python scripts/bench_lut_hf.py --out runs/hf-contracts
+```
 
 ### Hybrid state
 

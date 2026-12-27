@@ -57,6 +57,24 @@ python scripts/bench_audio_matrix.py --dataset mmau --manifest data/mmau.jsonl \
   directories for diagnosis. Keep server logs, absolute paths and raw
   media private.
 
+After all launches complete, repeat the same command with `--archive PATH`
+in place of `--execute`. The archive contains the per-launch JSON records
+in gzip files and a small `protocol.json` with input and configuration
+hashes. It omits paths, server logs, GPU identifiers and media. It still
+contains public question IDs, labels, output text and content digests.
+Review these before sharing. Validate an exported benchmark locally with
+the standard library and the installed package.
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+from pulsespec.audio_matrix import assess
+
+print(json.dumps(assess(Path("runs/exported-race")), indent=2))
+PY
+```
+
 ## Collect matched runs
 
 Set the served model name to `Qwen/Qwen3-Omni-30B-A3B-Instruct`, or supply `--model` to match your deployment. Enable `--enable-cache-report` to include prompt cache counts. The default API base is `http://127.0.0.1:30000/v1`. Set `--base-url` to override it and provide the optional bearer key in `PULSESPEC_AUDIO_API_KEY`. Each request uploads an entire WAV and its question. Use only a trusted endpoint. Responses and references remain in the local files.
