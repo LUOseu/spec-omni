@@ -1,0 +1,803 @@
+{
+  "model": "Qwen3-Omni-30B-A3B-Instruct",
+  "layers": 48,
+  "backend": "Transformers SDPA CPU FP32, one layer at a time",
+  "evaluation": "first-token choice rankings",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.19.0",
+  "manifest_sha256": "d0b57feaf7e4f760b3030efee1b935b16c346e3426c7f25e27209fdb1ca327a2",
+  "prior_sha256": "e754c56fbc0ed44955d11be137f3e4590d7239dd0c1db3897cb24a9e18b5eadd",
+  "questions": [
+    {
+      "id": "race-rebuilt-174410-563",
+      "audio_id": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "reference": "B",
+      "prompt_sha256": "3c9bed62068d70e447f902f531edbce1152b05a872b8df08acce9838f5ed12f6",
+      "audio_sha256": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "arms": {
+        "full": {
+          "audio_tokens": 1442,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.164722442626953,
+            28.714340209960938,
+            17.364585876464844,
+            14.659332275390625
+          ]
+        },
+        "text_only": {
+          "audio_tokens": 0,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.31542205810547,
+            29.356958389282227,
+            18.92001724243164,
+            15.605825424194336
+          ]
+        },
+        "uniform_25": {
+          "audio_tokens": 361,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.335142135620117,
+            26.41756248474121,
+            18.99244499206543,
+            15.119756698608398
+          ]
+        },
+        "uniform_75": {
+          "audio_tokens": 1082,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.123268127441406,
+            28.152286529541016,
+            17.662227630615234,
+            14.597149848937988
+          ]
+        },
+        "merge_25": {
+          "audio_tokens": 361,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.433822631835938,
+            25.997404098510742,
+            19.55123519897461,
+            14.467439651489258
+          ]
+        },
+        "merge_75": {
+          "audio_tokens": 1082,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.938339233398438,
+            28.504627227783203,
+            17.5115966796875,
+            14.623279571533203
+          ]
+        },
+        "triage_25": {
+          "audio_tokens": 361,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.02396011352539,
+            27.006858825683594,
+            17.861146926879883,
+            14.591325759887695
+          ]
+        },
+        "triage_75": {
+          "audio_tokens": 1082,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.939393997192383,
+            28.14512062072754,
+            17.34127426147461,
+            14.426912307739258
+          ]
+        }
+      }
+    },
+    {
+      "id": "race-rebuilt-174410-564",
+      "audio_id": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "reference": "D",
+      "prompt_sha256": "f2c9a1c77712a52e604c14c65d636f75304cbd316965168a1debca817d32fb92",
+      "audio_sha256": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "arms": {
+        "full": {
+          "audio_tokens": 1442,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.919021606445312,
+            17.736480712890625,
+            21.508115768432617,
+            29.157974243164062
+          ]
+        },
+        "text_only": {
+          "audio_tokens": 0,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            18.549968719482422,
+            17.849239349365234,
+            19.435863494873047,
+            30.155567169189453
+          ]
+        },
+        "uniform_25": {
+          "audio_tokens": 361,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.406553268432617,
+            17.430099487304688,
+            19.806293487548828,
+            27.710647583007812
+          ]
+        },
+        "uniform_75": {
+          "audio_tokens": 1082,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.243961334228516,
+            17.227298736572266,
+            19.782316207885742,
+            28.672988891601562
+          ]
+        },
+        "merge_25": {
+          "audio_tokens": 361,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.706523895263672,
+            17.743019104003906,
+            23.865631103515625,
+            26.269245147705078
+          ]
+        },
+        "merge_75": {
+          "audio_tokens": 1082,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.88906478881836,
+            16.95555305480957,
+            19.955265045166016,
+            28.343278884887695
+          ]
+        },
+        "triage_25": {
+          "audio_tokens": 361,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.132461547851562,
+            17.371349334716797,
+            20.416118621826172,
+            27.699716567993164
+          ]
+        },
+        "triage_75": {
+          "audio_tokens": 1082,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.067665100097656,
+            16.96469497680664,
+            20.277250289916992,
+            28.130075454711914
+          ]
+        }
+      }
+    },
+    {
+      "id": "race-rebuilt-174410-565",
+      "audio_id": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "reference": "B",
+      "prompt_sha256": "a55918c868c1e320ed7437e5d4e1ffed3b8f1da04b47a5e3adec58ee4bdaa789",
+      "audio_sha256": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "arms": {
+        "full": {
+          "audio_tokens": 1442,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.351110458374023,
+            28.667682647705078,
+            15.374284744262695,
+            15.778459548950195
+          ]
+        },
+        "text_only": {
+          "audio_tokens": 0,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            21.694927215576172,
+            25.190839767456055,
+            19.625059127807617,
+            24.91649627685547
+          ]
+        },
+        "uniform_25": {
+          "audio_tokens": 361,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            23.409011840820312,
+            22.91751480102539,
+            18.524330139160156,
+            24.834941864013672
+          ]
+        },
+        "uniform_75": {
+          "audio_tokens": 1082,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.376913070678711,
+            28.703645706176758,
+            15.25727653503418,
+            15.447040557861328
+          ]
+        },
+        "merge_25": {
+          "audio_tokens": 361,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.876537322998047,
+            26.190563201904297,
+            16.99565315246582,
+            17.407075881958008
+          ]
+        },
+        "merge_75": {
+          "audio_tokens": 1082,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.282706260681152,
+            28.43814468383789,
+            15.48681640625,
+            16.186870574951172
+          ]
+        },
+        "triage_25": {
+          "audio_tokens": 361,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.299118041992188,
+            26.475866317749023,
+            15.972440719604492,
+            17.72287368774414
+          ]
+        },
+        "triage_75": {
+          "audio_tokens": 1082,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.557024002075195,
+            27.97916603088379,
+            15.594898223876953,
+            16.33433723449707
+          ]
+        }
+      }
+    },
+    {
+      "id": "race-rebuilt-175487-1881",
+      "audio_id": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "reference": "A",
+      "prompt_sha256": "b0ee0759d8556b169d8bc0adad6519a0fc33fa8ba2c56c928a0ae7765603602e",
+      "audio_sha256": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "arms": {
+        "full": {
+          "audio_tokens": 740,
+          "predicted": "A",
+          "correct": true,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            26.036741256713867,
+            14.935098648071289,
+            14.157744407653809,
+            17.414100646972656
+          ]
+        },
+        "text_only": {
+          "audio_tokens": 0,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.93084144592285,
+            19.020814895629883,
+            20.029050827026367,
+            27.081348419189453
+          ]
+        },
+        "uniform_25": {
+          "audio_tokens": 185,
+          "predicted": "A",
+          "correct": true,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            24.23080825805664,
+            17.40181541442871,
+            17.637962341308594,
+            22.851465225219727
+          ]
+        },
+        "uniform_75": {
+          "audio_tokens": 555,
+          "predicted": "A",
+          "correct": true,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            25.98125457763672,
+            15.230903625488281,
+            14.838603973388672,
+            20.06766700744629
+          ]
+        },
+        "merge_25": {
+          "audio_tokens": 185,
+          "predicted": "A",
+          "correct": true,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            23.542499542236328,
+            16.453027725219727,
+            16.71753692626953,
+            23.26736831665039
+          ]
+        },
+        "merge_75": {
+          "audio_tokens": 555,
+          "predicted": "A",
+          "correct": true,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            25.660564422607422,
+            15.01909065246582,
+            14.584173202514648,
+            20.78662872314453
+          ]
+        },
+        "triage_25": {
+          "audio_tokens": 185,
+          "predicted": "A",
+          "correct": true,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            24.931859970092773,
+            17.00088119506836,
+            17.365915298461914,
+            23.525691986083984
+          ]
+        },
+        "triage_75": {
+          "audio_tokens": 555,
+          "predicted": "A",
+          "correct": true,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            25.336088180541992,
+            14.557031631469727,
+            14.384486198425293,
+            19.9654598236084
+          ]
+        }
+      }
+    },
+    {
+      "id": "race-rebuilt-175487-1882",
+      "audio_id": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "reference": "B",
+      "prompt_sha256": "ed2c553145ca6c7c1179404e1565b6584099ba2ea3a43130bcdb42fe260b18b8",
+      "audio_sha256": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "arms": {
+        "full": {
+          "audio_tokens": 740,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            14.677152633666992,
+            26.190563201904297,
+            16.450881958007812,
+            15.466261863708496
+          ]
+        },
+        "text_only": {
+          "audio_tokens": 0,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            20.61659812927246,
+            21.74040412902832,
+            18.75577163696289,
+            26.517168045043945
+          ]
+        },
+        "uniform_25": {
+          "audio_tokens": 185,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.379493713378906,
+            21.718124389648438,
+            18.440000534057617,
+            24.99909782409668
+          ]
+        },
+        "uniform_75": {
+          "audio_tokens": 555,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.354976654052734,
+            26.383148193359375,
+            16.524471282958984,
+            15.672284126281738
+          ]
+        },
+        "merge_25": {
+          "audio_tokens": 185,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            17.97821617126465,
+            23.78440284729004,
+            17.517719268798828,
+            23.21537208557129
+          ]
+        },
+        "merge_75": {
+          "audio_tokens": 555,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.59475040435791,
+            25.975337982177734,
+            16.840835571289062,
+            16.32063865661621
+          ]
+        },
+        "triage_25": {
+          "audio_tokens": 185,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.004079818725586,
+            22.583717346191406,
+            18.831933975219727,
+            23.883638381958008
+          ]
+        },
+        "triage_75": {
+          "audio_tokens": 555,
+          "predicted": "B",
+          "correct": true,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            14.885736465454102,
+            26.41426658630371,
+            16.219327926635742,
+            14.852968215942383
+          ]
+        }
+      }
+    },
+    {
+      "id": "race-rebuilt-175487-1883",
+      "audio_id": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "reference": "D",
+      "prompt_sha256": "c4124975602abcf58a61b607a24bb7c66a1aea633d66deba2b2f9dba0a9fb8d7",
+      "audio_sha256": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "arms": {
+        "full": {
+          "audio_tokens": 740,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.169031143188477,
+            23.056467056274414,
+            21.887147903442383,
+            21.201580047607422
+          ]
+        },
+        "text_only": {
+          "audio_tokens": 0,
+          "predicted": "D",
+          "correct": true,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.392295837402344,
+            21.793338775634766,
+            19.43527603149414,
+            28.574222564697266
+          ]
+        },
+        "uniform_25": {
+          "audio_tokens": 185,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            18.33424186706543,
+            24.276798248291016,
+            18.673709869384766,
+            22.132986068725586
+          ]
+        },
+        "uniform_75": {
+          "audio_tokens": 555,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.357912063598633,
+            23.123598098754883,
+            22.660720825195312,
+            21.341489791870117
+          ]
+        },
+        "merge_25": {
+          "audio_tokens": 185,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            20.145130157470703,
+            23.207069396972656,
+            19.60091209411621,
+            22.82868766784668
+          ]
+        },
+        "merge_75": {
+          "audio_tokens": 555,
+          "predicted": "C",
+          "correct": false,
+          "raw_token": 34,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.618297576904297,
+            22.062644958496094,
+            23.543874740600586,
+            19.980424880981445
+          ]
+        },
+        "triage_25": {
+          "audio_tokens": 185,
+          "predicted": "C",
+          "correct": false,
+          "raw_token": 34,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.083967208862305,
+            22.805335998535156,
+            23.190759658813477,
+            18.94568634033203
+          ]
+        },
+        "triage_75": {
+          "audio_tokens": 555,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            19.44426727294922,
+            22.695661544799805,
+            22.446813583374023,
+            20.58577537536621
+          ]
+        }
+      }
+    },
+    {
+      "id": "race-rebuilt-175487-1884",
+      "audio_id": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "reference": "C",
+      "prompt_sha256": "ce6e166d079e96bd4d359252d71d8ed458ac488597038f513a4f0a690e4b813d",
+      "audio_sha256": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "arms": {
+        "full": {
+          "audio_tokens": 740,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.412174224853516,
+            25.582935333251953,
+            15.929865837097168,
+            17.73681640625
+          ]
+        },
+        "text_only": {
+          "audio_tokens": 0,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            20.934326171875,
+            24.803733825683594,
+            22.03099822998047,
+            21.72263526916504
+          ]
+        },
+        "uniform_25": {
+          "audio_tokens": 185,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            20.264631271362305,
+            21.418895721435547,
+            21.078609466552734,
+            24.121206283569336
+          ]
+        },
+        "uniform_75": {
+          "audio_tokens": 555,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            16.493223190307617,
+            26.40349578857422,
+            16.587055206298828,
+            19.929874420166016
+          ]
+        },
+        "merge_25": {
+          "audio_tokens": 185,
+          "predicted": "A",
+          "correct": false,
+          "raw_token": 32,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            21.846336364746094,
+            21.570877075195312,
+            21.45245933532715,
+            21.222402572631836
+          ]
+        },
+        "merge_75": {
+          "audio_tokens": 555,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            18.28611183166504,
+            23.524126052856445,
+            18.334897994995117,
+            25.293739318847656
+          ]
+        },
+        "triage_25": {
+          "audio_tokens": 185,
+          "predicted": "D",
+          "correct": false,
+          "raw_token": 35,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            21.417362213134766,
+            22.350080490112305,
+            20.966028213500977,
+            23.678478240966797
+          ]
+        },
+        "triage_75": {
+          "audio_tokens": 555,
+          "predicted": "B",
+          "correct": false,
+          "raw_token": 33,
+          "raw_matches_choice": true,
+          "choice_logits": [
+            15.405423164367676,
+            25.545162200927734,
+            15.593425750732422,
+            17.33259391784668
+          ]
+        }
+      }
+    }
+  ]
+}

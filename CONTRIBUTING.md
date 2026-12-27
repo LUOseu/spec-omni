@@ -13,7 +13,7 @@ For audio compression experiments, use the [SGLang runbook](docs/SGLANG.md). Kee
 raw media, weights, unreviewed server logs and benchmark traces in `.scratch/`.
 Only the small, reviewed CPU traces in `docs/audio_*.json` feed the offline
 checks. Regenerate the viewer with `python scripts/view_audio_tokens.py
-docs/audio_tokens.json --out docs/audio_tokens.html` and run `python -m pytest
+docs/audio_tokens.json --out docs/audio_tokens.html --qa docs/audio_qa50.json docs/audio_qa25_75.json` and run `python -m pytest
 -q tests/test_omni_evidence.py`. Never conflate encoder-only parity, external
 answer parity, and distribution-level evidence. The standalone mixed-width fix
 targets a separate clean checkout and should not be stacked with the benchmark

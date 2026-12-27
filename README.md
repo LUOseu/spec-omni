@@ -15,31 +15,41 @@ The Python package and CLI retain the name `pulsespec`.
 | Qwen3-TTS speech output | 5.03× warm single-request speedup on RTX 3090. All 24 output pairs matched. | [Archived GPU measurements](docs/V02_RESULTS.md) |
 | Gated DeltaNet state rollback | 1.88× / 2.18× median over snapshot verification and commit on RTX 3090 / A6000 | [Triton microbenchmarks](docs/RESULTS.md#isolated-gdn-verify-and-commit) |
 
-## Learning the budget · constrained contextual bandit
-
-The [policy trainer](scripts/train_bandit.py) optimizes the cost of retaining 50%, 75% or 100% of the audio while limiting regressions on questions that the full input answered correctly. It supports exact expectations and sampled REINFORCE updates. [Reproduce the training procedure](docs/AUDIO_RL.md) or inspect the [interactive synthetic example](docs/bandit_demo.html). On this simulated calibration split the supervised control used fewer tokens than either actor. Real QA comparisons are pending.
-
-A separate [group rollout sampler](docs/AUDIO_ROLLOUTS.md) measures fixed-budget SGLang generation, checks rewards, and flags groups with no reward variation. Neither workflow updates the backbone.
-
 ## Audio input · SGLang 1.0.1 and Qwen3-Omni
 
 The [patch](patches/sglang-1.0.1.patch) adjusts audio spans before the scheduler allocates KV slots. The audio encoder sees the entire clip. Its projected features are compressed before the language model runs. Compare uniform sampling, temporal merging, [Triage Stage 1](https://github.com/kyoungjunpark/triage), and a small learned budget controller. The controller needs training data from paired runs.
 
-Open [the offline viewer](docs/audio_tokens.html) locally to explore **24 selections on two recordings**. At 50% retention, uniform sampling and Triage keep 721 tokens each on the first clip. Only 362 positions coincide. The next question is how these differences affect answers and latency. GPU serving, task accuracy, and the learned controller's effectiveness are pending measurement.
+**Can the model still identify the clue that gave a character away?** On question 1882 it chose the right answer with all 740 audio tokens. At a budget of 185 tokens, uniform sampling and Triage lost that answer. Temporal merging preserved it.
+
+| Correct out of seven questions | 100% | 75% | 50% | 25% |
+|---|---:|---:|---:|---:|
+| Uniform sampling | 5 | 5 | 5 | 3 |
+| Temporal merging | 5 | 5 | 5 | 5 |
+| Triage Stage 1 | 5 | 5 | 5 | 4 |
+
+The text-only control scored 4/7. This CPU FP32 probe ranks next-token choices for two recordings. It is a small regression check. The first recording at half length needs an estimated 67.6 MiB less unshared BF16 KV storage. End-to-end GPU serving gains remain unmeasured.
+
+[Download the interactive viewer](docs/audio_tokens.html?raw=1) · [50% and controls](docs/audio_qa50.json) · [25% and 75%](docs/audio_qa25_75.json) · [Evaluation protocol](docs/SGLANG.md)
 
 A separate [upstream fix and regression test](docs/upstream/sglang-omni-audio.md) addresses a batch failure when two audio requests arrive with unequal feature widths. The test reproduces both failing orders in SGLang 1.0.1.
 
-<a href="docs/audio_tokens.html#en"><img src="docs/audio_tokens.en.png" width="720" alt="Audio token map, Triage at 50% retention"></a>
+<a href="docs/audio_tokens.html#en"><img src="docs/audio_tokens.en.png" width="720" alt="Audio token map and question outcomes, Triage at 25% retention"></a>
 
 ```bash
 python -m pip install -e '.[test]'
 python -m pytest -q tests/test_omni_evidence.py
-python scripts/view_audio_tokens.py docs/audio_tokens.json --out /tmp/omni.html
+python scripts/view_audio_tokens.py docs/audio_tokens.json --out /tmp/omni.html --qa docs/audio_qa50.json docs/audio_qa25_75.json
 ```
 
 [Prepare data](docs/AUDIO_DATA.md) · [Patch and run SGLang](docs/SGLANG.md) · [Compare paired requests](docs/AUDIO_BENCH.md) · [Train the controller](docs/AUDIO_BUDGET.md)
 
 The audio experiments use a dedicated Linux environment. Keep the TTS and hybrid-state environments separate.
+
+## Learning the budget · constrained contextual bandit
+
+The [policy trainer](scripts/train_bandit.py) optimizes the cost of retaining 50%, 75% or 100% of the audio while limiting regressions on questions that the full input answered correctly. It supports exact expectations and sampled REINFORCE updates. [Reproduce the training procedure](docs/AUDIO_RL.md) or inspect the [interactive synthetic example](docs/bandit_demo.html). On this simulated calibration split the supervised control used fewer tokens than either actor. The learned policies still need held-out evaluation on real audio.
+
+A separate [group rollout sampler](docs/AUDIO_ROLLOUTS.md) measures fixed-budget SGLang generation, checks rewards, and flags groups with no reward variation. Neither workflow updates the backbone.
 
 ## Speech output · Qwen3-TTS on RTX 3090
 

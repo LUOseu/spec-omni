@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from pulsespec.audio_budget import METHODS, keep_count, validate_features
+from pulsespec.audio_evidence import BF16_KV_BYTES, CHECKPOINT, check_qa, combine_runs
 
 
 def _text(value):
@@ -59,11 +60,15 @@ def _clip(row):
     )
 
 
-def render(data):
+def render(data, answers=None):
     """Embed a strict allowlist of public trace fields. Never include media bytes."""
     try:
         clips = [_clip(row) for row in data["clips"]]
         public = dict(model=_text(data["model"]), backend=_text(data["backend"]), clips=clips)
+        if public["model"] == CHECKPOINT:
+            public["kvBytes"] = BF16_KV_BYTES
+        if answers is not None:
+            public["qa"] = check_qa(data, answers)
     except (TypeError, KeyError) as exc:
         raise ValueError(f"invalid trace: {exc}") from exc
     if not clips or len({c["audio_id"] for c in clips}) != len(clips):
@@ -123,6 +128,17 @@ canvas{display:block;width:100%;height:230px;cursor:crosshair;touch-action:pan-y
 #pan{flex:1;min-width:60px;accent-color:#69dabc;margin:0}
 .help{padding:18px 24px}
 .help b{display:block;margin-bottom:4px}
+.help #kv{font-size:13px;margin-top:8px;color:var(--pine)}
+#qa{margin-top:16px;padding:20px 24px}
+#qa h2{font-size:19px;line-height:1.3;margin:0}
+#summary{display:block;margin:6px 0 0;color:var(--pine)}
+.table{overflow:auto;margin:8px 0 12px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;text-align:left}
+td,th{padding:9px 10px 9px 0;border-bottom:1px solid #e6ede8;white-space:nowrap}
+th{font-size:13px;color:var(--note);font-weight:550}
+td.ok{color:#0a6651}td.bad{color:#a03916}
+td.chosen{font-weight:760}td:first-child{font-family:ui-monospace,monospace;font-size:13px}
+@media(max-width:540px){#qa{padding:14px 12px}}
 details{margin-top:18px;border-bottom:1px solid var(--rule);padding:0 2px 14px}
 summary{cursor:pointer;font-size:14px}
 #identity{margin:12px 0 4px}
@@ -168,7 +184,13 @@ footer{padding-top:16px}
 <div class="row" style="margin-top:10px"><output id="window"></output>
 <input id="pan" type="range" min="0" step="1" value="0"></div>
 </div>
-<div class="help"><b id="rule"></b><p data-i="hint"></p></div>
+<div class="help"><b id="rule"></b><p data-i="hint"></p><p id="kv" hidden></p></div>
+</article>
+<article id="qa" hidden>
+<h2 data-i="qaTitle"></h2>
+<output id="summary"></output>
+<div class="table"><table><thead id="qhead"></thead><tbody id="qbody"></tbody></table></div>
+<small data-i="qaScope"></small>
 </article>
 <details><summary data-i="details"></summary><p id="identity"></p><p id="features"></p></details>
 <footer><small data-i="scope"></small></footer>
@@ -177,8 +199,17 @@ footer{padding-top:16px}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const {model,backend,clips}=JSON.parse($("trace").textContent);
+const {model,backend,clips,qa,kvBytes}=JSON.parse($("trace").textContent);
 const words={
+kv:["节省的逻辑 KV 容量约为 ","Estimated logical KV savings of "],
+kvNote:[" MiB。按 BF16、无前缀共享估算，实际显存池大小可能不变。",
+" MiB at BF16 without prefix sharing. The allocated pool can stay the same size."],
+qaTitle:["压缩后，哪些答案变了？","Which answers changed?"],
+qaScope:["CPU FP32 小样本检查。比较下一位置各选项字母的分数，取最高分。每个问题独立计算，不代表自由生成、总体准确率或在线加速。",
+"CPU FP32 diagnostic. Each question is scored independently by the highest next-token logit among the options. This does not measure free generation, population accuracy or serving speed."],
+question:["题号","Question"],answer:["答案","Key"],full:["完整录音","Full audio"],
+current:["当前预算","Selected"],textOnly:["只看题面","Text only"],swapped:["错配录音","Other recording"],
+unmeasured:["这档预算没有问答记录。","No QA check for this budget."],
 title:["音频 Token 分布","Audio token map"],
 lead:["切换录音和压缩策略，查看哪些时间位置进入语言模型。",
 "Explore which parts of each recording reach the language model under each selection rule."],
@@ -189,8 +220,7 @@ selected:["保留位置","Kept positions"], center:["合并代表位置","Span r
 reset:["全段","Fit"],details:["录音标识与输入特征","Recording ID and input features"],
 hint:["用 + 和 − 缩放，拖动滑块浏览。悬停、轻触或按左右方向键查看原始 Token 编号。时间按录音时长等分估算。",
 "Zoom with + and −, then pan with the slider. Hover, tap or press arrow keys to inspect source positions. Times assume equal token durations."],
-scope:["离线记录仅显示编码器特征和选择位置。时间线不含原始音频，无法据此判断问答准确率或推理速度。",
-"This offline trace includes encoder measurements and selection indices. It contains no recording, QA score or latency measurement."],
+scope:["时间线仅展示编码器特征和选择位置，不含原始音频。","The timeline shows encoder features and selection indices. No recordings are embedded."],
 uniform:["等距采样","Uniform"],merge:["相邻合并","Temporal merge"],triage:["Triage 一级筛选","Triage Stage 1"],
 uniformRule:["等距采样取每个时间区间的中点。","Uniform sampling picks the middle of each time bin."],
 mergeRule:["相邻合并对连续片段取均值。橙色标记表示每个片段的中间位置，偶数长度时取靠左的一个。",
@@ -203,7 +233,9 @@ through:["截至此处的输出 / 原始","Output / source so far"],inspect:["�
 mid:["代表位置","representative"],member:["非代表位置","other span member"],pan:["时间窗口","Pan timeline"],
 frames:["帧","frames"], features:["特征","features"], zoomIn:["放大","Zoom in"], zoomOut:["缩小","Zoom out"]
 };
-let lang=Number(location.hash==="#en"), clip=clips[0], method="", ratio=.5, start=0, size=clip.source_tokens;
+// Start with the recording that has the most questions, keeping manifest order in the menu.
+const initial=qa?clips.reduce((a,b)=>qa[b.audio_id].length>qa[a.audio_id].length?b:a):clips[0];
+let lang=Number(location.hash==="#en"), clip=initial, method="", ratio=qa ? .25 : .5, start=0, size=clip.source_tokens;
 let current, mask, prefix, lo, hi, cursor=null;
 const t=key=>words[key][lang], canvas=$("chart"), ctx=canvas.getContext("2d");
 const compact=s=>s.length>22?s.slice(0,12)+"…"+s.slice(-6):s;
@@ -238,7 +270,40 @@ function configure(){
  $("rule").textContent=t(k===n?"all":method+"Rule"); $("legend").textContent=t(method==="merge"?"center":"selected");
  $("identity").textContent=clip.audio_id;
  $("features").textContent=clip.frames+" "+t("frames")+" · "+t("features")+" ["+clip.features.map(x=>x.toFixed(3)).join(", ")+"]";
+ if(kvBytes){
+   $("kv").hidden=false;
+   $("kv").textContent=t("kv")+((n-k)*kvBytes/1048576).toFixed(1)+t("kvNote");
+ }
+ if(qa)showAnswers();
  draw();
+}
+function showAnswers(){
+ const questions=qa[clip.audio_id],key=ratio===1?"full":method+"_"+Math.round(100*ratio);
+ const measured=Object.hasOwn(questions[0].answers,key);
+ const fields=["question","answer","full","current","textOnly"];
+ if(Object.hasOwn(questions[0].answers,"wrong_audio"))fields.push("swapped");
+ $("qa").hidden=false;
+ const header=document.createElement("tr");
+ for(const field of fields){const cell=document.createElement("th");cell.textContent=t(field);header.append(cell)}
+ $("qhead").replaceChildren(header);$("qbody").replaceChildren();
+ let correct=0,lost=0,gained=0,base=0,changed=0;
+ for(const {id,reference:ref,answers:a} of questions){
+   const row=document.createElement("tr");
+   const values=[id.split("-").pop(),ref,a.full,a[key],a.text_only,a.wrong_audio];
+   fields.forEach((field,i)=>{
+     const v=values[i],cell=document.createElement("td");
+     cell.textContent=v??"—";
+     if(i>1 && v){cell.textContent+=v===ref?" ✓":" ×";cell.className=v===ref?"ok":"bad"}
+     if(field==="current")cell.classList.add("chosen");
+     row.append(cell);
+   });
+   $("qbody").append(row);
+   base+=a.full===ref;correct+=a[key]===ref;changed+=a.full!==a[key];
+   lost+=a.full===ref && a[key]!==ref;gained+=a.full!==ref && a[key]===ref;
+ }
+ $("summary").textContent=!measured?t("unmeasured"):lang?
+   "Correct answers "+base+" → "+correct+" of "+questions.length+" · "+changed+" changed · "+lost+" lost · "+gained+" recovered":
+   "这段录音共 "+questions.length+" 题，答对 "+base+" → "+correct+" 题。选项改变 "+changed+" 题，由对变错 "+lost+" 题，由错变对 "+gained+" 题。";
 }
 function draw(){
  const n=clip.source_tokens, w=canvas.clientWidth, h=canvas.clientHeight, dpr=window.devicePixelRatio||1;
@@ -308,11 +373,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--qa", type=Path, nargs="+", help="include matching CPU multiple-choice results"
+    )
     args = parser.parse_args()
-    if args.input.resolve() == args.out.resolve():
+    if args.input.resolve() == args.out.resolve() or (
+        args.qa and args.out.resolve() in {p.resolve() for p in args.qa}
+    ):
         parser.error("input and output must be distinct")
     try:
-        html = render(json.loads(args.input.read_text(encoding="utf-8")))
+        answers = (
+            combine_runs([json.loads(p.read_text(encoding="utf-8")) for p in args.qa])
+            if args.qa
+            else None
+        )
+        html = render(json.loads(args.input.read_text(encoding="utf-8")), answers)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(html, encoding="utf-8")
     except (OSError, ValueError) as exc:
