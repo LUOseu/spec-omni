@@ -8,8 +8,8 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from .law import goodness
-from .lut import ALPHABET, completions, matrix
+from .law import goodness, probabilities
+from .lut import ALPHABET, completions, fold_counts, matrix, path_law
 
 CONTRACTS = {
     "residual": "resampling",
@@ -142,8 +142,7 @@ def _observations(case, args, seeds):
             raise ValueError("unexpected path length or finish reason")
 
 
-def decide(case, counts, alpha):
-    paths, target = expected(case)
+def _decision(case, counts, alpha, paths, target):
     test = goodness(target, counts, alpha)
     # TV = max_A (p_hat(A)-p(A)). Apply one-sided Hoeffding to all 2**k
     # subsets simultaneously. A loose bound is preferable to a fitted cutoff.
@@ -165,6 +164,42 @@ def decide(case, counts, alpha):
         pearson=test,
         tv_lower=max(0.0, test["tv"] - radius),
     )
+
+
+def decide(case, counts, alpha):
+    return _decision(case, counts, alpha, *expected(case))
+
+
+def _validate_table(data, case, paths, target):
+    if data.get("case", case) != case or data.get("paths", paths) != paths:
+        raise ValueError("input case or path ordering differs from the fixture")
+    if data.get("settings", settings(case)) != settings(case):
+        raise ValueError("input settings differ from the selected case")
+    if "target" in data:
+        given = probabilities(data["target"])
+        if len(given) != len(target) or any(
+            abs(x - y) > 1e-10 for x, y in zip(given, target, strict=True)
+        ):
+            raise ValueError("input target differs from the fixture")
+
+
+def _wide_residual(data, alpha):
+    paths = ["".join(pair) for pair in itertools.product("ABCDEFGH", repeat=2)]
+    target = path_law(width=8)
+    _validate_table(data, "residual", paths, target)
+    fine = _decision("residual", data["counts"], alpha / 2, paths, target)
+    folded = fold_counts(data["counts"])
+    if "projected" in data:
+        supplied = data["projected"]
+        if (
+            not isinstance(supplied, dict)
+            or supplied.get("counts") != folded
+            or supplied.get("samples", sum(folded)) != sum(folded)
+        ):
+            raise ValueError("projection differs from the measured counts")
+        _validate_table(supplied, "residual", *expected("residual"))
+    fine["projected"] = decide("residual", folded, alpha / 2)
+    return fine
 
 
 def add_parser(subs):
@@ -202,19 +237,11 @@ def run(args):
         if len(selected) != 1 or selected[0] not in list(CONTRACTS):
             raise ValueError("one known case per input file")
         case = selected[0]
-        paths, target = expected(case)
-        if data.get("case", case) != case or data.get("paths", paths) != paths:
-            raise ValueError("input case or path ordering differs from the fixture")
-        if data.get("settings", settings(case)) != settings(case):
-            raise ValueError("input settings differ from the selected case")
-        if "target" in data:
-            from .law import probabilities
-
-            given = probabilities(data["target"])
-            if len(given) != len(target) or any(
-                abs(x - y) > 1e-10 for x, y in zip(given, target, strict=True)
-            ):
-                raise ValueError("input target differs from the fixture")
+        width = data.get("vocab_size", 4)
+        if type(width) is not int or width not in (4, 8) or (width == 8 and case != "residual"):
+            raise ValueError("the eight-token fixture supports only two-step residual counts")
+        if width == 4:
+            _validate_table(data, case, *expected(case))
         source = "counts"
     elif args.base_url:
         source = "http"
@@ -240,7 +267,11 @@ def run(args):
             )
             observed = Counter(draws)
             counts = [observed[path] for path in paths]
-        cases[case] = decide(case, counts, alpha)
+        cases[case] = (
+            _wide_residual(data, alpha)
+            if args.input and width == 8
+            else decide(case, counts, alpha)
+        )
         if (
             args.input
             and "samples" in data
@@ -248,5 +279,7 @@ def run(args):
         ):
             raise ValueError("input sample count differs from total observed counts")
     priority = ("MATCHES_CORRECT", "INCONCLUSIVE", "DEFECT_CONFIRMED")
-    overall = max((x["verdict"] for x in cases.values()), key=priority.index)
+    verdicts = [x["verdict"] for x in cases.values()]
+    verdicts.extend(x["projected"]["verdict"] for x in cases.values() if "projected" in x)
+    overall = max(verdicts, key=priority.index)
     return dict(verdict=overall, source=source, alpha=args.alpha, cases=cases, **meta)

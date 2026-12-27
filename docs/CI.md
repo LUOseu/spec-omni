@@ -46,7 +46,7 @@ indicates invalid input or a failed request. The examples below assume
 
 ## From engine outputs
 
-- **vLLM** — For a deployment running the four-token model, first check
+- **vLLM** — For the four- or [eight-token fixture](LUT.md#eight-token-control), first check
   autoregressive counts. Run the same prompt and sampler with speculation
   enabled. Require an increase in draft counters in the engine job. The
   [offline runner](../scripts/bench_lut_vllm.py) writes a compatible histogram.

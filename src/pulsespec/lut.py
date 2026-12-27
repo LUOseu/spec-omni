@@ -132,20 +132,25 @@ def report(counts, alpha, **meta):
     )
 
 
-def paired_report(counts, alpha, **meta):
-    """Test all 64 paths and their projection onto the original four-token alphabet."""
-    law = path_law(width=8)
-    test = goodness(law, counts, alpha / 2)
+def fold_counts(counts):
+    """Project validated two-step ABCDEFGH counts to ABCD."""
     folded = [0] * 16
     for k, n in enumerate(counts):
         first, second = divmod(k, 8)
         folded[4 * (first % 4) + second % 4] += n
+    return folded
+
+
+def paired_report(counts, alpha, **meta):
+    """Test all 64 paths and their projection onto the original four-token alphabet."""
+    law = path_law(width=8)
+    test = goodness(law, counts, alpha / 2)
     return dict(
         ground_truth_type="analytical_distribution",
         **meta,
         counts=counts,
         target=law,
-        projected=report(folded, alpha / 2),
+        projected=report(fold_counts(counts), alpha / 2),
         **test,
     )
 

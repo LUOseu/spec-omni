@@ -101,6 +101,18 @@ In the six SGLang captures we renamed the startup metadata field from
 are unchanged. The optional `settings` field is reserved for the sampling
 law, including the prompt, temperature, output length and any processors.
 
+The [eight-token vLLM fixture](LUT.md#eight-token-control) declares
+`"vocab_size": 8` on a two-step residual table. The CLI recomputes all
+64 paths and the 16-bin ABCD projection from the same raw counts.
+Each gets half of the requested α and its own TV bound. The top-level
+verdict requires both checks to pass. Supplied projection counts must
+agree with the reconstruction. A three-step ABCD `rng` histogram also
+has 64 bins, so the CLI never infers vocabulary size from length alone.
+
+```bash
+pulsespec audit-lut --input docs/audits/vllm-current/vllm-ngram-17.json --alpha 0.0005
+```
+
 ### Decision rules
 
 Each selected case gets α divided by the number of cases (default family α

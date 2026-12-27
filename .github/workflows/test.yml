@@ -25,6 +25,9 @@ jobs:
       - uses: ./
         with:
           args: '["audit-lut", "--input", "results/v02/lut-http.json"]'
+      - uses: ./
+        with:
+          args: '["audit-lut", "--input", "docs/audits/vllm-current/vllm-ngram-17.json", "--alpha", "0.0005"]'
       - run: pulsespec demo
       - run: python -S scripts/reproduce_audit.py
       - run: pulsespec rtf results/tts-06-wave-repeat.json

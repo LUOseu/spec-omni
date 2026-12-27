@@ -196,3 +196,38 @@ def test_srt_capture_is_portable_without_confusing_engine_settings(capsys):
         assert case["counts"] == archived["counts"]
         assert case["pearson"]["p_value"] == pytest.approx(archived["p_value"])
         assert archived["engine_options"]["random_seed"] == archived["seed"]
+
+
+def test_wide_residual_gate_checks_both_histograms_and_rebuilds_projection(tmp_path, capsys):
+    path = ROOT / "docs/audits/vllm-current/vllm-ngram-17.json"
+    result = run(capsys, "--input", str(path), "--alpha", "0.0005")
+    assert result["verdict"] == "MATCHES_CORRECT"
+    fine = result["cases"]["residual"]
+    assert fine["paths"][4] == "AE" and fine["paths"][-1] == "HH"
+    assert fine["pearson"]["df"] == 63 and fine["pearson"]["alpha"] == 0.00025
+    assert fine["projected"]["pearson"]["df"] == 15
+    assert fine["projected"]["counts"] == json.loads(path.read_text())["projected"]["counts"]
+
+    # Redistribute mass within a pair. A comparison of the folded bins alone misses it.
+    raw = json.loads(path.read_text())
+    raw["counts"][0] += raw["counts"][4]
+    raw["counts"][4] = 0
+    data = tmp_path / "shift.json"
+    data.write_text(json.dumps(raw))
+    result = run(capsys, "--input", str(data), status=1)
+    assert result["verdict"] == "DEFECT_CONFIRMED"
+    assert result["cases"]["residual"]["projected"]["verdict"] == "MATCHES_CORRECT"
+    assert result["cases"]["residual"]["tv_lower"] > 0
+    raw["projected"]["counts"][0] += 1
+    data.write_text(json.dumps(raw))
+    assert main(["audit-lut", "--input", str(data)]) == 2
+
+
+def test_wide_counts_do_not_alias_three_step_rng(tmp_path, capsys):
+    data = tmp_path / "sparse.json"
+    data.write_text(json.dumps({"vocab_size": 8, "counts": [1] * 64}))
+    assert run(capsys, "--input", str(data), status=1)["verdict"] == "INCONCLUSIVE"
+    assert main(["audit-lut", "--input", str(data), "--case", "rng"]) == 2
+    for wrong in (True, 8.0, 12, "8"):
+        data.write_text(json.dumps({"vocab_size": wrong, "counts": [1] * 64}))
+        assert main(["audit-lut", "--input", str(data)]) == 2
