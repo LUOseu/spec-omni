@@ -1,0 +1,87 @@
+diff --git a/python/sglang/srt/models/qwen3_omni_moe.py b/python/sglang/srt/models/qwen3_omni_moe.py
+index 20d0b1c..4304b4a 100644
+--- a/python/sglang/srt/models/qwen3_omni_moe.py
++++ b/python/sglang/srt/models/qwen3_omni_moe.py
+@@ -472,20 +472,15 @@ class Qwen3OmniMoeThinkerForConditionalGeneration(Qwen3VLMoeForConditionalGenera
+     def get_audio_feature(self, items: List[MultimodalDataItem]):
+         audio_tower = require_vision_tower(self.audio_tower, type(self).__name__)
+         device = next(audio_tower.parameters()).device
+-        feature_attention_mask = (
+-            torch.cat([item.feature_attention_mask for item in items], dim=0)
+-            .type(torch.long)
+-            .to(device)
+-        )
+-        input_features = (
+-            torch.cat([item.feature for item in items])
+-            .type(self.audio_tower.dtype)
+-            .to(next(self.audio_tower.parameters()).device)
+-        )
+-        audio_feature_lengths = torch.sum(feature_attention_mask, dim=1)
+-        input_features = input_features.permute(0, 2, 1)[
+-            feature_attention_mask.bool()
+-        ].permute(1, 0)
++        # Independent requests can have different padded frame widths.
++        # Flatten the clip and time axes in the same order as the masks.
++        masks = [item.feature_attention_mask for item in items]
++        audio_feature_lengths = torch.cat([m.long().sum(1) for m in masks]).to(device)
++        valid = torch.cat([m.flatten() for m in masks]).to(device=device, dtype=torch.bool)
++        frames = torch.cat(
++            [item.feature.transpose(1, 2).flatten(0, 1) for item in items]
++        ).to(device=device, dtype=audio_tower.dtype)
++        input_features = frames[valid].T
+         audio_outputs = self.audio_tower(
+             input_features,
+             feature_lens=audio_feature_lengths,
+diff --git a/test/registered/unit/models/test_qwen3_omni_audio.py b/test/registered/unit/models/test_qwen3_omni_audio.py
+new file mode 100644
+index 0000000..b3606d2
+--- /dev/null
++++ b/test/registered/unit/models/test_qwen3_omni_audio.py
+@@ -0,0 +1,47 @@
++import unittest
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import torch
++
++from sglang.srt.managers.req_types import MultimodalDataItem
++from sglang.srt.models.qwen3_omni_moe import Qwen3OmniMoeThinkerForConditionalGeneration
++from sglang.srt.multimodal.modality import Modality
++from sglang.test.ci.ci_register import register_cpu_ci
++from sglang.test.test_utils import CustomTestCase
++
++register_cpu_ci(est_time=5, suite="base-a-test-cpu")
++
++
++class TestQwen3OmniAudioBatch(CustomTestCase):
++    def test_packed_audio_matches_singleton_inputs(self):
++        def clip(values, masks):
++            return MultimodalDataItem(
++                modality=Modality.AUDIO,
++                feature=torch.tensor(values, dtype=torch.float32),
++                model_specific_data={"feature_attention_mask": torch.tensor(masks)},
++            )
++
++        a = clip([[[1, 2, 0], [3, 4, 0]]], [[1, 1, 0]])
++        b = clip([[[5, 6], [7, 8]], [[9, 0], [10, 0]]], [[1, 1], [1, 0]])
++        tower = Mock(dtype=torch.float32)
++        tower.parameters.side_effect = lambda: iter([torch.empty(0)])
++        tower.side_effect = lambda x, feature_lens: SimpleNamespace(last_hidden_state=x)
++        model = SimpleNamespace(audio_tower=tower)
++        encode = Qwen3OmniMoeThinkerForConditionalGeneration.get_audio_feature
++        for items in ([a], [b, b], [a, b], [b, a]):
++            with self.subTest(widths=[i.feature.size(-1) for i in items]):
++                expected = torch.cat([encode(model, [i]) for i in items], dim=1)
++                tower.reset_mock()
++                actual = encode(model, items)
++                tower.assert_called_once()
++                torch.testing.assert_close(actual, expected, rtol=0, atol=0)
++                lengths = tower.call_args.kwargs["feature_lens"]
++                self.assertEqual(
++                    lengths.tolist(),
++                    [v for i in items for v in i.feature_attention_mask.sum(1).tolist()],
++                )
++
++
++if __name__ == "__main__":
++    unittest.main()

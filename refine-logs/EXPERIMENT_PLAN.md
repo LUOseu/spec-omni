@@ -1,22 +1,28 @@
-# PulseSpec experiment plan · 2026-12-19
+# Spec-Omni v0.3 experiment plan · 2026-12-27
 
-Single-stream verification for autoregressive speech and recurrent decoders. No training.
-Compare against an unmodified decoder or a recurrence evaluated on the accepted prefix.
-Agreement is a software property, never a quality label.
+**Question.** How much end-to-end latency and KV pressure can audio compression remove at a fixed QA quality budget? The supported workload has one recording followed by a text question. Output is text.
 
-| Claim under test | Minimum evidence | Alternative explanation |
+## Claims to test
+
+| Claim | Decisive observation | What could explain an apparent win |
 |---|---|---|
-| C1. A late residual can change the next semantic prediction. Preserving serial codebook dependencies can still reduce latency. | Single-edit paired logits including no-op, independently generated full greedy codes and timings. | Batch shape alone causes flips. The apparent gain comes from truncation or a Python baseline. |
-| C2. Prefix replay can reduce persistent state while preserving GDN semantics. | Compare every allowed commit length against independent recurrence, include zero and full, measure graph-captured store vs replay. | Cost of replay erases the bandwidth gain, or reduction order changes decisions. |
+| Fewer encoder outputs entering the LLM improve serving | Matched requests, P95 time to first nonempty text delta and correct answers per second on two A6000s | Reused audio embeddings, KV hits, easier prompts, fewer outputs, or different encoder batching |
+| An audio-only risk predictor helps allocate the budget | Held-out QA regressions and recoveries against fixed and duration-only controls at comparable aggregate token counts | Spending a larger budget, fitting evaluation clips or changing the selector |
 
-| Order | Workload and setup | Evidence and gate | Estimate |
-|---|---|---|---|
-| R1 | CPU toy conditional sampling and trace tests | Reject missing pairs, test exact laws and known biased control. Stop on false negative. | seconds |
-| R2 | Qwen3-TTS-12Hz-0.6B-CustomVoice, fixed EN/ZH text, greedy, no repetition penalty. Change one code, keep all other codes and text fixed. | Per-book top-1 flips and total variation vs no-op with identical shapes. Exclude no-change edits explicitly. No WER or perceptual claims. | <1 GPU h |
-| R3 | Same prompts and checkpoint. Eager vs graph replay, plus causal speculative block verification. | Check all 16 codes and stopping, separate component and full generation latency. Disclose mismatches, even in BF16. No speed claim on altered output. | <2 GPU h |
-| R4 | Independent synthetic GDN inputs, FP32 state, varying B, K, seeds 0/1/2, CPU/CUDA/Ascend where available. | Replay vs store, max absolute error <= 1e-4 on test inputs. Report scratch separately. No robot deadline inference. | <1 accelerator h |
-| R5 | Optional second GPU or model and exported offline report | Check clean wheel, evidence regeneration and audit. | <2 GPU h |
+## Run order
 
-Use synchronized warm runs, retain raw measurements, record environment and failures. No claims about
-production engines, sampling quality, closed-loop control or fastest existing kernels. If serial replay
-wins against speculation, ship the simpler path with the negative result.
+1. Recompute the CPU traces on two public clips. Check chronology, shapes, full retention, cache clearing and prefix reconstruction.
+2. Launch native and instrumented full paths on the same pair of GPUs. Require identical single-request answers and stop reasons before profiling. Limit the first timing campaign to a single concurrency setting to estimate GPU hours from observed elapsed seconds per arm × 2 / 3,600.
+3. Compare full, uniform, temporal merge and Triage Stage 1. Evaluate fixed 25%, 50%, 75% on the rebuilt RACE split, then MMAU-mini and LibriSpeech test-other. Keep overlapping warm-up clips out. Inspect long and short inputs separately.
+4. Collect three complete QA runs on 1,200 YODAS train rows. Freeze the backbone. Calibrate three-seed MLPs and their duration-only control on held-out recordings from that training source. Keep all evaluation audio external to fitting. Compare actual held-out token budgets before interpreting differences.
+5. Sweep concurrency 1/4/8/16. Compare adjacent and interleaved questions with both caches enabled, KV disabled, and both disabled. Inspect server metrics and profiler traces for encoder, prefill, decode, queue and communication costs.
+
+## Decision criteria
+
+Measure each goal separately. Target at least 40% audio-token savings, at most two percentage points QA accuracy loss, at least 20% lower P95 TTFT and 20% more correct answers per second. Cluster bootstrap by recording. Preserve failures, capped output and raw counts. Do not select thresholds on test inputs. A failure to improve throughput or quality is a result worth reporting. Avoid a budget-switching policy until actual cache costs justify one.
+
+See the [runbook](../docs/SGLANG.md) and [input inventory](../docs/AUDIO_DATA.md).
+
+## RL control and rollout audit
+
+Use the same frozen model, three budgets, grouped split and regression constraint for an exact categorical policy gradient, a sampled REINFORCE estimator, and the supervised predictor. Set deployment thresholds on calibration recordings only. Measure token cost from integer retained lengths. The separate group sampler holds the budget fixed and checks rewards and effective samples per second. Its outputs do not train the budget controller. Keep synthetic demonstrations separate from model results.

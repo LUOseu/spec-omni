@@ -8,3 +8,13 @@ The smallest useful contribution is a paired counterexample. Include public or s
 4. Name the comparison scope. Include all partial commits, negative controls and capped generations. Do not pool incompatible batch sizes, precisions or devices. Provide uncapped raw timings and errors with any speed ratio.
 
 The Python package and scripts are Apache-2.0. Respect upstream licenses when supplying test data. Never include checkpoint weights in a pull request.
+
+For audio compression experiments, use the [SGLang runbook](docs/SGLANG.md). Keep
+raw media, weights, unreviewed server logs and benchmark traces in `.scratch/`.
+Only the small, reviewed CPU traces in `docs/audio_*.json` feed the offline
+checks. Regenerate the viewer with `python scripts/view_audio_tokens.py
+docs/audio_tokens.json --out docs/audio_tokens.html` and run `python -m pytest
+-q tests/test_omni_evidence.py`. Never conflate encoder-only parity, external
+answer parity, and distribution-level evidence. The standalone mixed-width fix
+targets a separate clean checkout and should not be stacked with the benchmark
+hooks.

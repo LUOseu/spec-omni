@@ -1,0 +1,18 @@
+{
+  "subset": "race-rebuilt",
+  "repo": "AudioMarathon/AudioMarathon",
+  "revision": "68dd695283723a78d850895466b9a380f630b561",
+  "limit": 2,
+  "coverage": {
+    "indexed": 237,
+    "questions_in_index": 820,
+    "indexed_available": 99,
+    "indexed_after_100_available": 0,
+    "wavs": 613,
+    "wavs_with_metadata": 610,
+    "rebuilt_candidates": 424
+  },
+  "questions": 7,
+  "recordings": 2,
+  "sha256": "d0b57feaf7e4f760b3030efee1b935b16c346e3426c7f25e27209fdb1ca327a2"
+}

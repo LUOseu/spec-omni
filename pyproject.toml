@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pulsespec-audit"
-version = "0.2.0"
-description = "Speculative decoding audits, speech codebook interventions and recurrent-state rollback"
+version = "0.3.0.dev0"
+description = "Spec-Omni audio compression for SGLang, speech acceleration and speculative decoding audits"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -14,6 +14,9 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=8", "ruff"]
+audio = ["numpy>=1.24", "torch>=2.6"]
+audio-data = ["pyarrow>=16", "huggingface-hub>=0.24", "soundfile>=0.12", "numpy>=1.24", "scipy>=1.10"]
+sglang = ["sglang==1.0.1; python_version >= '3.11' and platform_system == 'Linux'"]
 lut = ["torch>=2.6", "transformers==5.11.0", "tokenizers>=0.22"]
 ora = ["torch>=2.6", "transformers==5.11.0", "accelerate>=1.12", "safetensors>=0.6"]
 tts = ["qwen-tts==0.1.1", "torch>=2.6", "torchaudio", "transformers==4.57.3"]

@@ -10,6 +10,10 @@ build/
 *.pt
 *.wav
 *.npz
+*.npy
+.data_cache/
+docs/INTERVIEW*.md
 .DS_Store
 .env
+.env.*
 .aris/

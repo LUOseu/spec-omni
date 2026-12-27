@@ -1,8 +1,52 @@
-# PulseSpec 0.2
+# Spec-Omni · 多模态推理优化
 
-[English](README.md) · [交互报告](docs/pulsespec.html) · [实验解读](docs/NOTES.zh-CN.md) · [全部实测数据](docs/V02_RESULTS.md) · [0.1 归档](docs/RESULTS.md)
+[English](README.md) · [音频 Token 交互演示](docs/audio_tokens.html) · [RL 策略演示](docs/bandit_demo.html) · [SGLang 复现指南](docs/SGLANG.md) · [语音加速报告](docs/pulsespec.html) · [实验解读](docs/NOTES.zh-CN.md)
 
-Qwen3-TTS 加速插件、真实推理引擎采样审计，以及面向 Qwen3.5 和 Ora 的混合状态回滚。核心审计命令只需 Python 3.10 以上版本。
+**同一段会议录音被连续追问时，怎样让用户更快听到正确的回答？** Spec-Omni 把这个问题分成两个可以独立验证的环节。
+
+- **听懂录音。** 在 SGLang 中压缩 Qwen3-Omni 的音频表示，用相同的问题比较答错了哪些细节、首字延迟和每秒正确回答数。压缩前后还要检查缓存能否正确复用。
+- **读出回答。** 通过分段 CUDA Graph 加速 Qwen3-TTS，并逐条检查生成结果。假如语音内容变了，报告会单独记录差异，停止计算配对加速比。
+
+两个环节目前分别评测。Python 包与命令行沿用 `pulsespec`。
+
+| 技术方向 | 实测结果 | 验证范围 |
+|---|---|---|
+| Qwen3-Omni 音频理解 | 一段 110.925 秒录音从 1,442 个音频 Token 压到 721 个，三次分块读取均与参考张量一致 | [真实音频编码器与 SGLang 嵌入缓存，CPU](docs/audio_cache.json) |
+| Qwen3-TTS 语音生成 | 预热后单请求 5.03× 加速，24/24 组输出一致 | [RTX 3090 整句合成](docs/V02_RESULTS.md) |
+| Gated DeltaNet 混合状态回滚 | 相对完整快照，3090 和 A6000 上中位加速分别为 1.88× 和 2.18× | [Triton 算子微基准](docs/RESULTS.md#isolated-gdn-verify-and-commit) |
+
+## 一段音频值得保留多少 Token？
+
+[交互式策略梯度实验](docs/bandit_demo.html)允许调整模拟信息密度，观察三档动作概率和置信度回退。训练器复用同一问题在 50%、75%、100% 预算下的配对回答，优化 Token 成本，并约束完整输入答对、压缩后答错的问题比例。支持枚举动作的精确梯度和 REINFORCE 采样，部署时按录音稳定选择，方便复用前缀。
+
+演示使用 **1,200 个合成场景**。在这次合成校准中，监督学习比两种策略梯度方法更省 Token。真实音频问答上的表现仍待验证。另提供 [SGLang 分组采样与奖励审计](docs/AUDIO_ROLLOUTS.md)，可独立测试多候选生成吞吐。两条路径都冻结主模型。
+
+```bash
+python -m pip install -e '.[audio]'
+python scripts/bandit_demo.py --out .scratch/rl-demo
+```
+
+[训练目标与复现](docs/AUDIO_RL.md) · [策略梯度实现](scripts/train_bandit.py) · [采样与可验证奖励](scripts/audio_rollouts.py)
+
+## 同样保留一半，哪一半更重要？
+
+[下载后打开交互演示](docs/audio_tokens.html)，可以在两段录音、三种选择方法和四档预算之间切换。第一段录音保留 50% 时，等距采样和 Triage 各保留 721 个位置，其中仅 362 个重合。
+
+[SGLang 补丁](patches/sglang-1.0.1.patch)在调度前缩短占位符，在编码后按录音独立压缩特征。训练脚本可以利用三档预算下的问答结果学习预算选择。目前已跑通真实编码器与缓存检查，双卡服务端的准确率、首字延迟和吞吐仍待实测。
+
+另有一份[独立的 SGLang 修复补丁和回归测试](docs/upstream/sglang-omni-audio.md)。原版在拼接不同宽度的音频特征时会报错，两个排列顺序均可复现。修复后两段真实录音可一次送入音频塔。
+
+<a href="docs/audio_tokens.html"><img src="docs/audio_tokens.zh.png" width="720" alt="Triage 在保留 50% 音频 Token 时的时序分布"></a>
+
+```bash
+python -m pip install -e '.[test]'
+python -m pytest -q tests/test_omni_evidence.py
+python scripts/view_audio_tokens.py docs/audio_tokens.json --out /tmp/omni.html
+```
+
+[实验与部署指南](docs/SGLANG.md) · [数据划分](docs/AUDIO_DATA.md) · [自适应预算](docs/AUDIO_BUDGET.md) · [服务压测](docs/AUDIO_BENCH.md)
+
+以下是 PulseSpec 0.2 的语音与投机解码实验，需与 SGLang 使用独立环境。
 
 ## 在 3090 上，75.52 秒音频用 18.25 秒生成
 

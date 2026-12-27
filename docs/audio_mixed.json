@@ -1,0 +1,14 @@
+{
+  "sglang": "1.0.1",
+  "encoder": "Qwen3-Omni Transformers CPU FP32",
+  "frames": [
+    11092,
+    5692
+  ],
+  "packed_equal": true,
+  "output_shape": [
+    2182,
+    2048
+  ],
+  "finite": true
+}

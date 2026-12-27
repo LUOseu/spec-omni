@@ -1,10 +1,47 @@
-# PulseSpec 0.2
+# Spec-Omni
 
-[简体中文](README.zh-CN.md) · [Interactive results](docs/pulsespec.html) · [Raw measurements](docs/V02_RESULTS.md) · [0.1 archive](docs/RESULTS.md)
+[简体中文](README.zh-CN.md) · [Audio token explorer](docs/audio_tokens.html#en) · [RL demo](docs/bandit_demo.html) · [SGLang guide](docs/SGLANG.md) · [Speech results](docs/pulsespec.html) · [Reproduction](docs/METHODS.md)
 
-**Faster speech with a check on every output.** A small CUDA graph plugin for Qwen3-TTS, an engine sampler test with a known answer, and hybrid-state rollback tools for Qwen3.5 and Ora. The audit CLI needs only Python 3.10+.
+**How much of a recording does a model need to keep to answer follow-up questions accurately?** Spec-Omni studies two stages of a voice assistant independently.
 
-## From 1.216 to 0.242 RTF
+- **Understanding audio.** Compress Qwen3-Omni audio features inside SGLang. Replay the same questions to measure which answers regress, how long the first token takes, and how many correct answers the server delivers per second.
+- **Speaking the answer.** Accelerate Qwen3-TTS with segmented CUDA Graphs. Compare the output of every request and withhold the paired speedup when the generated speech changes.
+
+The Python package and CLI retain the name `pulsespec`.
+
+| Path | Evidence | Status |
+|---|---|---|
+| Qwen3-Omni audio input | 1,442 → 721 audio tokens for a 110.925 s recording. Three chunked embedding reads matched the reference, including recomputation after cache clearing. | CPU integration check, [raw record](docs/audio_cache.json) |
+| Qwen3-TTS speech output | 5.03× warm single-request speedup on RTX 3090. All 24 output pairs matched. | [Archived GPU measurements](docs/V02_RESULTS.md) |
+| Gated DeltaNet state rollback | 1.88× / 2.18× median over snapshot verification and commit on RTX 3090 / A6000 | [Triton microbenchmarks](docs/RESULTS.md#isolated-gdn-verify-and-commit) |
+
+## Learning the budget · constrained contextual bandit
+
+The [policy trainer](scripts/train_bandit.py) optimizes the cost of retaining 50%, 75% or 100% of the audio while limiting regressions on questions that the full input answered correctly. It supports exact expectations and sampled REINFORCE updates. [Reproduce the training procedure](docs/AUDIO_RL.md) or inspect the [interactive synthetic example](docs/bandit_demo.html). On this simulated calibration split the supervised control used fewer tokens than either actor. Real QA comparisons are pending.
+
+A separate [group rollout sampler](docs/AUDIO_ROLLOUTS.md) measures fixed-budget SGLang generation, checks rewards, and flags groups with no reward variation. Neither workflow updates the backbone.
+
+## Audio input · SGLang 1.0.1 and Qwen3-Omni
+
+The [patch](patches/sglang-1.0.1.patch) adjusts audio spans before the scheduler allocates KV slots. The audio encoder sees the entire clip. Its projected features are compressed before the language model runs. Compare uniform sampling, temporal merging, [Triage Stage 1](https://github.com/kyoungjunpark/triage), and a small learned budget controller. The controller needs training data from paired runs.
+
+Open [the offline viewer](docs/audio_tokens.html) locally to explore **24 selections on two recordings**. At 50% retention, uniform sampling and Triage keep 721 tokens each on the first clip. Only 362 positions coincide. The next question is how these differences affect answers and latency. GPU serving, task accuracy, and the learned controller's effectiveness are pending measurement.
+
+A separate [upstream fix and regression test](docs/upstream/sglang-omni-audio.md) addresses a batch failure when two audio requests arrive with unequal feature widths. The test reproduces both failing orders in SGLang 1.0.1.
+
+<a href="docs/audio_tokens.html#en"><img src="docs/audio_tokens.en.png" width="720" alt="Audio token map, Triage at 50% retention"></a>
+
+```bash
+python -m pip install -e '.[test]'
+python -m pytest -q tests/test_omni_evidence.py
+python scripts/view_audio_tokens.py docs/audio_tokens.json --out /tmp/omni.html
+```
+
+[Prepare data](docs/AUDIO_DATA.md) · [Patch and run SGLang](docs/SGLANG.md) · [Compare paired requests](docs/AUDIO_BENCH.md) · [Train the controller](docs/AUDIO_BUDGET.md)
+
+The audio experiments use a dedicated Linux environment. Keep the TTS and hybrid-state environments separate.
+
+## Speech output · Qwen3-TTS on RTX 3090
 
 On a GeForce RTX 3090, the segmented graph synthesized **75.52 seconds of audio in 18.25 seconds**. The baseline took 91.86 seconds. All 24 pairs matched on code IDs, waveform bytes, end token and final CUDA RNG state. Each candidate finished in less time than it took to play its audio.
 

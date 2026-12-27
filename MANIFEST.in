@@ -1,5 +1,7 @@
 include README.zh-CN.md CONTRIBUTING.md
-recursive-include docs *.md *.html
+recursive-include docs *.md *.html *.json *.png
+exclude docs/INTERVIEW*.md
+recursive-include patches *.patch
 recursive-include examples *.py *.json *.jsonl
 recursive-include scripts *.py *.in
 recursive-include results *.json *.txt SHA256SUMS

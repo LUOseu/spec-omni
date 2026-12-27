@@ -22,3 +22,7 @@
 | 2026-12-19 04:22 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT.json | review | v0.2 independent evidence check |
 | 2026-12-19 04:22 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261219_042200.md | implementation | v0.2 tracker |
 | 2026-12-19 04:22 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | v0.2 tracker |
+| 2026-12-27 15:16 | /experiment-plan | refine-logs/EXPERIMENT_PLAN_20261227_151600.md | implementation | SGLang audio experiment plan |
+| 2026-12-27 15:16 | /experiment-plan | refine-logs/EXPERIMENT_PLAN.md | implementation | latest copy |
+| 2026-12-27 15:16 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261227_151600.md | implementation | CPU evidence and pending GPU runs |
+| 2026-12-27 15:16 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |
