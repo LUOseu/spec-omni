@@ -130,3 +130,19 @@ def test_sglang_slot_execution(report):
 def test_vocoder_repeated_digests(report):
     counts = report.vocoder()
     assert counts["base"] == [4, 10, 10, 10, 10, 1] and counts["pr"] == [1] * 6
+
+
+def test_summary_tolerates_libm_roundoff_without_changing_decision(report, monkeypatch):
+    import math
+
+    before = report.build()
+    decide = report.decide
+
+    def linux_libm(*args, **kwargs):
+        case = decide(*args, **kwargs)
+        pearson = case["pearson"]
+        pearson["p_value"] = math.nextafter(pearson["p_value"], 1.0)
+        return case
+
+    monkeypatch.setattr(report, "decide", linux_libm)
+    assert report.build() == before

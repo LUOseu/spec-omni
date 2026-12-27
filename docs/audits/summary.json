@@ -10,7 +10,7 @@
       "alpha": 0.0005,
       "statistic": 14.749899715091448,
       "df": 15,
-      "p_value": 0.4695779765843451,
+      "p_value": 0.46957797658,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -24,7 +24,7 @@
       "alpha": 0.0005,
       "statistic": 19.568575920577484,
       "df": 15,
-      "p_value": 0.18911449786788043,
+      "p_value": 0.18911449787,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -38,7 +38,7 @@
       "alpha": 0.0005,
       "statistic": 7.410595345252938,
       "df": 15,
-      "p_value": 0.9452390971191058,
+      "p_value": 0.94523909712,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -52,7 +52,7 @@
       "alpha": 0.0005,
       "statistic": 8.767561248317516,
       "df": 15,
-      "p_value": 0.8893538649859858,
+      "p_value": 0.88935386499,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -66,7 +66,7 @@
       "alpha": 0.0005,
       "statistic": 15.804976751150509,
       "df": 15,
-      "p_value": 0.39513017055312516,
+      "p_value": 0.39513017055,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -80,7 +80,7 @@
       "alpha": 0.0005,
       "statistic": 20.17265689987517,
       "df": 15,
-      "p_value": 0.16540894270451362,
+      "p_value": 0.1654089427,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     }
@@ -98,7 +98,7 @@
       "alpha": 0.0005,
       "statistic": 20.607389419820947,
       "df": 15,
-      "p_value": 0.14984924820346285,
+      "p_value": 0.1498492482,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -114,7 +114,7 @@
       "alpha": 0.0005,
       "statistic": 15.90224454536079,
       "df": 15,
-      "p_value": 0.3885781740454376,
+      "p_value": 0.38857817405,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -130,7 +130,7 @@
       "alpha": 0.0005,
       "statistic": 17.36746737698187,
       "df": 15,
-      "p_value": 0.29737585941998834,
+      "p_value": 0.29737585942,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -146,7 +146,7 @@
       "alpha": 0.0005,
       "statistic": 17.24671796723344,
       "df": 15,
-      "p_value": 0.30433082440269954,
+      "p_value": 0.3043308244,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -162,7 +162,7 @@
       "alpha": 0.0005,
       "statistic": 13.468049470469603,
       "df": 15,
-      "p_value": 0.566194146072874,
+      "p_value": 0.56619414607,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -178,7 +178,7 @@
       "alpha": 0.0005,
       "statistic": 11.820447555613686,
       "df": 15,
-      "p_value": 0.6925658345089056,
+      "p_value": 0.69256583451,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     }
@@ -449,7 +449,7 @@
       "alpha": 0.0005,
       "statistic": 12.174823088182707,
       "df": 15,
-      "p_value": 0.6657509663484237,
+      "p_value": 0.66575096635,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -465,7 +465,7 @@
       "alpha": 0.0005,
       "statistic": 13.729574161259903,
       "df": 15,
-      "p_value": 0.5461298552291836,
+      "p_value": 0.54612985523,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -480,7 +480,7 @@
       "alpha": 0.0005,
       "statistic": 14.79146809183786,
       "df": 15,
-      "p_value": 0.4665399250464416,
+      "p_value": 0.46653992505,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -496,7 +496,7 @@
       "alpha": 0.0005,
       "statistic": 12.43333811067372,
       "df": 15,
-      "p_value": 0.6459767407722102,
+      "p_value": 0.64597674077,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -511,7 +511,7 @@
       "alpha": 0.0005,
       "statistic": 8.226583711316636,
       "df": 15,
-      "p_value": 0.9143775554174606,
+      "p_value": 0.91437755542,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -527,7 +527,7 @@
       "alpha": 0.0005,
       "statistic": 14.151012401776308,
       "df": 15,
-      "p_value": 0.514108219808738,
+      "p_value": 0.51410821981,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     }
@@ -547,7 +547,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 73.3891654332142,
       "df": 63,
-      "p_value": 0.1741939470011995,
+      "p_value": 0.174193947,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -565,7 +565,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 55.19151591036864,
       "df": 63,
-      "p_value": 0.7474793131129688,
+      "p_value": 0.74747931311,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -583,7 +583,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 53.22413101756209,
       "df": 63,
-      "p_value": 0.8051843462314029,
+      "p_value": 0.80518434623,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -601,7 +601,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 73.3891654332142,
       "df": 63,
-      "p_value": 0.1741939470011995,
+      "p_value": 0.174193947,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -619,7 +619,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 55.19151591036864,
       "df": 63,
-      "p_value": 0.7474793131129688,
+      "p_value": 0.74747931311,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -637,7 +637,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 53.22413101756209,
       "df": 63,
-      "p_value": 0.8051843462314029,
+      "p_value": 0.80518434623,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -655,7 +655,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 73.3891654332142,
       "df": 63,
-      "p_value": 0.1741939470011995,
+      "p_value": 0.174193947,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -673,7 +673,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 55.19151591036864,
       "df": 63,
-      "p_value": 0.7474793131129688,
+      "p_value": 0.74747931311,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     },
@@ -691,7 +691,7 @@
       "alpha": 0.00011111111111111112,
       "statistic": 53.22413101756209,
       "df": 63,
-      "p_value": 0.8051843462314029,
+      "p_value": 0.80518434623,
       "verdict": "NOT_REJECTED",
       "tv_lower": 0.0
     }

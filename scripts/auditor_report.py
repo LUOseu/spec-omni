@@ -477,7 +477,7 @@ def build():
         {"tetris_25", "tetris_50", "full", "wrong_audio", "text_only"} <= set(measured),
         "missing QA arm",
     )
-    return dict(
+    summary = dict(
         vllm=vllm(),
         sglang=sglang(),
         admission=admission(),
@@ -491,6 +491,13 @@ def build():
         rvq={name: residual(load(name + ".json")) for name in RVQ},
         qa=measured,
     )
+
+    # libm implementations differ in the last few bits of the chi-square tail.
+    # Round only the rendered p-values, after validating full-precision decisions.
+    for family in ("vllm", "sglang", "hf", "llama"):
+        for record in summary[family]:
+            record["p_value"] = float(format(record["p_value"], ".11g"))
+    return summary
 
 
 if __name__ == "__main__":
