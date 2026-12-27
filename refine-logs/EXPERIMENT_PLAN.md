@@ -1,28 +1,26 @@
-# Spec-Omni v0.3 experiment plan · 2026-12-27
+# PulseSpec Auditor 实验计划 · 2026-12-27
 
-**Question.** How much end-to-end latency and KV pressure can audio compression remove at a fixed QA quality budget? The supported workload has one recording followed by a text question. Output is text.
+沿用[音频实验预案](EXPERIMENT_PLAN_20261227_151600.md)与[已有记录](EXPERIMENT_TRACKER_20261227_151600.md)。本轮把正确性门禁、真实服务端的测量和可控故障分开。
 
-## Claims to test
+## 目标与反例
 
-| Claim | Decisive observation | What could explain an apparent win |
+| 待验证的主张 | 最低证据 | 可能误判 |
 |---|---|---|
-| Fewer encoder outputs entering the LLM improve serving | Matched requests, P95 time to first nonempty text delta and correct answers per second on two A6000s | Reused audio embeddings, KV hits, easier prompts, fewer outputs, or different encoder batching |
-| An audio-only risk predictor helps allocate the budget | Held-out QA regressions and recoveries against fixed and duration-only controls at comparable aggregate token counts | Spending a larger budget, fitting evaluation clips or changing the selector |
+| C1 采样与状态探针能区分所列正确路径和指定的错误路径 | CPU 精确枚举、错误注入、真实模型重新加载、至少一个真实服务端的完整路径直方图，明确每次运行是否有投机计数 | 未执行草稿、支持集稀疏、随机流相关、额外采样器改变原假设 |
+| C2 同一预算下音频选择方式和推理实现可能改变输出 | 配对的逐帧码本、逐题结果、相同硬件与批量的端到端时序，报告未通过的对照 | 把 CPU 表示复用当成服务加速、把 PCM 匹配当成码本匹配、把训练内控制当成泛化 |
 
-## Run order
+## 顺序与判据
 
-1. Recompute the CPU traces on two public clips. Check chronology, shapes, full retention, cache clearing and prefix reconstruction.
-2. Launch native and instrumented full paths on the same pair of GPUs. Require identical single-request answers and stop reasons before profiling. Limit the first timing campaign to a single concurrency setting to estimate GPU hours from observed elapsed seconds per arm × 2 / 3,600.
-3. Compare full, uniform, temporal merge and Triage Stage 1. Evaluate fixed 25%, 50%, 75% on the rebuilt RACE split, then MMAU-mini and LibriSpeech test-other. Keep overlapping warm-up clips out. Inspect long and short inputs separately.
-4. Collect three complete QA runs on 1,200 YODAS train rows. Freeze the backbone. Calibrate three-seed MLPs and their duration-only control on held-out recordings from that training source. Keep all evaluation audio external to fitting. Compare actual held-out token budgets before interpreting differences.
-5. Sweep concurrency 1/4/8/16. Compare adjacent and interleaved questions with both caches enabled, KV disabled, and both disabled. Inspect server metrics and profiler traces for encoder, prefill, decode, queue and communication costs.
+| 阶段 | 设置 | 指标与失败处理 | 资源 |
+|---|---|---|---|
+| M0 必做 | 零依赖核心、四类 LUT 合同、槽位表和音频流重放 | 通过正例、拒绝负例、拒绝无效输入，默认 α=0.001，按单次套件内案例数平分 | CPU，分钟级 |
+| M1 必做 | 四词元 Llama 目标，Transformers AR 与 assisted、llama.cpp AR 与投机。能运行时增加 SGLang 与 vLLM。每个种子独立请求，主表固定 4096 路径和 17、41、97 三个种子。接口试跑和失败记录另列 | 每次完整路径 Pearson、TVD、置信下界、草稿计数，分别报告。原假设保持目标已知转移，不将显著性检验当作等价性证明。复核异常时用不同种子和串行控制 | 每个本地 CPU 引擎约分钟至数十分钟，GPU 时间取决于调度 |
+| M2 必做 | 两槽读写，Qwen3.5 三线性一全注意力，回滚、修正、EOS、重建。Qwen3-TTS 15 残差深度，2–8 宽度验证与单步贪婪对照 | 逐条验证读取值和首个漂移。若更改查询形状导致不一致，撤去加速比。显式列出预训练与随机小模型 | CPU 实现核对。实际模型需有可用显存 |
+| M3 必做 | 原生 SGLang 对比插件 full，之后 uniform、Triage、TETRIS 前置信号对比 full，50% 与 25%。固定同一模型、问题、顺序与缓存设置。首选 MMAU 与长音频问答。 | 先验证原生与 full 的答案及停止一致性。ABBA，c1/2/4/8/16，区分冷启动和预热。报告峰值显存、TTFT 分位、质量、失败及每秒正确数。只有实测完成的并发才有数据 | 先用空闲卡跑小样本，单卡优先。按单元运行时长 × 单元数 × 卡数估算 GPU 小时 |
+| M4 条件执行 | 对能访问的流式语音后端，以相同文本、种子和采样率采集 PCM。可用时同时导出码本。 | 保留首请求和 ABBA 重复基线。TTFA、RTF、卡顿、吞吐、PCM 摘要及独立码本结论。不得用本机回环模拟代替生产测量 | 模型与部署相关。没有真实服务器时只验证协议 |
 
-## Decision criteria
+## 报告边界
 
-Measure each goal separately. Target at least 40% audio-token savings, at most two percentage points QA accuracy loss, at least 20% lower P95 TTFT and 20% more correct answers per second. Cluster bootstrap by recording. Preserve failures, capped output and raw counts. Do not select thresholds on test inputs. A failure to improve throughput or quality is a result worth reporting. Avoid a budget-switching policy until actual cache costs justify one.
-
-See the [runbook](../docs/SGLANG.md) and [input inventory](../docs/AUDIO_DATA.md).
-
-## RL control and rollout audit
-
-Use the same frozen model, three budgets, grouped split and regression constraint for an exact categorical policy gradient, a sampled REINFORCE estimator, and the supervised predictor. Set deployment thresholds on calibration recordings only. Measure token cost from integer retained lengths. The separate group sampler holds the budget fixed and checks rewards and effective samples per second. Its outputs do not train the budget controller. Keep synthetic demonstrations separate from model results.
+- 汇总表按硬件、引擎版本、精度、采样策略和并发区分。缺少原始证据的格子保留未测状态。
+- 语音组件中的老师强制输入只说明配对一致性。音频策略只在同预算的留出问答优于固定策略后再考虑推荐。
+- 优先使用已有模型与可用卡。不自动中止其他作业。真实负结果先复验，归属未定时只报告观察，外部披露按授权范围执行。

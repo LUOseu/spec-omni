@@ -26,3 +26,7 @@
 | 2026-12-27 15:16 | /experiment-plan | refine-logs/EXPERIMENT_PLAN.md | implementation | latest copy |
 | 2026-12-27 15:16 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261227_151600.md | implementation | CPU evidence and pending GPU runs |
 | 2026-12-27 15:16 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |
+| 2026-12-27 17:49 | /experiment-plan | refine-logs/EXPERIMENT_PLAN_20261227_174922.md | implementation | Auditor controls and real-engine verification plan |
+| 2026-12-27 17:49 | /experiment-plan | refine-logs/EXPERIMENT_PLAN.md | implementation | latest copy |
+| 2026-12-27 17:49 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261227_174922.md | implementation | initial auditor verification tracker |
+| 2026-12-27 17:49 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |

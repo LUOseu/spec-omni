@@ -1,0 +1,9 @@
+{
+  "verdict": "MATCHES_CORRECT",
+  "checks": 13,
+  "matched": 13,
+  "differences": [],
+  "source": "transformers",
+  "version": "5.11.0",
+  "torch": "2.8.0"
+}

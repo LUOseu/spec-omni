@@ -1,0 +1,137 @@
+{
+  "format": "pulsespec.slot-table.v1",
+  "alphabet": "SPXWYVRTabcd01E_",
+  "writes": {
+    "X": [
+      0,
+      "a"
+    ],
+    "W": [
+      0,
+      "b"
+    ],
+    "Y": [
+      1,
+      "c"
+    ],
+    "V": [
+      1,
+      "d"
+    ]
+  },
+  "reads": "RT",
+  "empty": "01",
+  "steps": [
+    {
+      "id": "0.0",
+      "prefill": "SPXVWWVS",
+      "kind": "partial",
+      "block": "PXVW",
+      "accepted_inputs": 2,
+      "expected": "ad"
+    },
+    {
+      "id": "0.1",
+      "prefill": null,
+      "kind": "correction",
+      "block": "YRaT",
+      "accepted_inputs": 4,
+      "expected": "ac"
+    },
+    {
+      "id": "0.2",
+      "prefill": null,
+      "kind": "eos",
+      "block": "cEYW",
+      "accepted_inputs": 2,
+      "expected": "ac"
+    },
+    {
+      "id": "1.0",
+      "prefill": "SPXYWWVS",
+      "kind": "rollback",
+      "block": "XY",
+      "accepted_inputs": 0,
+      "expected": "bd"
+    },
+    {
+      "id": "1.1",
+      "prefill": null,
+      "kind": "partial",
+      "block": "PXYW",
+      "accepted_inputs": 3,
+      "expected": "ac"
+    },
+    {
+      "id": "1.2",
+      "prefill": null,
+      "kind": "full",
+      "block": "RaTcE",
+      "accepted_inputs": 5,
+      "expected": "ac"
+    },
+    {
+      "id": "2.0",
+      "prefill": "SPWWVS",
+      "kind": "partial",
+      "block": "PWV",
+      "accepted_inputs": 1,
+      "expected": "bd"
+    },
+    {
+      "id": "2.1",
+      "prefill": null,
+      "kind": "correction",
+      "block": "XY",
+      "accepted_inputs": 2,
+      "expected": "ac"
+    },
+    {
+      "id": "3.0",
+      "prefill": "SPXVWSPXVWSPXVWSPXVWSPXVWSPXVWWVS",
+      "kind": "partial",
+      "block": "PXVW",
+      "accepted_inputs": 2,
+      "expected": "ad"
+    },
+    {
+      "id": "3.1",
+      "prefill": null,
+      "kind": "flush",
+      "block": "YR",
+      "accepted_inputs": 2,
+      "expected": "ac"
+    },
+    {
+      "id": "3.2",
+      "prefill": null,
+      "kind": "full",
+      "block": "aTcE",
+      "accepted_inputs": 4,
+      "expected": "ac"
+    },
+    {
+      "id": "4.0",
+      "prefill": "S",
+      "kind": "rollback",
+      "block": "XY",
+      "accepted_inputs": 0,
+      "expected": "01"
+    },
+    {
+      "id": "4.1",
+      "prefill": null,
+      "kind": "full",
+      "block": "PXYR",
+      "accepted_inputs": 4,
+      "expected": "ac"
+    }
+  ],
+  "lures": [
+    "SPXVWWVS",
+    "SPXYWWVS",
+    "SPWWVS",
+    "SPXVWSPXVWSPXVWSPXVWSPXVWSPXVWWVS"
+  ],
+  "continuation": "PXYRaTcE"
+}

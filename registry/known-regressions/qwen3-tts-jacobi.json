@@ -1,0 +1,14 @@
+{
+  "id": "qwen3-tts-jacobi",
+  "evidence": "measured",
+  "engine": "qwen-tts",
+  "version": "0.1.1",
+  "candidate": "PulseSpec 0.1 Jacobi residual verifier",
+  "device": "NVIDIA GeForce RTX 3090",
+  "settings": "Qwen3-TTS 0.6B CustomVoice, BF16, greedy, common teacher-forced frame inputs",
+  "source": "results/tts-06-bf16.json",
+  "fixed_by": null,
+  "control": ["audit-tts", "src/pulsespec/fixtures/upstream.jsonl", "src/pulsespec/fixtures/graph.jsonl"],
+  "counterexample": ["audit-tts", "src/pulsespec/fixtures/upstream.jsonl", "src/pulsespec/fixtures/jacobi.jsonl"],
+  "expected": ["IDENTICAL", "DIVERGED"]
+}

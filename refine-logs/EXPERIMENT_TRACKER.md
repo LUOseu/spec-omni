@@ -1,16 +1,11 @@
-# Spec-Omni v0.3 execution tracker · 2026-12-27
+# PulseSpec Auditor 执行记录 · 2026-12-27
 
-| ID | Stage | Status | Evidence or blocker |
+[原音频工作执行记录](EXPERIMENT_TRACKER_20261227_151600.md) · [本轮计划](EXPERIMENT_PLAN_20261227_174922.md)
+
+| 编号 | 任务 | 状态 | 记录 |
 |---|---|---|---|
-| A1 | Public data smoke | DONE | [Two recordings, seven questions](../docs/audio_manifest.json) from a reconstructed subset. Original proposed holdout has no WAVs in the pinned release. |
-| A2 | Qwen3-Omni audio encoder | DONE | [Two clips × three selectors × four budgets](../docs/audio_tokens.json). CPU FP32. |
-| A3 | SGLang 1.0.1 embedding replay | DONE | [One real recording](../docs/audio_cache.json), two chunks, three exact reconstructions. No LLM. |
-| A4 | Mixed-width upstream regression | DONE | [CPU reproducer and PR draft](../docs/upstream/sglang-omni-audio.md). Not submitted. |
-| A5 | CPU multiple-choice controls | DONE | [50% and ablations](../docs/audio_qa50.json), [25% and 75%](../docs/audio_qa25_75.json). Two recordings and seven questions. No serving speed measurement. |
-| S1 | Native vs full on two A6000s | BLOCKED | No empty pair at launch. Guard exited before starting the model. |
-| S2 | GPU profiling, throughput and cache ablations | PENDING | Requires S1. |
-| T1 | Budget trainer and policy replay | TESTED ON FIXTURES | 1,200 synthetic QA rows × three budgets. No learned quality result. |
-| T2 | Public YODAS train input | BLOCKED | First parquet shard timed out repeatedly on the GPU server. No training labels generated. |
-| T3 | Calibration and held-out comparisons | PENDING | Requires S1 and T2. |
-| R1 | Constrained policy gradients | SYNTHETIC | [1,200 artificial contexts](../docs/bandit_demo.html). Exact and REINFORCE against fixed and supervised controls. No model quality claim. |
-| R2 | SGLang rollout collection | MOCK ONLY | HTTP fixtures validate grouping and scoring. GPU rollout throughput is pending S1. |
+| M0 | 安装、自检、负对照、CI | DONE | Python 3.12 无依赖 wheel，独立 CPU 回环，见 tests/test_audit_*.py |
+| M1 | 多引擎完整路径检验 | IN_PROGRESS | 旧版 vLLM 计数单独复算，本轮新实验使用独立记录 |
+| M2 | Qwen3.5 槽位表与 CodePredictor | IN_PROGRESS | 槽位表 CPU 重载通过，残差验证待运行 |
+| M3 | 音频服务 | PENDING | 需空闲 GPU 与模型 |
+| M4 | 语音流 | PENDING | HTTP 与 WS 回环只验证协议 |

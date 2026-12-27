@@ -1,0 +1,14 @@
+{
+  "id": "residual-resampling",
+  "evidence": "synthetic",
+  "engine": "PulseSpec reference sampler",
+  "version": "ABCD v1",
+  "candidate": "Resample from the uncorrected target after a rejection",
+  "device": "CPU",
+  "settings": "4096 independent paths, seed 17",
+  "source": "src/pulsespec/audit_lut.py",
+  "fixed_by": null,
+  "control": ["audit-lut", "--case", "residual"],
+  "counterexample": ["audit-lut", "--case", "residual", "--negative-control"],
+  "expected": ["MATCHES_CORRECT", "DEFECT_CONFIRMED"]
+}

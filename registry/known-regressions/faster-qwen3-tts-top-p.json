@@ -1,0 +1,14 @@
+{
+  "id": "faster-qwen3-tts-top-p",
+  "evidence": "measured",
+  "engine": "faster-qwen3-tts",
+  "version": "b35fdc7d71eb3e4d19e63f4b4a330a1aef31d682",
+  "candidate": "Torch sampler drops the token crossing the top-p threshold",
+  "device": "CPU",
+  "settings": "4096 draws from logits log([0.6,0.3,0.1]), top_p=0.8, temperature=1, top_k=0, seed=17",
+  "source": "scripts/probe_top_p.py",
+  "fixed_by": "https://github.com/andimarafioti/faster-qwen3-tts/pull/157",
+  "control": ["law", "registry/known-regressions/data/top-p-after.json"],
+  "counterexample": ["law", "registry/known-regressions/data/top-p-before.json"],
+  "expected": ["NOT_REJECTED", "REJECT"]
+}

@@ -181,7 +181,7 @@ def talker_graph(talker, *, mode="segmented", capacity=256):
 
 
 @contextmanager
-def accelerate(engine, *, segmented=True, sample=True, max_graphs=4):
+def accelerate(engine, *, segmented=True, sample=True, max_graphs=4, verify_width=None):
     """Scoped CustomVoice optimization. Single-request, inference-only, strict.
 
     Enter after calling eval(). Capture is lazy. Reuse this context for multiple
@@ -189,15 +189,23 @@ def accelerate(engine, *, segmented=True, sample=True, max_graphs=4):
     """
     from contextlib import nullcontext
 
-    from .rvq import residual_graph
+    from .rvq import checked_heads, residual_graph
+
+    if verify_width is not None and sample is not False:
+        raise ValueError("the checked verification path requires sample=False")
 
     model = engine.model
     if model.tts_model_type != "custom_voice":
         raise ValueError("the combined adapter targets CustomVoice checkpoints")
     talker = model.talker
+    residual = (
+        checked_heads(talker, verify_width)
+        if verify_width is not None
+        else residual_graph(talker, sample=sample, max_graphs=max_graphs, strict=True)
+    )
     with (
         torch.inference_mode(),
-        residual_graph(talker, sample=sample, max_graphs=max_graphs, strict=True) as inner,
+        residual as inner,
         talker_graph(talker) if segmented else nullcontext({}) as outer,
     ):
         yield {"residual": inner, "outer": outer}

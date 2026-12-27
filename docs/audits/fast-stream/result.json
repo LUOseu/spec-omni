@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "load_s": 5.9929125380003825,
+    "device": "NVIDIA GeForce RTX 3090",
+    "torch": "2.8.0+cu128",
+    "mode": "stream",
+    "dtype": "bfloat16",
+    "versions": {
+      "faster-qwen3-tts": "0.5.4",
+      "qwen-tts-hf": "0.1.1.post1",
+      "transformers": "5.15.1"
+    },
+    "prompt_index": 0,
+    "chunk_size": 8,
+    "seed": 17,
+    "do_sample": true,
+    "limit": 96,
+    "service": "loopback HTTP. One locked model, concurrent clients",
+    "peak_allocated_bytes": 2516970496
+  },
+  "report": {
+    "verdict": "IDENTICAL",
+    "codebooks": "unobserved",
+    "pcm": "unobserved",
+    "repeat_mismatches": 0,
+    "pcm_mismatches": null,
+    "rate": 24000,
+    "first_requests": {
+      "candidate": {
+        "ttfa_ms": 2679.139075917192,
+        "ms": 3577.059187926352,
+        "audio_s": 2.72,
+        "rtf": 1.3150952896788057,
+        "stall_ms": 0.0,
+        "start": 0.04468299448490143,
+        "end": 3577.103870920837
+      }
+    },
+    "curve": [
+      {
+        "arm": "candidate",
+        "concurrency": 1,
+        "peak_inflight": 1,
+        "requests": 16,
+        "runs": 1,
+        "ttfa_ms": {
+          "p50": 315.4184095328674,
+          "p95": 348.27316098380834,
+          "p99": 348.27316098380834
+        },
+        "wall_ms": {
+          "p50": 1362.0609134668484,
+          "p95": 1464.0388539992273,
+          "p99": 1464.0388539992273
+        },
+        "audio_s": 53.76,
+        "rtf": 0.4090853398749806,
+        "rtf_percentiles": {
+          "p50": 0.40537527186513345,
+          "p95": 0.43572584940453196,
+          "p99": 0.43572584940453196
+        },
+        "stall_rate": 0.0,
+        "stall_ms": 0.0,
+        "requests_per_s": 0.7274708226045125,
+        "audio_s_per_s": 2.4443019639511614,
+        "run_requests_per_s": [
+          0.7274708226045125
+        ],
+        "throughput_vs_c1": 1.0
+      },
+      {
+        "arm": "candidate",
+        "concurrency": 2,
+        "peak_inflight": 2,
+        "requests": 16,
+        "runs": 1,
+        "ttfa_ms": {
+          "p50": 1719.411688449327,
+          "p95": 1808.3897670730948,
+          "p99": 1808.3897670730948
+        },
+        "wall_ms": {
+          "p50": 2795.877330529038,
+          "p95": 2961.9365349644795,
+          "p99": 2961.9365349644795
+        },
+        "audio_s": 53.76,
+        "rtf": 0.8081125879102945,
+        "rtf_percentiles": {
+          "p50": 0.8321063483717375,
+          "p95": 0.8815287306441904,
+          "p99": 0.8815287306441904
+        },
+        "stall_rate": 0.0,
+        "stall_ms": 0.0,
+        "requests_per_s": 0.7142059034020436,
+        "audio_s_per_s": 2.3997318354308663,
+        "run_requests_per_s": [
+          0.7142059034020436
+        ],
+        "throughput_vs_c1": 0.9817657027741987
+      },
+      {
+        "arm": "candidate",
+        "concurrency": 4,
+        "peak_inflight": 4,
+        "requests": 16,
+        "runs": 1,
+        "ttfa_ms": {
+          "p50": 4568.727109988686,
+          "p95": 4709.5250700367615,
+          "p99": 4709.5250700367615
+        },
+        "wall_ms": {
+          "p50": 5672.4550735089,
+          "p95": 5845.602401997894,
+          "p99": 5845.602401997894
+        },
+        "audio_s": 53.76,
+        "rtf": 1.5407661249463716,
+        "rtf_percentiles": {
+          "p50": 1.6882306766395536,
+          "p95": 1.7397626196422304,
+          "p99": 1.7397626196422304
+        },
+        "stall_rate": 0.0,
+        "stall_ms": 0.0,
+        "requests_per_s": 0.7028503630385917,
+        "audio_s_per_s": 2.3615772198096683,
+        "run_requests_per_s": [
+          0.7028503630385917
+        ],
+        "throughput_vs_c1": 0.9661560865385997
+      },
+      {
+        "arm": "candidate",
+        "concurrency": 8,
+        "peak_inflight": 8,
+        "requests": 16,
+        "runs": 1,
+        "ttfa_ms": {
+          "p50": 9989.534941501915,
+          "p95": 10536.612011026591,
+          "p99": 10536.612011026591
+        },
+        "wall_ms": {
+          "p50": 11073.95811897004,
+          "p95": 11579.755014041439,
+          "p99": 11579.755014041439
+        },
+        "audio_s": 53.76,
+        "rtf": 2.652198002624573,
+        "rtf_percentiles": {
+          "p50": 3.2958208687410835,
+          "p95": 3.4463556589409046,
+          "p99": 3.4463556589409046
+        },
+        "stall_rate": 0.0,
+        "stall_ms": 0.0,
+        "requests_per_s": 0.7042050278299755,
+        "audio_s_per_s": 2.3661288935087175,
+        "run_requests_per_s": [
+          0.7042050278299755
+        ],
+        "throughput_vs_c1": 0.9680182434104504
+      },
+      {
+        "arm": "candidate",
+        "concurrency": 16,
+        "peak_inflight": 16,
+        "requests": 16,
+        "runs": 1,
+        "ttfa_ms": {
+          "p50": 10800.662961963098,
+          "p95": 20904.955590027384,
+          "p99": 20904.955590027384
+        },
+        "wall_ms": {
+          "p50": 11816.465670999605,
+          "p95": 21922.13660804555,
+          "p99": 21922.13660804555
+        },
+        "audio_s": 53.76,
+        "rtf": 3.5056530059137003,
+        "rtf_percentiles": {
+          "p50": 3.5168052592260732,
+          "p95": 6.524445419061175,
+          "p99": 6.524445419061175
+        },
+        "stall_rate": 0.0,
+        "stall_ms": 0.0,
+        "requests_per_s": 0.7289314194635326,
+        "audio_s_per_s": 2.4492095693974694,
+        "run_requests_per_s": [
+          0.7289314194635326
+        ],
+        "throughput_vs_c1": 1.0020077738015538
+      }
+    ],
+    "slo": {
+      "ttfa_ms": null,
+      "max_stall_rate": null,
+      "missed": false
+    }
+  }
+}
