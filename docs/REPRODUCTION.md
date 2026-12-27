@@ -10,7 +10,7 @@ python -S scripts/reproduce_audit.py
 
 This checks the [paired regressions](../registry/known-regressions/),
 recomputes the [engine report](AUDIT_REPORT.md) and its dashboard, and checks
-both historical evidence bundles. A failing example passes the registry
+the [per-cohort QA table](audio-results.csv) and both historical evidence bundles. A failing example passes the registry
 check only if it fails with the expected verdict. The command returns 1 for
 a changed or incomplete archive. It never writes over the reference files.
 

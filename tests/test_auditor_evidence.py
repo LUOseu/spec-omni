@@ -401,3 +401,20 @@ def test_mmau_qa_matrix_repeats_are_not_pooled(report):
     assert (
         sum(c["cohorts"].get("quality", {}).get("requests", 0) for c in clients.values()) == 14000
     )
+
+
+def test_long_audio_matrix_preserves_complete_series_and_excludes_interrupted_ones(report):
+    result = report.matrix_results("race")
+    clients = result["clients"]
+    assert result["recordings"] == 16 and result["responses"] == 1866 and result["audio_s"] == 1377
+    assert result["repeat_changes"]["tetris-25"] == 6
+    assert all(r["telemetry"]["max_interval_ms"] <= 2500 for r in clients.values())
+    for i in (1, 2):
+        full = clients[f"full-{i}"]["cohorts"]["quality"]
+        triage = clients[f"triage-50-{i}"]["cohorts"]["quality"]
+        assert full["correct"] == triage["correct"] == 46
+        assert triage["lost"] == triage["recovered"] == 1
+    assert report.interrupted_race() == [
+        {"full-1": 46, "uniform-50-1": 45, "uniform-25-1": 35},
+        {"full-1": 46, "uniform-50-1": 45},
+    ]

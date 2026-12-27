@@ -42,10 +42,11 @@ PROCESSORS = (
     ("full", 100),
     *itertools.product(("uniform", "triage", "tetris"), (50, 25)),
 )
-MATRICES = ("mmau",)
+MATRICES = ("race", "mmau")
 RAW = {
     "mmau-manifest.json",
     "race-manifest.json",
+    "race-incomplete.json",
     *(
         f"{dataset}-matrix/{name}"
         for dataset in MATRICES
@@ -163,7 +164,10 @@ def reference(name):
         return "measured_response", ["tts-17", "codec"]
     if family == "vocoder":
         return "measured_response", ["codec"]
-    if family in {"race-pilot", "omni", "race-matrix", "mmau-matrix"} or name == "qa-tetris.json":
+    if family in {"race-pilot", "omni", "race-matrix", "mmau-matrix"} or name in {
+        "race-incomplete.json",
+        "qa-tetris.json",
+    }:
         return "dataset_labels", ["omni-thinker"]
     if name == "mmau-inputs.json":
         return "measured_inputs", []
@@ -632,6 +636,30 @@ def check_protocol(dataset, plan):
         == load("checkpoints.json")["omni-thinker"]["config.json"]["sha256"],
         "wrong audio dataset, warmup, offload, prior or model",
     )
+
+
+def interrupted_race():
+    """Only compare completed answer sets. No timing or pooling across devices."""
+    controls = audio_matrix.read_launch(DATA / "race-matrix", "full-1")["cohorts"]["quality"]
+    labels = {r["id"]: r["answer"] for r in controls}
+    results = []
+    for group, n in zip(load("race-incomplete.json"), (3, 2), strict=True):
+        require(
+            [r["launch"] for r in group] == ["full-1", "uniform-50-1", "uniform-25-1"][:n],
+            "unexpected partial run order",
+        )
+        counts = {}
+        for launch in group:
+            answers = launch["answers"]
+            require(
+                answers.keys() == labels.keys()
+                and set(answers.values()) <= set("ABCD")
+                and len(bytes.fromhex(launch["source_sha256"])) == 32,
+                "inconsistent partial evidence",
+            )
+            counts[launch["launch"]] = sum(labels[k] == v for k, v in answers.items())
+        results.append(counts)
+    return results
 
 
 def matrix_results(dataset):
@@ -1207,6 +1235,7 @@ def build():
         sglang=sglang(),
         admission=admission(),
         race_pilot=race_pilot(),
+        race_interrupted=interrupted_race(),
         mmau_inputs=pcm_inputs(load("mmau-inputs.json")),
         processor_cache=processor_cache(),
         slots=slots(),

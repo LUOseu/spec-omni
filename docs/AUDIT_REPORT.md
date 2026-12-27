@@ -15,6 +15,7 @@ checkpoint. That requires an independent voice-cloning evaluation.
 - 四种引擎的查表模型检验均未拒绝各自的目标路径分布。统计结果只覆盖表中的版本和输入，不授予引擎整体无损认证。
 - 免训练残差验证在两张 NVIDIA 卡的 FP32 对照上逐帧匹配，BF16 下均发生分叉。没有据此前向次数推算速度，也没有把该路径设为默认。
 - [MMAU test-mini 实测](#mmau-test-mini-on-a-single-gpu)覆盖 904 条录音和 1,000 题。单张 RTX A6000 加 30 GiB CPU 卸载，完整音频两轮均为 775 分。保留一半时 TETRIS 前置信号为 767 / 768，保留四分之一时 Triage 为 731 / 731。即使两次完整音频总分相同，也有 4 道题换了选项。没有一种压缩策略保持全部答案不变。
+- [较长录音多轮测试](#longer-multi-question-recordings)覆盖 16 条录音和 50 题，首问和追问分开统计。50% Triage 和完整音频两轮均为 46/50，每轮都丢掉一道原本答对的题，又改对了另一道。服务实测最高达到 16 条不同录音的并发请求。
 
 ## A sampler that lost a third of the target mass
 
@@ -530,6 +531,67 @@ launches. Host bandwidth was shared, and there were periods without
 device samples. The two Full client windows took 387.02 and 346.48 s,
 an 11.05% difference relative to their mean. These timings do not establish
 a speedup.
+
+### Longer multi-question recordings
+
+The [reconstructed RACE subset](AUDIO_DATA.md#the-race-split-is-reconstructed)
+uses 16 recordings totaling 1,377 seconds. We excluded the two development
+recordings, primed on two others and tested the remaining 50 questions.
+The [20-recording inventory](audits/race-manifest.json) comes from individual
+article metadata. The published index and WAV paths disagree. The
+exclusions reduce the risk of overlap with the Triage prior fit. Exact
+independence from its training set is unknown.
+
+**Matching scores hid different answers here too.** At half the audio
+budget, Triage and Full both scored 46/50, twice. Triage lost one correct
+answer and recovered a different one each time. At 25%, Triage lost seven
+and recovered one per run. TETRIS at 25% changed six responses between
+its own two passes, the largest repeat difference in this test.
+
+| Policy | Audio tokens | Correct / 50 | Changed vs Full | Lost | Recovered | Different across repeats |
+|---|---:|---:|---:|---:|---:|---:|
+| Full | 55,501 | 46 / 46 | 0 / 0 | 0 / 0 | 0 / 0 | 0 |
+| Uniform 50% | 27,766 | 44 / 45 | 4 / 3 | 3 / 2 | 1 / 1 | 1 |
+| Triage 50% | 27,766 | 46 / 46 | 2 / 2 | 1 / 1 | 1 / 1 | 0 |
+| TETRIS signal 50% | 27,766 | 44 / 43 | 6 / 7 | 4 / 5 | 2 / 2 | 1 |
+| Uniform 25% | 13,892 | 35 / 35 | 11 / 11 | 11 / 11 | 0 / 0 | 1 |
+| Triage 25% | 13,892 | 40 / 40 | 8 / 8 | 7 / 7 | 1 / 1 | 0 |
+| TETRIS signal 25% | 13,892 | 36 / 33 | 12 / 13 | 11 / 13 | 1 / 0 | 6 |
+
+The [completed sweep](audits/race-matrix/) used one A6000 with the same
+engine, CPU offload, cache policy and order as MMAU. There were 1,866
+HTTP requests across 15 fresh launches. The c1 controls matched native
+on the first question of every recording. Each policy reached 16 overlapping
+client requests for 16 distinct recordings. We did not search for an OOM
+threshold or an engine capacity limit. Deployment-to-ready time ranged
+from 110.0 to 238.7 seconds. No foreign GPU worker was observed in the
+accepted launches. The maximum device sampling interval was 1.037 s.
+
+| Quality pass | TTFT p50 / p95 / p99 ms, first | TTFT p50 / p95 / p99 ms, second | Sampled peak MiB, first / second |
+|---|---:|---:|---:|
+| Full | 3,053 / 9,820 / 11,429 | 3,088 / 11,433 / 11,520 | 43,741 / 43,579 |
+| Uniform 50% | 3,011 / 8,734 / 8,756 | 3,053 / 7,618 / 7,752 | 43,453 / 43,579 |
+| Triage 50% | 2,987 / 8,579 / 8,676 | 3,048 / 8,855 / 8,926 | 43,577 / 43,587 |
+| TETRIS signal 50% | 2,938 / 7,333 / 8,751 | 3,052 / 8,763 / 8,834 | 43,533 / 43,593 |
+| Uniform 25% | 3,065 / 6,061 / 6,104 | 3,029 / 6,315 / 7,769 | 43,407 / 43,407 |
+| Triage 25% | 3,105 / 7,181 / 7,373 | 3,061 / 6,920 / 7,008 | 43,449 / 43,459 |
+| TETRIS signal 25% | 2,953 / 5,676 / 6,989 | 3,027 / 5,714 / 5,754 | 43,771 / 43,327 |
+
+For the 34 follow-ups, the server reported 37,780 cached prompt tokens out
+of 39,944 for Full, 18,992 of 21,156 at 50%, and 9,593 of 11,757 at 25%
+in each pass. The first Full pass reported just 44 of 18,896 prompt
+tokens cached across 16 first questions. These totals include text.
+They do not prove equality of stored KV tensors. The Full client windows
+took 31.58 and 32.05 seconds. With 50 questions, p99 selects a single
+observation. Use the [per-cohort CSV](audio-results.csv) to separate
+the first-question curve from the grouped workload.
+
+Other launches stopped when the GPU became occupied. No interrupted
+attempt or partial series contributed to the tables. In particular,
+two [incomplete series](audits/race-incomplete.json) had already measured
+45/50 at Uniform 50%, compared with 44 and 45 here. That file retains the
+completed answer sets and original file digests only. Never combine these
+runs across devices or select the fastest one.
 
 ## Reproduction
 

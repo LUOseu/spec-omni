@@ -6,6 +6,10 @@
 
 独立的 [SGLang 插件](../plugins/sglang/)通过 `sglang.srt.plugins` 自动发现。原版 SGLang 1.0.1 已在 Linux 上验证注册、真实音频缓存和单卡 GPU 服务。先读[实测边界](AUDIT_REPORT.md)。另一份 [vLLM-Omni 插件](../plugins/vllm-omni/)针对 0.34.0 的原生 Python 处理器，使用 `vllm.general_plugins`。在 CPU 上验证了真实处理器的 16 次缓存命中、28 组跨配置键隔离和位置长度，详见[实测记录](AUDIT_REPORT.md#processor-cache-identity)。完整 GPU 服务尚待验证，请在独立环境使用。
 
+## 单卡端到端结果
+
+在 SGLang 1.0.1、单张 A6000、30 GiB CPU 卸载条件下，完成两套正反顺序评测。两轮 [MMAU test-mini](AUDIT_REPORT.md#mmau-test-mini-on-a-single-gpu) 完整音频均为 775/1,000，50% TETRIS 前置信号分别为 767 和 768。[重建的 RACE 子集](AUDIT_REPORT.md#longer-multi-question-recordings)上 50% Triage 和完整音频都是 46/50，但有两题回答不同。两套测试都达到了 16 条不同录音并发请求。详见[分批数据](audio-results.csv)和[交互图表](auditor.html)。这些结果不能证明无损，也不能推断最大并发容量。
+
 ## 目前能复现什么
 
 从 [AudioMarathon](https://huggingface.co/datasets/AudioMarathon/AudioMarathon) 的逐篇元数据重建两段录音，用 Qwen3-Omni-30B-A3B-Instruct 的真实音频编码器提取 2,048 维特征。模型版本为 `26291f793822fb6be9555850f06dfe95f2d7e695`，以严格模式加载音频塔 525 个张量。原始 BF16 权重转为 CPU FP32 运行。下表每一格均验证了等距采样、按相邻相似度合并和 Triage 第一级打分三种方法。

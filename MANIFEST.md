@@ -38,3 +38,5 @@
 | 2026-12-27 22:15 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT.json | review | Independent checkpoint review of 4fac67b |
 | 2026-12-27 22:26 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261227_222641.md | implementation | vLLM 0.36 replay and partial accepts |
 | 2026-12-27 22:26 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |
+| 2026-12-28 04:09 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261228_040924.md | review | Completed paired QA sweeps and sensor coverage |
+| 2026-12-28 04:09 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | review | latest copy |
