@@ -1,6 +1,6 @@
 # 用上下文赌博机选择音频 Token 预算
 
-[推理接入](SGLANG.md) · [监督基线](AUDIO_BUDGET.md) · [训练源码](../scripts/train_bandit.py) · [梯度检查](../tests/test_audio_bandit.py)
+[推理接入](SGLANG.md) · [监督基线](AUDIO_BUDGET.md) · [训练源码](../experiments/bandit/train_bandit.py) · [梯度检查](../tests/test_audio_bandit.py)
 
 这里的强化学习只负责**一段音频保留多少个 Token**。Qwen3-Omni、音频编码器和位置选择算法都冻结。每次请求只做一次决策，因此采用单步上下文赌博机（contextual bandit）。训练在离线收集的完整反馈表上进行。它没有训练语言模型、引入人类偏好或进行多轮交互。
 
@@ -35,7 +35,7 @@ REINFORCE 的奖励为 $r=-c-\lambda d$。基线 $b_i=\sum_a\pi(a|x_i)r_{ia}$ �
 
 ## 复现
 
-本地装有 PyTorch 时可先运行 `python scripts/bandit_demo.py --out .scratch/bandit-demo`，打开生成的 `index.html`。滑块改变合成录音的模拟信息密度，页面展示策略网络产生的动作概率以及校准后选择。这里的 1,200 个场景由规则生成，仅用于解释训练过程。
+本地装有 PyTorch 时可先运行 `python experiments/bandit/bandit_demo.py --out .scratch/bandit-demo`，打开生成的 `index.html`。滑块改变合成录音的模拟信息密度，页面展示策略网络产生的动作概率以及校准后选择。这里的 1,200 个场景由规则生成，仅用于解释训练过程。
 
 先在已按 [SGLang 指南](SGLANG.md) 准备的双卡环境中生成 [YODAS 训练清单](AUDIO_DATA.md)，再采集三档问答。下列示例假定 GPU 0、1 为空闲且已分配，并且 `MODEL` 和 `PRIOR` 均已设置。产物目录需要是新目录。
 
@@ -50,7 +50,7 @@ python scripts/sweep_audio.py --preset train --gpus 0,1 --model "$MODEL" \
 
 ```bash
 for estimator in exact reinforce; do
-  python scripts/train_bandit.py .scratch/train/full.jsonl .scratch/train/r50.jsonl \
+  python experiments/bandit/train_bandit.py .scratch/train/full.jsonl .scratch/train/r50.jsonl \
     .scratch/train/r75.jsonl --method triage --estimator "$estimator" \
     --epochs 80 --max-loss 0.02 --dual-lr 1 --entropy-bonus 0.02 \
     --out ".scratch/actor-$estimator.json" --report ".scratch/calibration-$estimator.json"
@@ -67,7 +67,7 @@ python scripts/sweep_audio.py --preset eval --gpus 0,1 --model "$MODEL" \
   --orders grouped interleaved --cache on --out .scratch/eval-reinforce --execute
 ```
 
-换用 `actor-exact.json` 和 [train_budget.py](../scripts/train_budget.py) 生成的监督策略时，保持工作负载、选择器、权重与主机设置一致，每次另选输出目录。
+换用 `actor-exact.json` 和 [train_budget.py](../experiments/bandit/train_budget.py) 生成的监督策略时，保持工作负载、选择器、权重与主机设置一致，每次另选输出目录。
 
 ## 怎样解读报告
 

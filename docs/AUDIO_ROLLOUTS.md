@@ -6,7 +6,7 @@
 
 ## 运行
 
-按 [SGLang 环境说明](SGLANG.md) 安装补丁，先通过原始服务和 100% 对照的检查。准备 [YODAS 训练清单](AUDIO_DATA.md)，只传入选择题。以下示例在已分配且空闲的两张 GPU 上启动一台服务器。手动入口没有 sweep 的空卡检查。
+按 [SGLang 环境说明](SGLANG.md) 安装独立插件，先通过原始服务和 100% 对照的检查。准备 [YODAS 训练清单](AUDIO_DATA.md)，只传入选择题。以下示例在已分配且空闲的两张 GPU 上启动一台服务器。手动入口没有 sweep 的空卡检查。
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1 python scripts/sglang_audio.py serve --model "$MODEL" \

@@ -12,9 +12,9 @@ There is no physical robot interface.
 
 ```bash
 python -m pip install -e '.[ora]'
-python scripts/fetch_ora.py --root .scratch/ora02
-python scripts/fetch_ora.py --root .scratch/ora02 --check-only
-python scripts/bench_ora.py --download --out /tmp/codec.json
+python experiments/ora/fetch_ora.py --root .scratch/ora02
+python experiments/ora/fetch_ora.py --root .scratch/ora02 --check-only
+python experiments/ora/bench_ora.py --download --out /tmp/codec.json
 ```
 
 Allow about 23 GB for the policy, draft and preprocessed archive. The codec
@@ -25,7 +25,7 @@ Review those files before execution. See [the original protocol](METHODS.md).
 ## Isolate the source of latency
 
 ```bash
-python scripts/bench_attribution.py --model .scratch/ora02/target --out /tmp/attr.json
+python experiments/ora/bench_attribution.py --model .scratch/ora02/target --out /tmp/attr.json
 ```
 
 Three fixed synthetic 40-token prefixes, five known continuation inputs each.
@@ -59,7 +59,7 @@ does not establish the root cause of every BF16 difference.
 ```bash
 git clone https://github.com/amazon-far/Ora .scratch/ora-reference
 git -C .scratch/ora-reference checkout a5a61e684e6cfc5e9ae503f6fc1ee1f8a7e2f3da
-python scripts/check_dflash.py --checkout .scratch/ora-reference \
+python experiments/ora/check_dflash.py --checkout .scratch/ora-reference \
   --model .scratch/ora02/target --draft .scratch/ora02/draft --out /tmp/oracle.json
 ```
 
@@ -83,7 +83,7 @@ also implements action-head selection.
 ## Compare generated continuations on held-out observations
 
 ```bash
-python scripts/bench_ora_live.py --model .scratch/ora02/target \
+python experiments/ora/bench_ora_live.py --model .scratch/ora02/target \
   --draft .scratch/ora02/draft --codec .scratch/ora --count 8 --tokens 32 \
   --out /tmp/heldout.json
 ```
