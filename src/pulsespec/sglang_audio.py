@@ -239,8 +239,15 @@ def _packed_states(states):
 
 def encode_clip(tower, packed, lengths, *, capture_middle):
     """Run a single packed clip and optionally collect a transient mid-encoder tap."""
+    import torch
+
+    def project():
+        output = tower(packed, feature_lens=lengths)
+        states = output if isinstance(output, torch.Tensor) else output.last_hidden_state
+        return _packed_states(states)
+
     if not capture_middle:
-        return _packed_states(tower(packed, feature_lens=lengths).last_hidden_state), None
+        return project(), None
     layers = getattr(tower, "layers", None)
     if not layers:
         raise ValueError("tetris requires an audio encoder exposing its layers")
@@ -250,10 +257,10 @@ def encode_clip(tower, packed, lengths, *, capture_middle):
         captured.append(output[0] if isinstance(output, tuple) else output)
 
     with layers[(len(layers) - 1) // 2].register_forward_hook(capture):
-        encoded = tower(packed, feature_lens=lengths).last_hidden_state
+        encoded = project()
     if len(captured) != 1:
         raise ValueError("expected one middle encoder layer call")
-    return _packed_states(encoded), _packed_states(captured[0])
+    return encoded, _packed_states(captured[0])
 
 
 def encode_audio(tower, items):

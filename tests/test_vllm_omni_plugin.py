@@ -114,3 +114,26 @@ def test_mixed_widths_never_cross_clips():
     assert a.tolist() == [[0.0] * 3] * 2 and b.tolist() == [[1.0] * 3] * 4
     with pytest.raises(ValueError):
         reduce_audio(Tower(), dict(data, input_features=x[:, :-1]), AudioBudget("uniform", 0.5))
+
+
+def test_vllm_native_tensor_return_and_transition_tap():
+    torch = pytest.importorskip("torch")
+    from pulsespec_vllm_omni import reduce_audio
+
+    class NativeTower(torch.nn.Module):
+        dtype = torch.float32
+
+        def __init__(self):
+            super().__init__()
+            self.layers = torch.nn.ModuleList([torch.nn.Identity()])
+
+        def forward(self, input_features, feature_lens):
+            states = self.layers[0](torch.tensor([[0.0], [1.0], [16.0], [17.0], [18.0], [40.0]]))
+            # The native vLLM-Omni tower returns a tensor, not a model output.
+            return torch.arange(len(states)).float()[:, None]
+
+    packed = dict(input_features=torch.zeros(128, 48), audio_feature_lengths=torch.tensor([48]))
+    for method, expected in [("tetris", [2, 5]), ("uniform", [1, 4]), ("full", list(range(6)))]:
+        budget = AudioBudget(method, 1 if method == "full" else 0.25)
+        (encoded,) = reduce_audio(NativeTower(), packed, budget)
+        assert encoded.flatten().tolist() == expected
