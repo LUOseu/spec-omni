@@ -43,6 +43,8 @@ PROCESSORS = (
     *itertools.product(("uniform", "triage", "tetris"), (50, 25)),
 )
 RAW = {
+    "segmented/float32.json",
+    "segmented/bfloat16.json",
     *(
         f"processor-{stage}/{method}-{ratio}.json"
         for stage in ("before", "after")
@@ -287,6 +289,76 @@ def residual(data):
                 for key in ("forwards", "proposed", "accepted", "rejected_blocks"):
                     r[key] += window[key]
     return results
+
+
+def segmented(data):
+    """Cross-check full greedy generation against the independent frame replay."""
+    original = load("rvq-gpu.json" if data["dtype"] == "bfloat16" else "rvq-a6000-float32.json")
+    frame_replay = dict(
+        data, runs=[{k: v for k, v in run.items() if k != "segmented"} for run in data["runs"]]
+    )
+    require(frame_replay == original, "changed frame inputs or control IDs")
+    result = dict(serial_exact=0, attempted=0, exact=0, blocked=0, first=[])
+    for run in data["runs"]:
+        frames = run["frames"]
+        codes = [[r["cb0"], *r["reference"]] for r in frames]
+        first_blocks = []
+        for width, actual in zip([None, *range(2, 9)], run["segmented"], strict=True):
+            inner, outer = (actual["stats"][k] for k in ("residual", "outer"))
+            require(
+                actual["width"] == width and inner["calls"] == outer["steps"],
+                "missing decode steps",
+            )
+            failure = None
+            if width:
+                result["attempted"] += 1
+                failure = next(
+                    (
+                        dict(frame=row["frame"], book=j, reference=a, candidate=b)
+                        for row in frames
+                        for j, (a, b) in enumerate(
+                            zip(row["reference"], row["windows"][width - 2]["codes"], strict=True),
+                            1,
+                        )
+                        if a != b
+                    ),
+                    None,
+                )
+                require(inner["width"] == width, "unverified residual width")
+                for field in ("forwards", "proposed", "accepted", "rejected_blocks"):
+                    require(
+                        inner.get(field, 0)
+                        == sum(r["windows"][width - 2][field] for r in frames[: inner["calls"]]),
+                        "unexpected verifier counters before first mismatch",
+                    )
+            else:
+                require(inner["captures"] == 1 and inner["active"] == 1, "missing serial capture")
+            if failure:
+                require(
+                    actual["exact"] is False
+                    and "codes" not in actual
+                    and actual.get("blocked") == failure
+                    and inner["calls"] == failure["frame"],
+                    "incorrect first blocked ID",
+                )
+                result["blocked"] += 1
+                first_blocks.append(failure)
+            else:
+                require(
+                    actual["exact"] is True
+                    and "blocked" not in actual
+                    and actual.get("codes") == codes
+                    and inner["calls"] == len(codes),
+                    "incomplete segmented parity",
+                )
+                result["exact" if width else "serial_exact"] += 1
+        if first_blocks:
+            require(
+                len(first_blocks) == 7 and all(x == first_blocks[0] for x in first_blocks),
+                "the published first mismatch was not shared across all widths",
+            )
+            result["first"].append(dict(prompt=run["prompt_index"], **first_blocks[0]))
+    return result
 
 
 def sglang():
@@ -859,6 +931,9 @@ def build():
         hf_contracts=hf_contracts(),
         llama=llama(load("llama.json")),
         rvq={name: residual(load(name + ".json")) for name in RVQ},
+        segmented={
+            dtype: segmented(load(f"segmented/{dtype}.json")) for dtype in ("float32", "bfloat16")
+        },
         qa=measured,
     )
 

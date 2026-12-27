@@ -28,6 +28,7 @@ jobs:
       - run: pulsespec demo
       - run: python scripts/check_registry.py
       - run: python scripts/auditor_report.py
+      - run: python scripts/audit_dashboard.py
       - run: python scripts/evidence.py --check
       - run: python scripts/release.py --check
       - run: pulsespec rtf results/tts-06-wave-repeat.json

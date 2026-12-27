@@ -279,3 +279,22 @@ def test_real_vllm_omni_cache_and_positions(report, monkeypatch):
     monkeypatch.setattr(report, "load", changed)
     with pytest.raises(ValueError, match="cache"):
         report.processor_cache()
+
+
+def test_integrated_residual_gates_are_bound_to_actual_first_disagreement(report):
+    fp32 = load("segmented/float32.json")
+    bf16 = load("segmented/bfloat16.json")
+    for result, blocked in [(report.segmented(fp32), 0), (report.segmented(bf16), 56)]:
+        assert result["blocked"] == blocked and result["attempted"] == 56
+        assert result["serial_exact"] == 8 and result["exact"] == 56 - blocked
+    assert report.segmented(bf16)["first"][0] == dict(
+        prompt=0, frame=3, book=12, reference=659, candidate=1343
+    )
+    for key in ("candidate", "reference", "frame", "book"):
+        invalid = copy.deepcopy(bf16)
+        invalid["runs"][0]["segmented"][1]["blocked"][key] += 1
+        with pytest.raises(ValueError):
+            report.segmented(invalid)
+    fp32["runs"][0]["segmented"][1]["codes"][0][3] += 1
+    with pytest.raises(ValueError):
+        report.segmented(fp32)

@@ -1,6 +1,6 @@
 # PulseSpec · 投机解码与多模态推理无损审计
 
-[English](README.md) · [审计指南](docs/AUDITOR.md) · [引擎实测](docs/AUDIT_REPORT.md) · [CI 接入](docs/CI.md) · [回归库](registry/known-regressions/)
+[English](README.md) · [审计指南](docs/AUDITOR.md) · [引擎实测](docs/AUDIT_REPORT.md) · [离线交互报告](docs/auditor.html) · [CI 接入](docs/CI.md) · [回归库](registry/known-regressions/)
 
 PulseSpec 用配对轨迹和已知分布，检查推理加速是否悄悄改变采样结果、漏写循环状态或生成不同的语音码本。
 

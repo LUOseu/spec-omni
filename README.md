@@ -1,6 +1,6 @@
 # PulseSpec · Lossless Speculative & Omni Inference Auditor
 
-[简体中文](README.zh-CN.md) · [Audit guide](docs/AUDITOR.md) · [Engine results](docs/AUDIT_REPORT.md) · [CI](docs/CI.md) · [Regression cases](registry/known-regressions/)
+[简体中文](README.zh-CN.md) · [Audit guide](docs/AUDITOR.md) · [Engine results](docs/AUDIT_REPORT.md) · [Offline dashboard · 中文](docs/auditor.html) · [CI](docs/CI.md) · [Regression cases](registry/known-regressions/)
 
 PulseSpec catches fast paths that silently change a sampling distribution, lose recurrent state or emit a different speech codebook ID.
 

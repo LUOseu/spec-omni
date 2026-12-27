@@ -1,6 +1,6 @@
 # PulseSpec engine audit · December 2026
 
-[中文摘要](#中文摘要) · [Raw records](audits/) · [Computed summary](audits/summary.json) · [Repeat the probes](#reproduction)
+[中文摘要](#中文摘要) · [离线交互报告](auditor.html) · [Raw records](audits/) · [Computed summary](audits/summary.json) · [Repeat the probes](#reproduction)
 
 **Two different sampling errors can look like voice drift.** In
 faster-qwen3-tts the nucleus filter could discard a required token, and a
@@ -285,6 +285,35 @@ The upstream [training-free sampling experiment](https://github.com/sgl-project/
 and [trained-draft study](https://github.com/sgl-project/sglang-omni/issues/3583)
 used different proposals, workloads and hardware.
 
+### Can a mismatch reach the next frame?
+
+On the A6000 with 1.7B CustomVoice, we repeated the eight capped prompts
+with the segmented outer decoder, generating each utterance independently.
+The control ran every residual step serially inside a graph. Every other
+run checked the proposed codes against a full serial decode before returning
+each frame. The first uncommitted disagreement aborted that utterance.
+
+| Precision | Exact serial controls | Exact checked runs | Blocked before returning a wrong ID |
+|---|---:|---:|---:|
+| [FP32](audits/segmented/float32.json) | 8/8 | 56/56 | 0/56 |
+| [BF16](audits/segmented/bfloat16.json) | 8/8 | 0/56 | 56/56 |
+
+For each BF16 prompt the first mismatch was the same at all seven widths.
+On prompt 0 it was frame 3, book 12, ID 659 versus 1343. The independent
+frame replay reproduced every blocked position and pair of IDs. The
+[replay validator](../scripts/auditor_report.py) checks those correspondences
+and verifies that no blocked run supplied a continuation. Testing seven
+widths on the same prompt does not yield seven independent prompts.
+
+Two preliminary BF16 launches stopped during CUDA graph capture. The first
+warning pointed to [destruction of an executable graph](https://github.com/pytorch/pytorch/blob/v2.10.0/aten/src/ATen/cuda/CUDAGraph.cpp#L296).
+The final projection callback retained its owner, so cyclic garbage collection
+could destroy an old graph during the next capture. After retaining just the
+normalization layer, the BF16 sweep completed. The FP32 run preceded the
+lifetime correction. Another job joined the device during the BF16 run.
+This comparison measures IDs only. The [runner](SPEECH.md) uses
+`--segmented-check` for these extra controls.
+
 ## Streaming speech under queueing
 
 One warmed faster-qwen3-tts 0.5.4 model, RTX 3090, 0.6B CustomVoice,
@@ -402,9 +431,16 @@ Run the offline checks on the reviewed release records.
 ```bash
 python scripts/check_registry.py
 python scripts/auditor_report.py
+python scripts/audit_dashboard.py
 python scripts/evidence.py --check
 python scripts/release.py --check
 ```
+
+Open [the Chinese dashboard](auditor.html) locally to replay the recorded
+packet arrivals at other initial delays, compare audio policies and inspect
+all 48 processor histograms. It requires JavaScript and no network access.
+The HTML embeds the measurement summary digest. Regenerate it with
+`python scripts/audit_dashboard.py --write` after reviewing new records.
 
 [Sampler commands](LUT.md) · [Slot-table export and speech traces](AUDITOR.md) · [Speech runners](SPEECH.md) · [SGLang setup](SGLANG.md) · [Collection plan](../refine-logs/EXPERIMENT_PLAN_20261227_174922.md)
 

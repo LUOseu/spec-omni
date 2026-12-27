@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="source" content="{{SOURCE}}">
+<meta name="source-sha256" content="{{SHA}}">
+<meta name="generated-at" content="{{STAMP}}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PulseSpec · 推理引擎审计实测</title>
+<style>
+:root{--ink:#172d39;--fade:#4d636c;--rule:#d6deda;--paper:#f3f5f0;--card:#fff;--green:#00675f;--blue:#395aaf;--orange:#b24c22;--pale:#e1f3eb;--sand:#fceadd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}a{color:inherit;text-underline-offset:3px}button,input,select{font:inherit;accent-color:var(--green)}button,select{cursor:pointer;color:var(--ink)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d87b30;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{text-wrap:balance;font-size:clamp(26px,3vw,40px);line-height:1.32;letter-spacing:-.02em}h2{font-size:20px;line-height:1.4}h3{font-size:16px}p{color:var(--fade)}code,.mono{font-family:var(--mono)}[hidden]{display:none!important}.shell{width:min(calc(100% - 60px),1190px);margin:auto}header{background:#102e36;color:white;border-bottom:3px solid #5ec0a5}
+.top,.row,.controls,.brand,nav,.legend,.control,.seg,.filters{display:flex;align-items:center}.top,.row{justify-content:space-between;gap:16px;flex-wrap:wrap}.top{min-height:74px;padding:14px 0}.brand{gap:12px;font-size:23px;font-weight:720;letter-spacing:-.7px}.brand svg{color:#8ce4c5}.brand small{font-size:14px;font-weight:500;letter-spacing:1px;color:#d4ede8;border-left:1px solid #537178;padding-left:13px}.source{text-align:right;font-size:11px;color:#c6ddd9;line-height:1.6}.source b{color:#fff;font-weight:500}.source code{overflow-wrap:anywhere}
+nav{gap:32px;overflow-x:auto;border-bottom:1px solid #c8d3cd}nav button{min-height:56px;padding:8px 1px 5px;background:none;border:0;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600;color:var(--fade)}nav button[aria-selected="true"]{border-color:var(--green);color:var(--green)}.intro{padding:27px 0 23px}.intro p{margin-top:8px;max-width:84ch}.kicker{color:var(--green);font:600 12px/1.5 var(--mono);letter-spacing:1px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns: minmax(0,1.52fr) minmax(310px,1fr);gap:17px}.grid>*{min-width:0}.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:23px 24px;min-width:0}.card>p,.hint{font-size:13px;line-height:1.7;color:var(--fade);margin-top:7px}.space{margin-top:17px}.filters{gap:10px 24px;flex-wrap:wrap;margin:0 0 15px}.control{gap:8px;font-size:14px}.control>span:first-child{color:var(--fade);font-weight:550}.seg{padding:3px;background:#dfe7df;border-radius:9px;white-space:nowrap;gap:2px}.seg button{border:0;background:transparent;font-size:13px;padding:5px 13px;border-radius:6px;min-height:31px}.seg button[aria-pressed=true]{background:var(--green);color:white;box-shadow:0 1px 3px #0e29251a}.card select,.filters select{background:#fff;border:1px solid #bfcbc6;padding:6px 26px 6px 10px;font-size:14px;border-radius:7px;max-width:100%}.legend{gap:7px 17px;font-size:12px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:4px;border-radius:5px}
+.figure{min-height:180px;margin:9px 0 5px}.figure svg{width:100%;height:auto;display:block;overflow:visible}.chart-label{fill:var(--fade);font-size:12px}.chart-note{font-size:12px;font-weight:600;fill:var(--ink)}.compact{margin-top:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:16px;border-top:1px solid var(--rule)}.compact strong{display:block;font-size:clamp(21px,2.4vw,27px);line-height:1.35;letter-spacing:-.4px}.compact span{font-size:12px;color:var(--fade)}.compact em{font-size:12px;font-weight:400;font-style:normal;color:var(--fade)}.big{font-size:42px;font-weight:700;line-height:1.25;color:var(--ink);letter-spacing:-1px}.hot{color:var(--orange)}.good{color:var(--green)}.sub{font-size:13px;color:var(--fade)}
+.estimate{border:1px solid #bddcd0;background:#f3faf6}.slider{padding:14px 0 17px}.slider input{width:100%;margin:12px 0 3px;cursor:pointer}.slider output{font:600 17px var(--mono);color:var(--green)}.loss{line-height:1.3}.loss .big{font-size:39px}.loss .sub{padding-left:6px}.strip{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:13px 0 0}.strip i{height:13px;border-radius:2px;background:#a2d4bf}.strip .late{background:repeating-linear-gradient(130deg,#b34c23,#b34c23 4px,#c9643b 4px,#c9643b 7px)}
+.scroll{overflow-x:auto;margin-top:13px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:10px 14px;border-bottom:1px solid #e6ebe7}th{font-size:12px;font-weight:550;background:#f4f6f3;color:var(--fade)}td:first-child,th:first-child{text-align:left;padding-left:10px}tr:last-child td{border-bottom:0}tr.pick td{background:#edf7f1;color:var(--green);font-weight:600}tr:hover td{background:#f6faf8}.bar{height:8px;border-radius:4px;background:#e6ebe8;margin:9px 0 16px}.bar i{display:block;height:100%;border-radius:4px;background:var(--green)}.bar.negative i{background:var(--orange)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note{border-left:3px solid #12806c;padding-left:14px;margin:18px 0 3px;font-size:14px}.note p{margin-top:4px}.stack{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.stack strong{font-size:28px}.small{color:var(--fade);font-size:12px}.empty{height:15px}.law .figure{min-height:0}.matrix{font:600 15px var(--mono)}.matrix td:first-child{font-family:inherit;font-weight:500}.matrix td{border:3px solid white;padding:13px 15px;border-radius:6px}.ok{background:var(--pale);color:var(--green)}.bad{background:var(--sand);color:#893e17}.proof{margin:15px 0;color:var(--fade);font-size:13px;line-height:1.8}
+footer{padding:20px 0 38px;color:var(--fade);font-size:12px;overflow-wrap:anywhere}footer details{margin-top:8px}summary{cursor:pointer}footer .mono{font-size:11px}.tabs{position:relative}section{scroll-margin:20px}.tag{border-radius:6px;padding:4px 8px;font-size:12px;line-height:1.45;font-weight:600;background:#eff3ef}
+@media(max-width:900px){.shell{width:calc(100% - 34px)}.card{padding:18px}.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.source{font-size:10px}.brand small{display:none}.seg button{padding-inline:10px}.compact strong{font-size:24px}.figure{min-height:0}}
+@media(max-width:580px){.shell{width:calc(100% - 24px)}.top{gap:6px;padding:11px 0}.source{text-align:left;width:100%}.source br{display:block}.source b{margin-right:9px}td:first-child,th:first-child{position:sticky;left:0;box-shadow:2px 0 2px #1231}td:first-child{background:#fff}.scroll:after{content:'左右滑动可查看完整表格';font-size:11px;color:var(--fade)}.card{padding:15px}nav{gap:20px}nav button{font-size:14px;min-height:45px}.intro{padding:20px 3px 17px}.intro p{font-size:14px}.filters{gap:8px}.seg button{padding-inline:9px}.control{gap:5px;font-size:13px}.compact{gap:7px}.compact strong{font-size:21px}.compact span{font-size:11px}.grid,.cols{gap:11px}.space{margin-top:11px}.legend{gap:8px}th,td{font-size:13px}h2{font-size:18px}.small{font-size:11px}}
+@media print{body{background:white}.shell{width:100%}header{background:white;color:#16343b}.source,.source b,.brand small{color:#345}.card{break-inside:avoid}nav{display:none}section[hidden]{display:block!important}.scroll{overflow:visible}table{white-space:normal}th,td{font-size:10px;padding:5px}}
+</style>
+</head>
+<body>
+<header><div class="shell top">
+<div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path d="M2 16h6l4-12 6 24 5-18 4 11 2-5h4" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg> PulseSpec <small>推理引擎审计</small></div>
+<div class="source"><b class="mono">{{SOURCE}} · {{SHORT}}</b><br>生成于 <time datetime="{{STAMP}}">{{STAMP}}</time></div>
+</div></header>
+<main class="shell">
+<nav role="tablist" aria-label="查看审计项目">
+<button role="tab" id="nav-voice" aria-controls="voice" aria-selected="true">语音服务</button>
+<button role="tab" id="nav-audio" aria-controls="audio" aria-selected="false">音频压缩</button>
+<button role="tab" id="nav-law" aria-controls="law" aria-selected="false">采样分布</button>
+<button role="tab" id="nav-verify" aria-controls="verify" aria-selected="false">多码本与状态</button>
+</nav>
+<noscript>请启用本地 JavaScript 查看图表。原始记录和文字报告随仓库提供。</noscript>
+<section role="tabpanel" aria-labelledby="nav-voice" id="voice">
+<div class="intro"><div class="kicker">QWEN3-TTS · 1.7B CUSTOMVOICE · RTX A6000</div>
+<h1>首音到得早，播放仍可能卡顿</h1>
+<p>四次启动，1,280 个预热后请求。切换并发量和播放缓冲，查看同一批音频到达记录能否满足连续播放。</p></div>
+<div class="filters">
+<div class="control"><span>版本</span><div class="seg" id="build"></div></div>
+<div class="control"><span>并发</span><div class="seg" id="level"></div></div>
+</div>
+<div class="grid">
+<article class="card">
+<div class="row"><h2>流式首音延迟</h2><div class="legend" id="ttfaLegend"></div></div>
+<p>单位为毫秒。每档 64 个请求，统计从发出请求到收到第一个完整采样点的时间。</p>
+<div id="ttfa" class="figure"></div>
+<div class="compact" id="voiceMetrics"></div>
+</article>
+<article class="card estimate">
+<div class="row"><h2>按到达记录回放</h2><span class="tag" id="levelBadge"></span></div>
+<div class="slider"><label for="buffer" class="row"><b>首个采样点到达后再等</b><output id="wait" for="buffer"></output></label>
+<input type="range" min="0" max="450" step="5" value="100" id="buffer"><div class="row small"><span>立即播放</span><span>450 ms</span></div></div>
+<div class="loss" aria-live="polite"><div class="sub">播放中发生卡顿的请求</div>
+<div class="stack"><span class="big" id="stalls"></span><span class="sub" id="fraction"></span></div></div>
+<div class="strip" id="strip" aria-hidden="true"></div>
+<p>每格代表一次请求。斜纹表示至少出现一次播放间断。格子按所需缓冲时长排序。</p>
+<div class="compact" id="delayMetrics"></div>
+</article>
+</div>
+<div class="card space">
+<div class="row"><h2>同一句话能否得到相同音频</h2><span class="tag">PCM16 · 24 kHz · 固定种子 17</span></div>
+<div class="scroll"><table><thead><tr><th>方式</th><th>每版请求</th><th>原版不同摘要</th><th>补丁版不同摘要</th><th>每条音频时长</th></tr></thead><tbody id="digests"></tbody></table></div>
+<div class="note"><b>比较范围</b><p>原版为 SGLang-Omni 0.3.0。候选版仅替换上游 PR 6466 的声码器工厂。对照顺序为原版、补丁、补丁、原版。流式和整段返回的采样点数量不同，重复性只在同一种方式内比较。</p></div>
+</div>
+<div class="card space"><h2>按并发量查看实测值</h2><div class="scroll"><table><thead><tr><th>并发</th><th>首音 p50 / p95 / p99 · ms</th><th>实时因子</th><th>请求 / 秒</th><th>吞吐波动</th><th>回放卡顿率</th></tr></thead><tbody id="voiceTable"></tbody></table></div>
+<p>吞吐波动为同版四个测量块的极差除以中位数。回放只改变播放起点，不会改变服务吞吐和首音延迟。测试在本机回环网络上完成，未计入扬声器和公网延迟。</p></div>
+</section>
+<section role="tabpanel" aria-labelledby="nav-audio" id="audio" hidden>
+<div class="intro"><div class="kicker">QWEN3-OMNI · 30B-A3B · SGLANG 1.0.1</div><h1>压缩音频后，答案怎么变了</h1>
+<p>单张 RTX A6000，30 GiB 权重卸载到 CPU。每个预算都与完整音频配对，单独统计答错、改对和选项变化。</p></div>
+<div class="filters"><label class="control"><span>样本</span><select id="dataset"><option value="pilot">RACE 开发样本 · 7 题</option></select></label>
+<div class="control"><span>保留率</span><div class="seg" id="budget"></div></div></div>
+<article class="card"><div class="row"><h2>逐题结果</h2><span class="tag" id="qaScope"></span></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>答对</th><th>改答</th><th>对转错</th><th>错转对</th><th>实际保留率</th><th>峰值 MiB</th></tr></thead><tbody id="qaRows"></tbody></table></div>
+<p id="qaNote"></p></article>
+<article class="card space"><div class="row"><h2 id="qaTitle">首词延迟</h2><div class="legend" id="qaLegend"></div></div>
+<div id="qaPlot" class="figure"></div><p id="qaCaption"></p></article>
+<article class="card space"><h2>处理器是否隔离缓存键</h2><p>vLLM-Omni 0.34.0，真实 CPU 处理器。两条录音，8 种配置，每种配置各重复读取一次。</p>
+<div class="cols space" id="keyPairs"></div><p>修复的是 PulseSpec 插件的哈希入口。标识冲突提示配置之间可能混用缓存，本次没有验证跨请求的 KV 内容。</p></article>
+</section>
+<section role="tabpanel" id="law" aria-labelledby="nav-law" hidden>
+<div class="intro"><div class="kicker">TRANSFORMERS 5.11.0 · CPU · 196,608 条路径</div>
+<h1>完整路径分布与理论值相符吗</h1><p>每次选择一个实验。每份直方图记录 4,096 次完整生成，按八种情形、两种解码方式和三个种子分配检验阈值。</p></div>
+<div class="filters"><label class="control"><span>情形</span><select id="lawCase"></select></label><div class="control"><span>解码</span><div class="seg" id="mode"></div></div><div class="control"><span>种子</span><div class="seg" id="seed"></div></div></div>
+<div class="card law"><div class="row"><h2>各条路径的出现次数</h2><div class="legend" id="lawLegend"></div></div>
+<div class="figure" id="hist"></div><div class="compact" id="lawStats"></div>
+<div class="note"><b id="decision"></b><p id="lawNote"></p></div></div>
+<div class="card space"><h2>逐条核对</h2><div class="scroll"><table><thead><tr><th>路径</th><th>实测次数</th><th>期望次数</th><th>观察占比</th><th>理论概率</th></tr></thead><tbody id="histRows"></tbody></table></div></div>
+</section>
+<section role="tabpanel" id="verify" aria-labelledby="nav-verify" hidden>
+<div class="intro"><div class="kicker">CODEPREDICTOR · 15 个残差码本 · 贪婪回放</div><h1>哪些精度下能逐帧复现</h1>
+<p>每行使用相同的帧输入，对比原模型和 2–8 步验证。每个配置有 8 条提示，每条 12 帧。每格是 96 帧中完全匹配的帧数。</p></div>
+<div class="card"><h2>按验证宽度比较</h2><div class="scroll"><table class="matrix"><thead><tr><th>设备与模型</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody id="rvq"></tbody></table></div>
+<div class="note"><b>单步控制在所有配置中都匹配 96 帧。</b><p>BF16 在两张卡上都出现分叉。FP32 对照通过只覆盖已测的输入和精度。这组数值无法推出加速比。</p></div></div>
+<div class="card space"><h2>Gated DeltaNet 部分提交</h2><div class="compact" id="slotStats"></div><p>使用导出的 Qwen3.5 小型槽位探针，SGLang 1.0.1 的普通和 n-gram 路径都产生了预期类别序列。这项检查只覆盖 4 个短输入和记录到的提交模式。</p></div>
+</section>
+</main>
+<footer class="shell"><div class="row"><span>PulseSpec Auditor · 2026 年 12 月 · 本地离线回放</span><a href="AUDIT_REPORT.md">完整方法与复现命令 ↗</a></div>
+<details><summary>核对数据来源</summary><div class="mono">SHA-256 · {{SHA}}</div>在仓库中运行 <code>python scripts/auditor_report.py</code> 和 <code>python scripts/audit_dashboard.py</code> 复核。</details></footer>
+<script id="data" type="application/json">{{PAYLOAD}}</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("data").textContent);
+const levels=[1,2,4,8,16], palette=["#00675f","#395aaf","#b24c22","#79418b"];
+const selection={build:"b", level:16, budget:50, mode:"assisted", seed:17};
+const set=(key,text)=>{byId(key).textContent=text};
+const el=(tag,text,klass)=>{
+  const element=document.createElement(tag);
+  if(text!==undefined) element.textContent=text;
+  if(klass) element.className=klass;
+  return element;
+};
+const option=(select,key,name)=>{
+  const entry=el("option",name);
+  entry.value=key;byId(select).append(entry);
+};
+const pct=(x,d=1)=>(x*100).toFixed(d)+"%";
+const ms=values=>values.map(v=>Math.round(v).toLocaleString("zh-CN")).join(" / ");
+const cell=(id,values,selected=false)=>{
+  const tr=el("tr",undefined,selected?"pick":"");
+  for(const text of values) tr.append(el("td",text));
+  byId(id).append(tr);return tr;
+};
+const stats=(id,values)=>{
+  const root=byId(id);root.replaceChildren();
+  for(const [name,value,unit] of values){
+    const block=el("div"),val=el("strong",value);
+    if(unit) val.append(el("em"," "+unit));
+    block.append(el("span",name),val);root.append(block);
+  }
+};
+const legend=(id,names)=>{
+  const root=byId(id);root.replaceChildren();
+  names.forEach((name,index)=>{
+    const text=el("span"),swatch=el("i");swatch.style.backgroundColor=palette[index];
+    text.append(swatch,name);root.append(text);
+  });
+};
+const segments=(id,choices,refresh)=>{
+  const zone=byId(id);zone.replaceChildren();
+  for(const [key,name] of choices){
+    const button=el("button",name);
+    button.type="button";button.setAttribute("aria-pressed",String(selection[id]===key));
+    button.addEventListener("click",()=>{
+      selection[id]=key;
+      for(const sibling of zone.children)sibling.setAttribute("aria-pressed",String(button===sibling));
+      refresh();
+    });
+    zone.append(button);
+  }
+};
+const svg=(kind,attrs,text)=>{
+  const node=document.createElementNS("http://www.w3.org/2000/svg",kind);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  if(text!==undefined)node.textContent=text;
+  return node;
+};
+function graph(id,title,series,labels,highlight=-1){
+  const area=byId(id);
+  const w=Math.min(1100,Math.max(305,area.clientWidth)),h=w<490?218:240;
+  const left=48,top=18,right=28,bottom=37,vw=w-left-right,vh=h-top-bottom;
+  const maximum=Math.max(1,...series.flat());
+  const scale=10**Math.floor(Math.log10(maximum/4))/4;
+  const step=Math.ceil(maximum/(4*scale))*scale;
+  const x=i=>left+vw*i/(labels.length-1),y=t=>top+vh*(1-t/(step*4));
+  const canvas=svg("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":title});
+  const label=(dx,dy,v,anchor="middle")=>canvas.append(svg("text",{x:dx,y:dy,"text-anchor":anchor,class:"chart-label"},v));
+  if(highlight>=0)canvas.append(svg("rect",{x:x(highlight)-19,y:5,width:38,height:h-12,rx:9,fill:"#e5f2eb"}));
+  for(let i=0;i<5;i++){
+    canvas.append(svg("line",{x1:left,y1:y(i*step),x2:w-right,y2:y(i*step),stroke:"#dce4e1","stroke-dasharray":i?"4 4":"0"}));
+    label(left-9,y(i*step)+4,Math.round(i*step),"end");
+  }
+  labels.forEach((l,i)=>label(x(i),h-12,l));
+  for(let j=series.length-1;j>=0;j--){
+    const line=series[j],color=palette[j];
+    canvas.append(svg("polyline",{points:line.map((v,i)=>x(i)+","+y(v)).join(" "),stroke:color,fill:"none","stroke-width":j===0?2.8:2.1,"stroke-dasharray":j===2?"5 3":"none","stroke-linejoin":"round"}));
+    line.forEach((v,i)=>{
+      const dot=svg("circle",{cx:x(i),cy:y(v),r:highlight===i?5.3:3.7,fill:j===0?color:"#fff",stroke:color,"stroke-width":2});
+      dot.append(svg("title",{},labels[i]+" · "+v.toFixed(1)+" ms"));canvas.append(dot);
+    });
+  }
+  area.replaceChildren(canvas);
+}
+function voice(){
+  const build=selection.build,block=data.speech[build].stream,curve=block.curve;
+  const ix=levels.indexOf(selection.level),sample=curve[ix];
+  const delay=Number(byId("buffer").value),groups=data.delay[build],times=groups[ix];
+  const missing=times.filter(t=>t>delay).length;
+  const losses=times.reduce((s,t)=>s+Math.max(0,t-delay),0);
+  set("levelBadge",selection.level+" 路并发");set("wait",delay+" ms");
+  set("stalls",missing+" / "+times.length);
+  byId("stalls").className=missing?"big hot":"big good";
+  set("fraction",pct(missing/times.length));
+  byId("strip").replaceChildren(...times.map(t=>el("i",undefined,t>delay?"late":"")));
+  stats("delayMetrics",[
+    ["起播 p50",Math.round(sample.ttfa_ms.p50+delay),"ms"],
+    ["平均间断",(losses/times.length).toFixed(1),"ms"],
+    ["消除全部间断需等",Math.ceil(Math.max(...times)),"ms"]
+  ]);
+  stats("voiceMetrics",[
+    ["首音 p50",Math.round(sample.ttfa_ms.p50),"ms"],
+    ["首音 p99",Math.round(sample.ttfa_ms.p99),"ms"],
+    ["请求吞吐",sample.requests_per_s.toFixed(2),"/ s"]
+  ]);
+  graph("ttfa","首音时间，毫秒",["p50","p95","p99"].map(q=>curve.map(r=>r.ttfa_ms[q])),levels.map(n=>"c"+n),ix);
+  byId("voiceTable").replaceChildren();
+  curve.forEach((r,i)=>{
+    const rate=groups[i].filter(t=>t>delay).length/groups[i].length;
+    cell("voiceTable",[r.concurrency,ms([r.ttfa_ms.p50,r.ttfa_ms.p95,r.ttfa_ms.p99]),r.rtf.toFixed(3),
+      r.requests_per_s.toFixed(3),pct(r.baseline_spread,2),pct(rate)],ix===i);
+  });
+}
+function qa(){
+  const budget=selection.budget,which=byId("dataset").value;
+  const isPilot=which==="pilot",matrix=data.matrices[which];
+  const selected=data.pilot.filter(row=>row.budget===budget);
+  const fields=["完整音频","Uniform","Triage","TETRIS 前置信号"];
+  const series=[];
+  const names=["full","uniform","triage","tetris"];
+  byId("qaRows").replaceChildren();
+  const pair=(a,b)=>a===b?String(a):a+" / "+b;
+  if(isPilot){
+    set("qaScope","2 段录音 · 单请求");
+    const groups=[selected.flatMap(r=>[r.arms[0],r.arms[3]]),...selected.map(r=>[r.arms[1],r.arms[2]])];
+    groups.forEach((group,i)=>{
+      const a=group[0],b=group.at(-1),ttft=group.map(r=>r.ttft_ms[0]);
+      const low=Math.min(...ttft),high=Math.max(...ttft);
+      series.push([low,high]);
+      cell("qaRows",[fields[i],pair(a.correct,b.correct)+" / "+a.requests,pair(a.changed,b.changed),pair(a.lost,b.lost),pair(a.recovered,b.recovered),pct(a.kept/a.source,2),Math.max(...group.map(r=>r.active_peak_mib)).toLocaleString("zh-CN")]);
+    });
+    set("qaNote","每种方法各实测两次，重复结果一致。完整音频包含 12 个基线服务。每次启动后按录音分组，连续回答 7 个问题。");
+    set("qaTitle","每次启动的首词 p50 范围 · 毫秒");
+    set("qaCaption","横线连接同一设置的最小与最大观测值，横轴从 0 开始。两条录音只用于集成测试。CPU 卸载和重复基线波动都会影响速度，不能用词元比例推算加速比。");
+    legend("qaLegend",[]);
+    const plots=byId("qaPlot");plots.replaceChildren();
+    const max=Math.ceil(Math.max(...series.flat())/500)*500;
+    const w=Math.max(295,plots.clientWidth),off=w<520?108:142,bound=w-98,axis=off+Math.max(40,bound-off);
+    const x=t=>off+t*(axis-off)/max;
+    const canvas=svg("svg",{viewBox:"0 0 "+w+" 212",role:"img","aria-label":"TTFT 最小到最大范围"});
+    for(let i=0;i<=4;i+=(w<520?2:1)){
+      const n=Math.round(max*i/4);
+      canvas.append(svg("line",{x1:x(n),x2:x(n),y1:9,y2:188,stroke:"#e3e8e4"}),
+        svg("text",{x:x(n),y:205,"text-anchor":"middle",class:"chart-label"},n));
+    }
+    series.forEach(([a,b],i)=>{
+      const y=30+44*i;
+      canvas.append(svg("text",{x:0,y:y+4,class:"chart-note"},fields[i]),
+        svg("line",{x1:x(0),x2:x(a),y1:y,y2:y,stroke:"#d9e7e1","stroke-width":3}),
+        svg("line",{x1:x(a),x2:x(b),y1:y,y2:y,stroke:palette[i],"stroke-width":8,"stroke-linecap":"round"}),
+        svg("text",{x:w-1,y:y+4,class:"chart-label","text-anchor":"end"},Math.round(a)+" – "+Math.round(b)));
+    });
+    plots.append(canvas);
+    return;
+  }
+  const arms=matrix.clients;
+  set("qaScope",matrix.recordings+" 段录音 · "+Math.round(matrix.audio_s/60)+" 分钟");
+  names.forEach((name,i)=>{
+    const key=name+(name==="full"?"":"-"+budget);
+    const [a,b]=[1,2].map(n=>arms[key+"-"+n].cohorts);
+    const q=a.quality,r=b.quality;
+    const compare=(x,y)=>x===y?String(x):x+" · "+y;
+    cell("qaRows",[fields[i],compare(q.correct,r.correct)+" / "+q.requests,
+      compare(q.changed,r.changed),compare(q.lost,r.lost),compare(q.recovered,r.recovered),
+      pct(q.kept/q.source,2),Math.max(q.device_peak_mib,r.device_peak_mib).toLocaleString("zh-CN")]);
+    series.push(levels.map(v=>(a["c"+v].ttft_ms[0]+b["c"+v].ttft_ms[0])/2));
+  });
+  set("qaTitle","首词延迟 · 两次 p50 的均值");
+  set("qaNote","完整质量测试单独使用 16 个客户端。两个数字按两次测量的顺序排列。压缩结果各与同一轮的完整音频比较，完整音频第二次与第一次比较。显存列取两次观测峰值的较大者。");
+  set("qaCaption","单位为毫秒。每个并发档位重放相同的独立录音子集，预热与测试录音分开。每次请求的输入与服务端返回均由客户端计时。");
+  legend("qaLegend",fields);graph("qaPlot","不同并发数下的首词延迟",series,levels.map(n=>"c"+n));
+}
+const lawNames={"residual":"拒绝后重采样","presence":"出现惩罚","repetition":"重复惩罚","min-tokens":"最短生成","stop":"遇 C 停止","grammar":"语法掩码","thinking":"强制边界","rng":"两次草稿判定"};
+function laws(){
+  const item=data.histograms.find(r=>r.case===byId("lawCase").value&&r.mode===selection.mode&&r.seed===selection.seed);
+  const a=byId("hist"),w=Math.max(300,a.clientWidth),n=item.paths.length,h=278;
+  const labels=item.paths.map(x=>x||"∅"),g=svg("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":"实测与期望路径计数"});
+  const max=Math.max(...item.counts,...item.target.map(t=>t*item.samples)),limit=Math.ceil(max/100)*100;
+  const left=45,base=225,width=(w-left-8)/n;
+  const y=v=>base-200*v/limit;
+  for(let i=0;i<5;i++){
+    const v=Math.round(i*limit/4);
+    g.append(svg("line",{x1:left,y1:y(v),x2:w-6,y2:y(v),stroke:"#dce4e1"}),
+      svg("text",{x:left-7,y:y(v)+4,"text-anchor":"end",class:"chart-label"},v));
+  }
+  byId("histRows").replaceChildren();
+  labels.forEach((text,i)=>{
+    const x=left+width*(i+.5);
+    const actual=item.counts[i],expected=item.target[i]*item.samples;
+    const rect=svg("rect",{x:x-width*.34,y:y(actual),width:width*.68,height:base-y(actual),rx:Math.min(3,width/8),fill:palette[0]});
+    rect.append(svg("title",{},text+" · "+actual+" / "+expected.toFixed(2)));
+    g.append(rect,svg("line",{x1:x-width*.4,x2:x+width*.4,y1:y(expected),y2:y(expected),stroke:palette[1],"stroke-width":2.5}));
+    const every=Math.max(1,Math.ceil(14/width));
+    if(i%every===0)g.append(svg("text",{class:"chart-label",transform:"translate("+x+",239) rotate(-52)","text-anchor":"end"},text));
+    cell("histRows",[text,actual,expected.toFixed(2),pct(actual/item.samples,3),pct(item.target[i],3)]);
+  });
+  a.replaceChildren(g);
+  stats("lawStats",[["Pearson p 值",item.p_value.toFixed(4)],["经验总变差距离",item.tv.toFixed(4)],["TV 置信下界",item.tv_lower.toFixed(4)]]);
+  const decision=item.verdict==="NOT_REJECTED"?"这次检验未拒绝理论分布":"请查看原始判定";
+  set("decision",decision+" · α = 0.001 / 48");
+  const extra=({"presence":"用自定义处理器实现出现惩罚。","grammar":"第一个词元只允许 A 或 B，第二个只允许 C 或 D。","stop":"终止词元不计入最终文本，∅ 表示空输出。","thinking":"自定义处理器在第二个位置强制选择 D，只测试边界逻辑。","rng":"第一轮目标调用覆盖两个草稿位置。"})[item.case]||"";
+  set("lawNote","本组有 "+item.verified_starts.toLocaleString("zh-CN")+" 次首轮目标调用包含草稿。"+extra+"有限样本不能证明引擎在所有输入下都保持相同分布。");
+}
+function setup(){
+  legend("ttfaLegend",["p50","p95","p99"]);
+  legend("lawLegend",["实测次数","理论期望"]);
+  segments("build",[["a","0.3.0"],["b","PR 6466"]],voice);
+  segments("level",levels.map(n=>[n,String(n)]),voice);
+  byId("buffer").addEventListener("input",voice);
+  for(const [key,title] of [["stream","流式"],["single","整段返回"]]){
+    const a=data.speech.a[key],b=data.speech.b[key];
+    cell("digests",[title,a.requests,a.unique_pcm,b.unique_pcm,(a.samples/24000).toFixed(2)+" s"]);
+  }
+  segments("budget",[[50,"50%"],[25,"25%"]],qa);
+  for(const key of Object.keys(data.matrices)){
+    option("dataset",key,key==="race_matrix"?"RACE 留出集 · 50 题":"MMAU mini · 1,000 题");
+    byId("dataset").value=key;
+  }
+  byId("dataset").addEventListener("change",qa);
+  for(const [key,title] of [["before","修复前"],["after","修复后"]]){
+    const entry=data.cache[key],card=el("div"),caption=el("div",undefined,"stack");
+    caption.append(el("strong",entry.isolated_pairs+" / "+entry.pairs,key==="before"?"hot":"good"),el("span","组成功隔离"));
+    card.append(el("h3",title),caption,el("p",entry.keys+" 个不同媒体键 · "+entry.hits+" / "+entry.requests+" 次本地命中","small"));
+    byId("keyPairs").append(card);
+  }
+  Object.entries(lawNames).forEach(([key,name])=>option("lawCase",key,name));
+  byId("lawCase").addEventListener("change",laws);
+  segments("mode",[["ar","常规"],["assisted","辅助"]],laws);
+  segments("seed",[17,41,97].map(n=>[n,String(n)]),laws);
+  const models=[["rvq-cpu","CPU · 1.7B · FP32"],["rvq-a6000-float32","A6000 · 1.7B · FP32"],["rvq-gpu","A6000 · 1.7B · BF16"],["rvq-3090-float32","3090 · 0.6B · FP32"],["rvq-3090-bfloat16","3090 · 0.6B · BF16"]];
+  for(const [key,name] of models){
+    const tr=cell("rvq",[name,...data.rvq[key]]);
+    Array.from(tr.children).slice(1).forEach((td,i)=>td.className=data.rvq[key][i]===96?"ok":"bad");
+  }
+  const slots=data.slots.ngram;
+  stats("slotStats",[["准确读取",slots.exact+" / 4"],["验证轮次",slots.verifications],["部分接受",slots.partial_rounds,"轮"]]);
+}
+const buttons=Array.from(document.querySelectorAll("nav button"));
+const views={voice, audio:qa,law:laws,verify:()=>{}};
+let current="voice";
+function show(next){
+  current=Object.hasOwn(views,next)?next:"voice";
+  for(const key of Object.keys(views)){
+    const active=key===current;
+    byId(key).hidden=!active;
+    byId("nav-"+key).setAttribute("aria-selected",String(active));
+    byId("nav-"+key).tabIndex=active?0:-1;
+  }
+  views[current]();
+}
+function choose(button){
+  const next=button.getAttribute("aria-controls");
+  if(history.replaceState)history.replaceState(null,"","#"+next);
+  show(next);
+}
+buttons.forEach((button,index)=>{
+  button.addEventListener("click",()=>choose(button));
+  button.addEventListener("keydown",event=>{
+    const route={ArrowLeft:(index+3)%4,ArrowRight:(index+1)%4,Home:0,End:3};
+    if(Object.hasOwn(route,event.key)){
+      event.preventDefault();
+      const next=buttons[route[event.key]];
+      next.focus();choose(next);
+    }
+  });
+});
+setup();show(location.hash.slice(1));
+let pending;
+window.addEventListener("resize",()=>{clearTimeout(pending);pending=setTimeout(()=>show(current),80)});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+window.addEventListener("beforeprint",()=>Object.values(views).forEach(fn=>fn()));
+</script>
+</body>
+</html>
