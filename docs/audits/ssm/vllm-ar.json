@@ -1,0 +1,88 @@
+{
+  "mode": "ar",
+  "expected": "PXYRaTcE",
+  "verdict": "MATCHES_CORRECT",
+  "traces": [
+    {
+      "prompt": "SPXVWWVS",
+      "path": "PXYRaTcE",
+      "counts": {
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "per_position": [
+          0,
+          0
+        ],
+        "partial_min": 0
+      },
+      "first_wrong": null
+    },
+    {
+      "prompt": "SPXYWWVS",
+      "path": "PXYRaTcE",
+      "counts": {
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "per_position": [
+          0,
+          0
+        ],
+        "partial_min": 0
+      },
+      "first_wrong": null
+    },
+    {
+      "prompt": "SPWWVS",
+      "path": "PXYRaTcE",
+      "counts": {
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "per_position": [
+          0,
+          0
+        ],
+        "partial_min": 0
+      },
+      "first_wrong": null
+    },
+    {
+      "prompt": "SPXVWSPXVWSPXVWSPXVWSPXVWSPXVWWVS",
+      "path": "PXYRaTcE",
+      "counts": {
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "per_position": [
+          0,
+          0
+        ],
+        "partial_min": 0
+      },
+      "first_wrong": null
+    }
+  ],
+  "ground_truth_type": "synthetic_program",
+  "weight_digest": {
+    "bytes": 3884744,
+    "sha256": "dae601da9799db196786f19ebbc5c4a18d06a027660cbb27140bac26baf87491"
+  },
+  "version": "0.36.0",
+  "torch": "2.14.0+cu130",
+  "hardware": "NVIDIA RTX A6000",
+  "settings": {
+    "max_model_len": 128,
+    "max_logprobs": 16,
+    "skip_tokenizer_init": true,
+    "language_model_only": true,
+    "enable_prefix_caching": false,
+    "max_num_seqs": 1,
+    "gpu_memory_utilization": 0.18,
+    "enforce_eager": true,
+    "dtype": "bfloat16",
+    "disable_log_stats": false,
+    "seed": 17
+  }
+}

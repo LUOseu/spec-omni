@@ -298,3 +298,68 @@ def test_integrated_residual_gates_are_bound_to_actual_first_disagreement(report
     fp32["runs"][0]["segmented"][1]["codes"][0][3] += 1
     with pytest.raises(ValueError):
         report.segmented(fp32)
+
+
+def test_each_observation_has_reference_type_and_matching_input_digest(report):
+    provenance = report.provenance()
+    assert set(provenance) == report.RAW
+    for filename, entry in provenance.items():
+        assert entry["ground_truth_type"] in {
+            "analytical_distribution",
+            "synthetic_program",
+            "model_reference",
+            "measured_response",
+            "dataset_labels",
+            "measured_inputs",
+            "structural_contract",
+            "metadata",
+        }
+        assert entry["sha256"] == report.digest(DATA / filename)
+        assert set(entry["artifacts"]) <= load("checkpoints.json").keys()
+    assert provenance["hf/17.json"]["ground_truth_type"] == "analytical_distribution"
+    assert provenance["fast-stream/streams.jsonl"]["artifacts"] == ["tts-06", "codec"]
+    assert provenance["segmented/bfloat16.json"]["ground_truth_type"] == "model_reference"
+    assert provenance["race-pilot/triage-r25-1.jsonl"]["ground_truth_type"] == "dataset_labels"
+    assert provenance["ssm/sglang-ngram.json"]["artifacts"] == ["slot-conditional"]
+    assert provenance["sglang/srt-ar-17.json"]["artifacts"] == ["lookup"]
+    assert provenance["llama.json"]["artifacts"] == ["gguf"]
+
+
+def test_pilot_report_retains_latency_and_recording_cluster_uncertainty(report):
+    for group in report.race_pilot():
+        for row in group["arms"]:
+            assert len(row["accuracy_ci95"]) == 2 and len(row["accuracy_delta_ci95"]) == 2
+            assert row["correct_per_s"] == pytest.approx(row["correct"] / row["wall_s"], rel=0.0001)
+            assert row["phases"]["first"]["requests"] == 2
+            assert row["phases"]["followup"]["requests"] == 5
+            assert row["categories"]["race-rebuilt"]["requests"] == 7
+
+
+def test_segmented_pair_also_matches_the_3090_teacher_forced_replay(report):
+    for dtype, blocked in [("float32", 0), ("bfloat16", 56)]:
+        result = report.segmented(load(f"segmented/3090-{dtype}.json"))
+        assert result["blocked"] == blocked and result["attempted"] == 56
+        assert result["serial_exact"] == 8 and result["exact"] == 56 - blocked
+    assert result["first"][0] == dict(prompt=0, frame=7, book=6, reference=192, candidate=1244)
+
+
+def test_vllm_036_recomputes_fine_and_folded_laws_and_partial_rounds(report):
+    result = report.vllm_current()
+    assert len(result) == 6 and all(item["samples"] == 4096 for item in result)
+    assert sum(r["proposed"] for r in result) == 12288
+    assert report.vllm_slots()["ngram"]["partial_min"] == 2
+    data = load("vllm-current/vllm-ngram-17.json")
+    for section, key in [
+        ("metrics", "vllm:spec_decode_num_drafts"),
+        ("projected", "counts"),
+        ("projected", "p_value"),
+        ("weight_digests", "target"),
+    ]:
+        broken = copy.deepcopy(data)
+        broken[section][key] = 0
+        with pytest.raises(ValueError):
+            report.checked_current(broken, "ngram", 17)
+    slot = load("ssm/vllm-ngram.json")
+    slot["traces"][1]["counts"]["partial_min"] = 1
+    with pytest.raises(ValueError):
+        report.checked_slots(slot, "ngram")

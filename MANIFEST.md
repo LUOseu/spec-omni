@@ -30,3 +30,11 @@
 | 2026-12-27 17:49 | /experiment-plan | refine-logs/EXPERIMENT_PLAN.md | implementation | latest copy |
 | 2026-12-27 17:49 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261227_174922.md | implementation | initial auditor verification tracker |
 | 2026-12-27 17:49 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |
+| 2026-12-27 21:17 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261227_211705.md | implementation | Auditor measurement checkpoint before expanded GPU sweeps |
+| 2026-12-27 21:17 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |
+| 2026-12-27 22:15 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT_20261227_221509.md | review | Independent checkpoint review of 4fac67b |
+| 2026-12-27 22:15 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT_20261227_221509.json | review | Independent checkpoint review of 4fac67b |
+| 2026-12-27 22:15 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT.md | review | Independent checkpoint review of 4fac67b |
+| 2026-12-27 22:15 | /experiment-audit | refine-logs/EXPERIMENT_AUDIT.json | review | Independent checkpoint review of 4fac67b |
+| 2026-12-27 22:26 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER_20261227_222641.md | implementation | vLLM 0.36 replay and partial accepts |
+| 2026-12-27 22:26 | /experiment-plan | refine-logs/EXPERIMENT_TRACKER.md | implementation | latest copy |

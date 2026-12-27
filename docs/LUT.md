@@ -145,3 +145,40 @@ The four probes run greedy BF16 decoding with raw IDs. Each per-request
 histogram counts rounds accepting 0, 1, … drafts. In a block with two
 proposal slots, the second bin confirms actual partial acceptance. Matching
 the expected continuation does not imply equality of every state tensor.
+
+## Eight-token control
+
+A four-entry vocabulary failed to initialize with the vLLM 0.36.0 GPU
+runner on an RTX A6000. The internal
+[sampler warmup](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/sampling_params.py#L1487-L1502)
+requested five log probabilities from four logits. With eight tokens the
+first warmup passed, but the
+[KV sizing pass](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/v1/worker/gpu/warmup.py#L602-L630)
+requested the model's default maximum of 20 prompt log probabilities.
+Both failed in `torch.topk` before generation. No sampled histogram is
+attributed to either attempt. The vLLM runner now sets `max_logprobs` to
+the fixture width. That option alone cannot change the first hard-coded five.
+
+```bash
+pulsespec lut export --vocab-size 8 --directory fixtures/lut8
+python scripts/bench_lut_vllm.py --root fixtures/lut8 --mode ngram --seed 17 --out runs/ngram.json
+```
+
+The expanded alphabet is ABCDEFGH. Each of the four original classes
+has two equiprobable IDs. The row at index `i` and column `j` uses the
+original logit at `(i % 4, j % 4)`. All eight outputs are reachable. The
+probability of an individual two-token path is one quarter of its
+projected ABCD probability. Within each 4,096-path histogram, the smallest
+expected raw count is above five. The top-level result tests all 64 counts.
+`projected` tests the 16 collapsed counts. Each test receives half of the
+arm's alpha. The two histograms come from the same observations. A bias
+between two copies can disappear under projection, so both checks must
+pass. The eight-token export does not serve the four-token HTTP probe.
+
+
+The [six vLLM 0.36.0 records](audits/vllm-current/) preserve both tests
+at seeds 17, 41 and 97. All 12 tests returned `NOT_REJECTED`. The two
+statistics within an arm are dependent. Across n-gram seeds the engine
+reported 2,843 accepted and 12,288 verified proposals. The separate
+[slot replay](audits/ssm/vllm-ngram.json) exercises two-proposal rounds
+using a 16-symbol vocabulary.

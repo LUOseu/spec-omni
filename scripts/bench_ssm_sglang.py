@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from pulsespec.audit_ssm import ALPHABET, CONTINUATION, LURES, ids
+from pulsespec.provenance import fingerprint
 
 
 def assess(rows, mode):
@@ -85,6 +86,8 @@ def main():
         )
         result = assess(rows, args.mode)
         result.update(
+            ground_truth_type="synthetic_program",
+            weight_digest=fingerprint(args.model / "model.safetensors"),
             version=sglang.__version__,
             hardware=torch.cuda.get_device_name(),
             torch=torch.__version__,

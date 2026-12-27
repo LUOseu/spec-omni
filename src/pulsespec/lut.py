@@ -17,22 +17,28 @@ ALPHABET = "ABCD"
 LOGITS = (0, -1, -1, -2)
 
 
-def matrix(draft=False):
+def matrix(draft=False, *, width=4):
+    if type(width) is not int or width not in (4, 8):
+        raise ValueError("use a four- or eight-token lookup")
     row = LOGITS[::-1] if draft else LOGITS
-    return [[row[(j - i) % 4] for j in range(4)] for i in range(4)]
+    return [[row[(j - i) % 4] for j in range(width)] for i in range(width)]
 
 
-def path_law():
-    table = matrix()
+def path_law(*, width=4):
+    table = matrix(width=width)
     z = math.fsum(math.exp(v) for v in table[0])
-    return [math.exp(table[0][i] + table[i][j]) / z**2 for i in range(4) for j in range(4)]
+    return [math.exp(table[0][i] + table[i][j]) / z**2 for i in range(width) for j in range(width)]
 
 
-def build(draft=False, *, narrow=False):
+def build(draft=False, *, narrow=False, width=4):
     import torch
     from transformers import LlamaConfig, LlamaForCausalLM
 
-    width = 3 if draft and narrow else 4
+    table = matrix(draft, width=width)
+    if narrow and width != 4:
+        raise ValueError("the narrow draft requires a four-token target")
+    if draft and narrow:
+        width = 3
     config = LlamaConfig(
         vocab_size=width,
         hidden_size=64,
@@ -55,7 +61,7 @@ def build(draft=False, *, narrow=False):
         # multiplies by sqrt(64), so dividing the table by eight recovers logits.
         model.model.embed_tokens.weight[:, :width].copy_(torch.eye(width))
         model.model.norm.weight.fill_(1)
-        expected = torch.tensor(matrix(draft), dtype=torch.float32)[:width, :width]
+        expected = torch.tensor(table, dtype=torch.float32)[:width, :width]
         model.lm_head.weight[:, :width].copy_(expected.T / 8)
         out = model(input_ids=torch.arange(width)[None]).logits[0]
         if not torch.equal(out, expected):
@@ -79,39 +85,69 @@ def tokenizer(alphabet, max_length):
     return tok
 
 
-def export(root, *, narrow=False):
+def export(root, *, narrow=False, width=4):
     root = Path(root)
     if root.exists() and (not root.is_dir() or any(root.iterdir())):
         raise ValueError("use an empty export directory")
-    draft_alphabet = ALPHABET[:3] if narrow else ALPHABET
+    target = matrix(width=width)
+    if narrow and width != 4:
+        raise ValueError("use a narrow draft only with a four-token target")
+    alphabet = "ABCDEFGH"[:width]
+    draft_alphabet = alphabet[:3] if narrow else alphabet
     for role in ["target", "draft"]:
         folder = root / role
-        tok = tokenizer(draft_alphabet if role == "draft" else ALPHABET, 64)
-        model = build(role == "draft", narrow=narrow)
+        tok = tokenizer(draft_alphabet if role == "draft" else alphabet, 64)
+        model = build(role == "draft", narrow=narrow, width=width)
         model.save_pretrained(folder, safe_serialization=True)
         tok.save_pretrained(folder)
-    width = len(draft_alphabet)
+    k = len(draft_alphabet)
     return dict(
         directory=str(root),
-        alphabet=ALPHABET,
+        alphabet=alphabet,
         draft_alphabet=draft_alphabet,
-        target=matrix(),
-        draft=[row[:width] for row in matrix(True)[:width]],
+        target=target,
+        draft=[row[:k] for row in matrix(True, width=width)[:k]],
     )
 
 
-def histogram(paths):
-    counts = [0] * 16
+def histogram(paths, *, width=4):
+    if type(width) is not int or width not in (4, 8):
+        raise ValueError("use a four- or eight-token lookup")
+    counts = [0] * (width * width)
     for path in paths:
-        if len(path) != 2 or any(type(i) is not int or not 0 <= i < 4 for i in path):
-            raise ValueError("expected two IDs per path from the four-token fixture")
-        counts[4 * path[0] + path[1]] += 1
+        if len(path) != 2 or any(type(i) is not int or not 0 <= i < width for i in path):
+            raise ValueError("expected two IDs per path from the selected fixture")
+        counts[width * path[0] + path[1]] += 1
     return counts
 
 
 def report(counts, alpha, **meta):
     probs = path_law()
-    return dict(**meta, counts=counts, target=probs, **goodness(probs, counts, alpha))
+    return dict(
+        ground_truth_type="analytical_distribution",
+        **meta,
+        counts=counts,
+        target=probs,
+        **goodness(probs, counts, alpha),
+    )
+
+
+def paired_report(counts, alpha, **meta):
+    """Test all 64 paths and their projection onto the original four-token alphabet."""
+    law = path_law(width=8)
+    test = goodness(law, counts, alpha / 2)
+    folded = [0] * 16
+    for k, n in enumerate(counts):
+        first, second = divmod(k, 8)
+        folded[4 * (first % 4) + second % 4] += n
+    return dict(
+        ground_truth_type="analytical_distribution",
+        **meta,
+        counts=counts,
+        target=law,
+        projected=report(folded, alpha / 2),
+        **test,
+    )
 
 
 def hf(samples, seed, alpha):

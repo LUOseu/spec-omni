@@ -26,11 +26,7 @@ jobs:
         with:
           args: '["audit-lut", "--input", "results/v02/lut-http.json"]'
       - run: pulsespec demo
-      - run: python scripts/check_registry.py
-      - run: python scripts/auditor_report.py
-      - run: python scripts/audit_dashboard.py
-      - run: python scripts/evidence.py --check
-      - run: python scripts/release.py --check
+      - run: python -S scripts/reproduce_audit.py
       - run: pulsespec rtf results/tts-06-wave-repeat.json
       - run: cd results && sha256sum --check SHA256SUMS
       - run: cd results/v02 && sha256sum --check SHA256SUMS

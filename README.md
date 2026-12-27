@@ -49,6 +49,10 @@ This counterexample returns 1. Exit 0 means the selected checks passed, 1 means 
 
 ## Evidence and integrations
 
+Run `python -S scripts/reproduce_audit.py` from the checkout to verify all
+reviewed records. See the [live profile](docs/REPRODUCTION.md) to collect
+new measurements in separate engine environments.
+
 - [Engine report](docs/AUDIT_REPORT.md) and [input records](docs/audits/) cover sampler counts, codebook drift, streaming replay and audio selection. The [regression library](registry/known-regressions/) separates measured defects from injected faults.
 - [Audio plugins](docs/SGLANG.md) shorten Qwen3-Omni inputs before KV allocation. Install the [SGLang](plugins/sglang/) or [vLLM-Omni](plugins/vllm-omni/) distribution separately. Compression can change answers.
 - [Qwen3-TTS graphs](docs/SPEECH.md) are an optional, single-stream reference. The archived [5.03× result](docs/V02_RESULTS.md) covers 24 matched warm sequential requests. It excludes first capture and concurrent serving.

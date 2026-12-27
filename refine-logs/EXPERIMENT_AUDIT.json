@@ -1,7 +1,49 @@
 {
-  "date":"2026-12-19","version":"0.2.0","auditor":"isolated same-family reviewer",
-  "cross_family":false,"overall_verdict":"pass","integrity_status":"pass","accelerator_replication":false,
-  "records":30,"prior_verdict":"warn",
-  "checks":{"provenance":"qualified software and analytic controls","normalization":"pass","record_existence":"pass","dead_code":"pass","scope":"limited to measured fixtures","eval_type":["synthetic_proxy","self_supervised_proxy","simulation_only"]},
-  "claims":[{"id":"speech","impact":"supported for observed pairs"},{"id":"LUT","impact":"non-rejection on tested laws only"},{"id":"Ora","impact":"no end-to-end serial parity or real-time control claim"}]
+  "date": "2026-12-27",
+  "auditor": "gpt-5.6-luna-xhigh",
+  "cross_family": true,
+  "reviewed_commit": "4fac67bbe2c520e29b8e71d4eddba652e642d1b0",
+  "tracker": "EXPERIMENT_TRACKER_20261227_211705.md",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "accelerator_replication": false,
+  "records": 172,
+  "checks": {
+    "gt_provenance": {
+      "status": "warn",
+      "details": "Analytical and model-derived references labeled in prose but some original captures lack a machine-readable type."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "Raw metrics retained. Different acceptance denominators kept separate."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "172 records, 5 measured and 2 synthetic regression pairs. Expanded QA and current vLLM work still in progress at review."
+    },
+    "dead_code": {
+      "status": "warn",
+      "details": "Several computed QA metrics omitted from the pilot summary. Expanded matrix not yet attached."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "The speech load study uses one sentence. Pilot QA uses only two recordings. Some weight hashes were absent."
+    },
+    "eval_type": [
+      "real_gt",
+      "synthetic_proxy",
+      "self_supervised_proxy",
+      "simulation_only"
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "impact": "supported for tested fixtures"
+    },
+    {
+      "id": "C2",
+      "impact": "needs qualifier for provider, precision and scope"
+    }
+  ]
 }

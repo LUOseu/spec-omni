@@ -268,12 +268,12 @@ function qa(){
     const compare=(x,y)=>x===y?String(x):x+" · "+y;
     cell("qaRows",[fields[i],compare(q.correct,r.correct)+" / "+q.requests,
       compare(q.changed,r.changed),compare(q.lost,r.lost),compare(q.recovered,r.recovered),
-      pct(q.kept/q.source,2),Math.max(q.device_peak_mib,r.device_peak_mib).toLocaleString("zh-CN")]);
+      pct(q.kept/q.source,2),[q,r].some(row=>row.device_peak_mib==null)?"采样缺口":Math.max(q.device_peak_mib,r.device_peak_mib).toLocaleString("zh-CN")]);
     series.push(levels.map(v=>(a["c"+v].ttft_ms[0]+b["c"+v].ttft_ms[0])/2));
   });
   set("qaTitle","首词延迟 · 两次 p50 的均值");
-  set("qaNote","完整质量测试单独使用 16 个客户端。两个数字按两次测量的顺序排列。压缩结果各与同一轮的完整音频比较，完整音频第二次与第一次比较。显存列取两次观测峰值的较大者。");
-  set("qaCaption","单位为毫秒。每个并发档位重放相同的独立录音子集，预热与测试录音分开。每次请求的输入与服务端返回均由客户端计时。");
+  set("qaNote","完整质量测试单独使用 16 个客户端。两个数字按两次测量的顺序排列。压缩结果各与同一轮的完整音频比较，完整音频第二次与第一次比较。显存列取两次观测峰值的较大者。任一轮采样间隔超过 2.5 秒时不显示峰值。");
+  set("qaCaption","单位为毫秒。每个并发档位重放相同的独立录音子集，预热与测试录音分开。图中保留客户端实测时间。部分批次的设备采样存在缺口，不能据此比较加速比。");
   legend("qaLegend",fields);graph("qaPlot","不同并发数下的首词延迟",series,levels.map(n=>"c"+n));
 }
 const lawNames={"residual":"拒绝后重采样","presence":"出现惩罚","repetition":"重复惩罚","min-tokens":"最短生成","stop":"遇 C 停止","grammar":"语法掩码","thinking":"强制边界","rng":"两次草稿判定"};

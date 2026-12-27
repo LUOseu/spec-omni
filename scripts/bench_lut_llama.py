@@ -14,6 +14,7 @@ from unittest.mock import patch
 from urllib.request import Request, urlopen
 
 from pulsespec.audit_lut import run
+from pulsespec.provenance import fingerprint
 
 COUNTERS = {
     "llamacpp:spec_decode_num_drafts_total": "drafts",
@@ -194,6 +195,10 @@ def main():
                 print(arm, seed, row["metrics"], row["verdict"], flush=True)
     report = dict(
         engine="llama.cpp",
+        ground_truth_type="analytical_distribution",
+        weight_digests={
+            role: fingerprint(args.root / (role + ".gguf")) for role in ("target", "draft")
+        },
         version=version.strip(),
         device=f"{platform.machine()} CPU",
         case="rng",

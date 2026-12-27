@@ -12,8 +12,8 @@ from pulsespec.audio_bench import compare_runs, read_run
 from pulsespec.audio_evidence import check_qa, totals
 from pulsespec.audit import compare_records, read_traces
 from pulsespec.audit_lut import decide
-from pulsespec.audit_ssm import CONTINUATION, LURES, fixture
-from pulsespec.lut import path_law
+from pulsespec.audit_ssm import CONTINUATION, LURES, fixture, vllm_delta
+from pulsespec.lut import paired_report, path_law
 from pulsespec.stream_metrics import summarize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,8 +43,11 @@ PROCESSORS = (
     *itertools.product(("uniform", "triage", "tetris"), (50, 25)),
 )
 RAW = {
+    "checkpoints.json",
     "segmented/float32.json",
     "segmented/bfloat16.json",
+    "segmented/3090-float32.json",
+    "segmented/3090-bfloat16.json",
     *(
         f"processor-{stage}/{method}-{ratio}.json"
         for stage in ("before", "after")
@@ -78,6 +81,9 @@ RAW = {
     "omni/full.jsonl",
     "omni/parity.json",
     "ssm/program.json",
+    "ssm/vllm-ar.json",
+    "ssm/vllm-ngram.json",
+    *(f"vllm-current/vllm-{mode}-{seed}.json" for mode in ("ar", "ngram") for seed in SEEDS),
     "ssm/hf.json",
     *(f"vllm/vllm-{mode}-{seed}.json" for mode in ("ar", "ngram") for seed in SEEDS),
     *(
@@ -113,9 +119,94 @@ def manifest():
     return "".join(f"{digest(DATA / name)}  {name}\n" for name in sorted(RAW))
 
 
+def reference(name):
+    """Classify the reference independently from the backend that executed a run."""
+    family = name.split("/")[0]
+    if name == "checkpoints.json" or name.endswith(
+        ("/plan.json", "/telemetry.json", "/startup.json", "/device.jsonl")
+    ):
+        return "metadata", []
+    if family in {"hf", "hf-contracts"}:
+        return "analytical_distribution", []
+    if family == "vllm-current":
+        return "analytical_distribution", ["lookup8"]
+    if family in {"vllm", "sglang"}:
+        return "analytical_distribution", ["lookup"]
+    if name == "llama.json":
+        return "analytical_distribution", ["gguf"]
+    if family == "ssm":
+        return "synthetic_program", [] if name in {"ssm/program.json", "ssm/hf.json"} else [
+            "slot-conditional"
+        ]
+    if name.startswith("rvq-") or family == "segmented":
+        return "model_reference", ["tts-06" if "3090" in name else "tts-17"]
+    if family in {"fast-codes", "fast-checked"}:
+        return "model_reference", ["tts-06"]
+    if family == "fast-stream":
+        return "measured_response", ["tts-06", "codec"]
+    if family in {"omni-pilot", "omni-speech"}:
+        return "measured_response", ["tts-17", "codec"]
+    if family == "vocoder":
+        return "measured_response", ["codec"]
+    if family in {"race-pilot", "omni", "race-matrix", "mmau-matrix"} or name == "qa-tetris.json":
+        return "dataset_labels", ["omni-thinker"]
+    if name == "mmau-inputs.json":
+        return "measured_inputs", []
+    if name == "plugin-cache.json":
+        return "structural_contract", ["omni-thinker"]
+    if family in {"processor-before", "processor-after", "packing"}:
+        return "structural_contract", []
+    raise ValueError(f"unknown reference provenance for {name}")
+
+
+def provenance():
+    weights = load("checkpoints.json")
+    for group in weights.values():
+        require(
+            all(
+                item["bytes"] > 0 and len(bytes.fromhex(item["sha256"])) == 32
+                for item in group.values()
+            ),
+            "invalid checkpoint digest",
+        )
+    result = {}
+    for filename in sorted(RAW):
+        source, artifacts = reference(filename)
+        require(set(artifacts) <= weights.keys(), "missing checkpoint inventory")
+        observed = "verified_separately" if artifacts else "not_applicable"
+        if source == "model_reference" and not filename.startswith("fast-"):
+            recorded = load(filename)["weights"]
+            require(
+                recorded == weights[artifacts[0]]["model.safetensors"]["sha256"],
+                "model digest differs from the recorded RVQ reference",
+            )
+            observed = "captured_in_run"
+        if filename.startswith(("ssm/vllm-", "vllm-current/")):
+            run = load(filename)
+            recorded = (
+                run["weight_digest"]
+                if filename.startswith("ssm/")
+                else run["weight_digests"]["target"]
+            )
+            key = "model.safetensors" if filename.startswith("ssm/") else "target/model.safetensors"
+            require(recorded == weights[artifacts[0]][key], "unexpected vLLM fixture digest")
+            observed = "captured_in_run"
+        result[filename] = dict(
+            sha256=digest(DATA / filename),
+            ground_truth_type=source,
+            artifacts=artifacts,
+            weight_evidence=observed,
+        )
+    return result
+
+
 def verify():
     actual = {p.relative_to(DATA).as_posix() for p in DATA.rglob("*") if p.is_file()}
-    require(actual == RAW | {"summary.json", "SHA256SUMS"}, "unexpected or missing audit files")
+    require(
+        actual == RAW | {"summary.json", "SHA256SUMS", "provenance.json"},
+        "unexpected or missing audit files",
+    )
+    require(load("provenance.json") == provenance(), "stale reference provenance")
     require((DATA / "SHA256SUMS").read_text() == manifest(), "audit input checksum changed")
 
 
@@ -293,7 +384,10 @@ def residual(data):
 
 def segmented(data):
     """Cross-check full greedy generation against the independent frame replay."""
-    original = load("rvq-gpu.json" if data["dtype"] == "bfloat16" else "rvq-a6000-float32.json")
+    if data["device"] == "NVIDIA GeForce RTX 3090":
+        original = load(f"rvq-3090-{data['dtype']}.json")
+    else:
+        original = load("rvq-gpu.json" if data["dtype"] == "bfloat16" else "rvq-a6000-float32.json")
     frame_replay = dict(
         data, runs=[{k: v for k, v in run.items() if k != "segmented"} for run in data["runs"]]
     )
@@ -553,6 +647,23 @@ def race_pilot():
                     lost=pairing["qa_regressions"],
                     recovered=pairing["qa_recoveries"],
                     ttft_ms=[round(run["ttft"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
+                    e2e_ms=[round(run["latency"][k + "_ms"], 2) for k in ("p50", "p95", "p99")],
+                    accuracy_ci95=run["accuracy_ci95"],
+                    accuracy_delta_ci95=pairing["accuracy_delta_ci95"],
+                    requests_per_s=round(run["requests_per_s"], 7),
+                    correct_per_s=round(run["correct_per_s"], 7),
+                    phases={
+                        k: dict(
+                            requests=v["requests"],
+                            accuracy=v["accuracy"],
+                            ttft_ms=[round(v["ttft"][q + "_ms"], 2) for q in ("p50", "p95", "p99")],
+                        )
+                        for k, v in run["by_phase"].items()
+                    },
+                    categories={
+                        k: dict(requests=v["requests"], accuracy=v["accuracy"])
+                        for k, v in run["by_category"].items()
+                    },
                     wall_s=round(run["wall_s"], 3),
                     source=run["usage"]["source_tokens"],
                     kept=run["usage"]["kept_tokens"],
@@ -804,6 +915,127 @@ def vllm():
     return results
 
 
+def current_runtime(run):
+    require(
+        run["version"] == "0.36.0"
+        and run["torch"] == "2.14.0+cu130"
+        and run["hardware"] == "NVIDIA RTX A6000",
+        "wrong vLLM runtime",
+    )
+
+
+def checked_current(run, arm, seed):
+    current_runtime(run)
+    require(
+        run["engine"] == "vllm"
+        and run["mode"] == arm
+        and run["seed"] == seed
+        and run["max_model_len"] == run["max_num_seqs"] == 64
+        and run["max_logprobs"] == run["vocab_size"] == 8
+        and run["draft_sample_method"] == "default"
+        and run["weight_digests"]
+        == {"target": load("checkpoints.json")["lookup8"]["target/model.safetensors"]},
+        "unexpected eight-token configuration",
+    )
+    expected = paired_report(run["counts"], 0.0005)
+    for record, test in ((run, expected), (run["projected"], expected["projected"])):
+        require(
+            test["samples"] == 4096
+            and all(
+                math.isclose(a, b) for a, b in zip(test["target"], record["target"], strict=True)
+            )
+            and concordant(
+                {k: v for k, v in test.items() if k not in ("target", "projected")}, record
+            ),
+            "incorrect fine or projected result",
+        )
+    metrics = run["metrics"]
+    accepted = metrics.get("vllm:spec_decode_num_accepted_tokens", 0)
+    proposed = 4096 if arm == "ngram" else 0
+    require(
+        type(accepted) is int
+        and 0 <= accepted <= proposed
+        and (
+            not metrics
+            if arm == "ar"
+            else all(
+                metrics.get("vllm:spec_decode_num_" + k) == proposed
+                for k in ("drafts", "draft_tokens", "verified_tokens", "verified_tokens_per_pos")
+            )
+        ),
+        "incorrect vLLM verification counts",
+    )
+    return dict(
+        arm=arm,
+        seed=seed,
+        samples=expected["samples"],
+        proposed=proposed,
+        accepted=accepted,
+        **{
+            label: {k: test[k] for k in ("verdict", "p_value", "tv", "df", "alpha")}
+            for label, test in (("fine", expected), ("projected", expected["projected"]))
+        },
+    )
+
+
+def vllm_current():
+    return [
+        checked_current(load(f"vllm-current/vllm-{mode}-{seed}.json"), mode, seed)
+        for mode, seed in itertools.product(("ar", "ngram"), SEEDS)
+    ]
+
+
+def checked_slots(run, mode):
+    current_runtime(run)
+    cfg = run["settings"]
+    require(
+        run["mode"] == mode
+        and run["expected"] == CONTINUATION
+        and run["ground_truth_type"] == "synthetic_program"
+        and run["weight_digest"]
+        == load("checkpoints.json")["slot-conditional"]["model.safetensors"]
+        and cfg["enable_prefix_caching"] is False
+        and cfg["language_model_only"] is True
+        and cfg["max_logprobs"] == 16
+        and cfg["max_num_seqs"] == 1
+        and cfg["enforce_eager"] is True
+        and cfg["dtype"] == "bfloat16"
+        and cfg["seed"] == 17
+        and cfg.get("speculative_config")
+        == (
+            None
+            if mode == "ar"
+            else dict(
+                method="ngram", num_speculative_tokens=2, prompt_lookup_min=1, prompt_lookup_max=4
+            )
+        ),
+        "unexpected vLLM slot configuration",
+    )
+    origin = dict(rounds=0, proposed=0, accepted=0, per_position=[0, 0])
+    totals = dict(rounds=0, proposed=0, accepted=0, partial_min=0)
+    for prompt, row in zip(LURES, run["traces"], strict=True):
+        counts = row["counts"]
+        require(
+            row["prompt"] == prompt
+            and row["path"] == CONTINUATION
+            and row["first_wrong"] is None
+            and counts == vllm_delta(origin, counts),
+            "invalid slot trace or proposal lengths",
+        )
+        for field in totals:
+            totals[field] += counts[field]
+    require(
+        run["verdict"] == "MATCHES_CORRECT"
+        and (totals["rounds"] == 0 if mode == "ar" else totals["partial_min"] > 0),
+        "insufficient partial acceptance coverage",
+    )
+    return dict(exact=len(LURES), **totals)
+
+
+def vllm_slots():
+    return {mode: checked_slots(load(f"ssm/vllm-{mode}.json"), mode) for mode in ("ar", "ngram")}
+
+
 def packing():
     expected = {
         "a": [2],
@@ -915,6 +1147,8 @@ def build():
     )
     summary = dict(
         vllm=vllm(),
+        vllm_current=vllm_current(),
+        vllm_slots=vllm_slots(),
         sglang=sglang(),
         admission=admission(),
         race_pilot=race_pilot(),
@@ -932,13 +1166,18 @@ def build():
         llama=llama(load("llama.json")),
         rvq={name: residual(load(name + ".json")) for name in RVQ},
         segmented={
-            dtype: segmented(load(f"segmented/{dtype}.json")) for dtype in ("float32", "bfloat16")
+            variant: segmented(load(f"segmented/{variant}.json"))
+            for variant in ("float32", "bfloat16", "3090-float32", "3090-bfloat16")
         },
         qa=measured,
     )
 
     # libm implementations differ in the last few bits of the chi-square tail.
     # Round only the rendered p-values, after validating full-precision decisions.
+    for record in summary["vllm_current"]:
+        for key in ("fine", "projected"):
+            for field in ("p_value", "tv"):
+                record[key][field] = float(format(record[key][field], ".11g"))
     for family in ("vllm", "sglang", "hf", "hf_contracts", "llama"):
         for record in summary[family]:
             record["p_value"] = float(format(record["p_value"], ".11g"))
@@ -954,6 +1193,9 @@ if __name__ == "__main__":
     summary = build()
     if args.write:
         (DATA / "SHA256SUMS").write_text(manifest())
+        (DATA / "provenance.json").write_text(
+            json.dumps(provenance(), indent=2, allow_nan=False) + "\n"
+        )
         (DATA / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
     verify()
     require(load("summary.json") == summary, "audit summary is stale")

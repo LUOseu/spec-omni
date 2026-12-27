@@ -4,7 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from pulsespec.lut import histogram, report
+from pulsespec.lut import histogram, paired_report, report
+from pulsespec.provenance import fingerprint
 
 
 def main():
@@ -17,6 +18,11 @@ def main():
     parser.add_argument("--max-model-len", type=int, default=64)
     parser.add_argument("--seed", type=int, default=17)
     args = parser.parse_args()
+    if args.samples < 1 or args.out.exists():
+        parser.error("use positive samples and a new output file")
+    width = json.loads((args.root / "target/config.json").read_text())["vocab_size"]
+    if width not in (4, 8):
+        parser.error("expected a four- or eight-token lookup export")
     import torch
     import vllm
 
@@ -35,6 +41,8 @@ def main():
         model=str(args.root / "target"),
         speculative_config=spec,
         max_model_len=args.max_model_len,
+        # MRV2 sizes prompt-logprob workspaces at this cap during startup.
+        max_logprobs=width,
         enable_prefix_caching=False,
         max_num_seqs=64,
         gpu_memory_utilization=0.18,
@@ -49,7 +57,7 @@ def main():
         temperature=1.0, top_p=1.0, top_k=-1, max_tokens=2, ignore_eos=True, detokenize=False
     )
     results = llm.generate(prompts, params, use_tqdm=False)
-    counts = histogram(list(x.outputs[0].token_ids) for x in results)
+    counts = histogram((list(x.outputs[0].token_ids) for x in results), width=width)
     if sum(counts) != args.samples:
         raise RuntimeError("incomplete generation")
     metrics = {
@@ -57,10 +65,17 @@ def main():
         for m in llm.get_metrics()
         if "spec_decode" in m.name and hasattr(m, "value")
     }
-    payload = report(
+    evaluate = paired_report if width == 8 else report
+    payload = evaluate(
         counts,
         0.0005,
         engine="vllm",
+        vocab_size=width,
+        max_logprobs=width,
+        weight_digests={
+            role: fingerprint(args.root / role / "model.safetensors")
+            for role in (("target", "draft") if args.mode == "draft_model" else ("target",))
+        },
         version=vllm.__version__,
         hardware=torch.cuda.get_device_name(),
         torch=torch.__version__,
@@ -71,11 +86,15 @@ def main():
         seed=args.seed,
         metrics=metrics,
     )
-    args.out.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
+    with args.out.open("x", encoding="utf-8") as file:
+        file.write(json.dumps(payload, indent=2, allow_nan=False) + "\n")
     print(payload)
     if args.mode != "ar" and not any("num_draft" in k and v > 0 for k, v in metrics.items()):
         raise RuntimeError("no draft metrics, cannot attest speculation")
-    if payload["verdict"] != "NOT_REJECTED":
+    if (
+        payload["verdict"] != "NOT_REJECTED"
+        or payload.get("projected", payload)["verdict"] != "NOT_REJECTED"
+    ):
         raise SystemExit(1)
 
 

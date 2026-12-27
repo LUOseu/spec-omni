@@ -1,0 +1,12 @@
+{
+  "hf": {"python": ".venv-hf/bin/python"},
+  "llama": {"python": ".venv-gguf/bin/python", "server": "engines/llama-server"},
+  "vllm": {"python": ".venv-vllm/bin/python", "gpu": 0, "lut": "fixtures/lut8"},
+  "vllm_slots": {"python": ".venv-vllm/bin/python", "gpu": 0, "slots": "fixtures/slots"},
+  "sglang": {"python": ".venv-sglang/bin/python", "gpu": 0, "lut": "fixtures/lut", "slots": "fixtures/slots"},
+  "faster": {"python": ".venv-faster/bin/python", "gpu": 0, "model": "weights/tts-06"},
+  "top_p": {"python": ".venv-faster/bin/python", "checkout": "engines/faster-qwen3-tts"},
+  "rvq": {"python": ".venv-qwen-tts/bin/python", "gpu": 0, "model": "weights/tts-17"},
+  "sglang_omni": {"python": ".venv-sgl-omni/bin/python", "gpu": 0, "model": "weights/tts-17", "candidate": "fixtures/omni-candidate"},
+  "vllm_omni": {"python": ".venv-vllm-omni/bin/python", "model": "weights/omni-30b", "manifest": "data/prime.jsonl", "prior": "fixtures/qwen3_omni_30b.npy"}
+}

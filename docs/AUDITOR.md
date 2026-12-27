@@ -9,6 +9,10 @@ on Python 3.10+ without third-party packages. In an isolated environment use
 export or `'.[ws]'` for the WebSocket client. Keep Qwen3-TTS 0.1.1 and the
 Transformers 5.11.0 probes in separate environments.
 
+For one-command offline verification and fresh multi-engine runs, see the
+[reproduction guide](REPRODUCTION.md). The [provenance index](audits/provenance.json)
+distinguishes analytical targets, model-derived controls, and dataset labels.
+
 ## Paired traces
 
 ```bash

@@ -178,31 +178,43 @@ def measurement(rows, baseline, samples, *, level, method, ratio):
     )
 
 
-def device_log(samples, cohorts):
-    """Separate observed launch and request intervals and reject shared or gapped traces."""
+def device_log(samples, cohorts, *, allow_gaps=False):
+    """Keep incomplete sampling explicit. Never accept observed sharing or a missing phase."""
     previous = largest = 0
+    last_phase = "startup"
+    gaps = defaultdict(list)
     phases = defaultdict(list)
     allowed = {"startup", "reset", "validation", *cohorts}
     for s in samples:
         if (
             s["phase"] not in allowed
             or s["foreign"] != 0
+            or type(s["ms"]) is not int
             or s["ms"] < previous
             or not 0 <= s["util_pct"] <= 100
             or s["workers"] < 0
             or s["used_mib"] < 0
         ):
             raise ValueError("device changed, shared use or invalid telemetry")
-        largest = max(largest, s["ms"] - previous)
-        previous = s["ms"]
+        interval = s["ms"] - previous
+        if interval > 2500:
+            for label in dict.fromkeys((last_phase, s["phase"])):
+                gaps[label].append(interval)
+        largest = max(largest, interval)
+        previous, last_phase = s["ms"], s["phase"]
         phases[s["phase"]].append(s)
-    if largest > 2500 or any(not phases[phase] for phase in ["startup", *cohorts]):
+    if (gaps and not allow_gaps) or any(not phases[phase] for phase in ["startup", *cohorts]):
         raise ValueError("missing device samples during a required phase")
-    return phases, dict(
+    stats = dict(
         samples=len(samples),
         max_interval_ms=largest,
-        startup_peak_mib=max(s["used_mib"] for s in phases["startup"]),
+        startup_peak_mib=None
+        if "startup" in gaps
+        else max(s["used_mib"] for s in phases["startup"]),
     )
+    if gaps:
+        stats["gaps_ms"] = dict(gaps)
+    return phases, stats
 
 
 def verify_curve(curve, quality, *, expected_count):
@@ -231,7 +243,7 @@ def read_launch(folder, name):
     return data
 
 
-def assess(folder):
+def assess(folder, *, allow_gaps=False):
     """Regenerate the per-arm results and paired comparisons for a published QA matrix."""
     from .audio_bench import validate_rows
 
@@ -279,7 +291,7 @@ def assess(folder):
         name, method = entry["name"], entry["method"]
         data = controls[name] if name in controls else read_launch(folder, name)
         cohorts = data["cohorts"]
-        phases, stats = device_log(data["device"], cohorts)
+        phases, stats = device_log(data["device"], cohorts, allow_gaps=allow_gaps)
         measured = dict(ready_s=round(data["ready_s"], 3), telemetry=stats, cohorts={})
         for key, rows in cohorts.items():
             if not rows or rows[0]["run_id"] in seen:
@@ -308,7 +320,12 @@ def assess(folder):
             row = measurement(
                 rows, baseline, phases[key], level=level, method=method, ratio=entry["ratio"]
             )
-            measured["cohorts"][key] = dict(baseline=control, **row)
+            partial = key in stats.get("gaps_ms", {})
+            if partial:
+                row["device_peak_mib"] = None
+            measured["cohorts"][key] = dict(
+                baseline=control, timing_status="client_only" if partial else "sampled", **row
+            )
         records[name] = measured
     return dict(
         recordings=len(audio),

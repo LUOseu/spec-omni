@@ -1,6 +1,6 @@
 # PulseSpec engine audit · December 2026
 
-[中文摘要](#中文摘要) · [离线交互报告](auditor.html) · [Raw records](audits/) · [Computed summary](audits/summary.json) · [Repeat the probes](#reproduction)
+[中文摘要](#中文摘要) · [离线交互报告](auditor.html) · [Raw records](audits/) · [Computed summary](audits/summary.json) · [Provenance](audits/provenance.json) · [Repeat the probes](#reproduction)
 
 **Two different sampling errors can look like voice drift.** In
 faster-qwen3-tts the nucleus filter could discard a required token, and a
@@ -213,8 +213,24 @@ replications. SGLang computes proposal slots from verification count and
 the configured draft width. Acceptance rates across engines use different
 denominators.
 
-This is a versioned test, not a leaderboard. The vLLM 0.11.0 environment
-was available for a fresh GPU replay. The older [0.22.1 draft-model
+We also ran [vLLM 0.36.0 on an A6000](audits/vllm-current/) with
+PyTorch 2.14.0+cu130 and Transformers 5.19.0. Two earlier attempts failed
+during warmup before generation. The [eight-token fixture](LUT.md#eight-token-control)
+splits each original symbol into two equiprobable IDs. We test the 64
+two-token paths and their 16-bin projection at α = 0.00025 each.
+The projection uses the same draws. These six histograms account for
+24,576 additional paths.
+
+| Mode | Seed | Verified proposals | Accepted | p, 64 paths | p, 16 bins |
+|---|---:|---:|---:|---:|---:|
+| AR | 17 | 0 | 0 | 0.871 | 0.734 |
+| AR | 41 | 0 | 0 | 0.807 | 0.938 |
+| AR | 97 | 0 | 0 | 0.895 | 0.191 |
+| n-gram | 17 | 4,096 | 961 | 0.805 | 0.732 |
+| n-gram | 41 | 4,096 | 974 | 0.742 | 0.906 |
+| n-gram | 97 | 4,096 | 908 | 0.976 | 0.669 |
+
+The vLLM 0.11.0 environment was available for a separate GPU replay. The older [0.22.1 draft-model
 records](LUT.md#second-model-proposals-in-vllm-0221) remain separate.
 The Transformers seed-17 histogram repeats an archived fixture and is counted
 once. A non-rejection cannot rule out bugs on other workloads.
@@ -260,6 +276,17 @@ one round accepting one of two proposal slots and five accepting none for
 each prompt. The observable category sequence survived these partial
 commits. This leaves other state layouts and longer histories untested.
 
+On vLLM 0.36.0 the [AR](audits/ssm/vllm-ar.json) and
+[n-gram](audits/ssm/vllm-ngram.json) paths also returned the expected
+eight symbols for all four prompts. The n-gram run proposed 48 tokens in
+24 rounds and accepted four. Two rounds accepted only the first proposal.
+The [runner](../scripts/bench_ssm_vllm.py) subtracts the maximum possible
+number of short rounds from the count of first-only acceptances.
+Here every round proposed two. Both runs used eager BF16 with prefix
+caching disabled and one active sequence. This test observes the output
+of a real Qwen3.5 architecture with constructed weights. It cannot certify
+an arbitrary recurrent model or a different serving configuration.
+
 ## Can later RVQ heads draft without training?
 
 We reused the current hidden state to predict several residual depths, verified
@@ -287,19 +314,22 @@ used different proposals, workloads and hardware.
 
 ### Can a mismatch reach the next frame?
 
-On the A6000 with 1.7B CustomVoice, we repeated the eight capped prompts
+On the A6000 with 1.7B CustomVoice and the 3090 with 0.6B CustomVoice, we repeated the eight capped prompts
 with the segmented outer decoder, generating each utterance independently.
 The control ran every residual step serially inside a graph. Every other
 run checked the proposed codes against a full serial decode before returning
 each frame. The first uncommitted disagreement aborted that utterance.
 
-| Precision | Exact serial controls | Exact checked runs | Blocked before returning a wrong ID |
+| Device and precision | Exact serial controls | Exact checked runs | Blocked before returning a wrong ID |
 |---|---:|---:|---:|
-| [FP32](audits/segmented/float32.json) | 8/8 | 56/56 | 0/56 |
-| [BF16](audits/segmented/bfloat16.json) | 8/8 | 0/56 | 56/56 |
+| [A6000 FP32](audits/segmented/float32.json) | 8/8 | 56/56 | 0/56 |
+| [A6000 BF16](audits/segmented/bfloat16.json) | 8/8 | 0/56 | 56/56 |
+| [3090 FP32](audits/segmented/3090-float32.json) | 8/8 | 56/56 | 0/56 |
+| [3090 BF16](audits/segmented/3090-bfloat16.json) | 8/8 | 0/56 | 56/56 |
 
 For each BF16 prompt the first mismatch was the same at all seven widths.
-On prompt 0 it was frame 3, book 12, ID 659 versus 1343. The independent
+On prompt 0 it was frame 3, book 12, ID 659 versus 1343 on the A6000,
+and frame 7, book 6, ID 192 versus 1244 on the 3090. The independent
 frame replay reproduced every blocked position and pair of IDs. The
 [replay validator](../scripts/auditor_report.py) checks those correspondences
 and verifies that no blocked run supplied a continuation. Testing seven
@@ -309,8 +339,8 @@ Two preliminary BF16 launches stopped during CUDA graph capture. The first
 warning pointed to [destruction of an executable graph](https://github.com/pytorch/pytorch/blob/v2.10.0/aten/src/ATen/cuda/CUDAGraph.cpp#L296).
 The final projection callback retained its owner, so cyclic garbage collection
 could destroy an old graph during the next capture. After retaining just the
-normalization layer, the BF16 sweep completed. The FP32 run preceded the
-lifetime correction. Another job joined the device during the BF16 run.
+normalization layer, the BF16 sweep completed. The A6000 FP32 run preceded the
+lifetime correction. Another job joined the A6000 during the BF16 run.
 This comparison measures IDs only. The [runner](SPEECH.md) uses
 `--segmented-check` for these extra controls.
 
@@ -426,14 +456,10 @@ and [per-launch statistics](audits/summary.json).
 
 ## Reproduction
 
-Run the offline checks on the reviewed release records.
+Run all offline checks on the reviewed records with Python 3.10 or later.
 
 ```bash
-python scripts/check_registry.py
-python scripts/auditor_report.py
-python scripts/audit_dashboard.py
-python scripts/evidence.py --check
-python scripts/release.py --check
+python -S scripts/reproduce_audit.py
 ```
 
 Open [the Chinese dashboard](auditor.html) locally to replay the recorded
@@ -441,6 +467,15 @@ packet arrivals at other initial delays, compare audio policies and inspect
 all 48 processor histograms. It requires JavaScript and no network access.
 The HTML embeds the measurement summary digest. Regenerate it with
 `python scripts/audit_dashboard.py --write` after reviewing new records.
+
+The [live collection guide](REPRODUCTION.md) describes the optional engine
+profile. The [provenance index](audits/provenance.json) maps every recorded
+input to its reference type and digest. [Checkpoint hashes](audits/checkpoints.json)
+include both measurements bundled in raw files and later checks on the
+staged files. The latter cannot prove what was resident at an earlier time.
+The [pilot summary](audits/summary.json) retains first-question and follow-up
+metrics, throughput, and paired bootstrap intervals over two recordings.
+Two clusters are too few to support population estimates.
 
 [Sampler commands](LUT.md) · [Slot-table export and speech traces](AUDITOR.md) · [Speech runners](SPEECH.md) · [SGLang setup](SGLANG.md) · [Collection plan](../refine-logs/EXPERIMENT_PLAN_20261227_174922.md)
 

@@ -37,6 +37,7 @@ def main(argv=None):
     lut = subs.add_parser("lut", help="known-law Llama sampler canary")
     lut.add_argument("backend", choices=["export", "gguf", "hf", "http"])
     lut.add_argument("--directory", type=Path)
+    lut.add_argument("--vocab-size", type=int, choices=(4, 8), help="HF export width, default 4")
     lut.add_argument(
         "--narrow-draft", action="store_true", help="export an ABC draft with the ABCD target"
     )
@@ -75,8 +76,8 @@ def main(argv=None):
 
             if args.samples < 1 or not 0 < args.alpha < 1:
                 raise ValueError("need samples>0 and 0<alpha<1")
-            if args.narrow_draft and args.backend != "export":
-                raise ValueError("--narrow-draft requires lut export")
+            if (args.narrow_draft or args.vocab_size) and args.backend != "export":
+                raise ValueError("--narrow-draft and --vocab-size require lut export")
             if args.backend in ("export", "gguf"):
                 if not args.directory:
                     raise ValueError("--directory required")
@@ -85,7 +86,9 @@ def main(argv=None):
 
                     report = gguf_lut.export(args.directory)
                 else:
-                    report = lut.export(args.directory, narrow=args.narrow_draft)
+                    report = lut.export(
+                        args.directory, narrow=args.narrow_draft, width=args.vocab_size or 4
+                    )
                 ok = True
             elif args.backend == "hf":
                 import torch

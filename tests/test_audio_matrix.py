@@ -399,3 +399,25 @@ def test_matrix_loader_uses_first_control_for_noise_and_never_relaxes_id_pairing
             audio_matrix.read_launch(tmp_path, label)
     path.write_bytes(gzip.compress(json.dumps(launch).encode()))
     assert audio_matrix.read_launch(tmp_path, label) == launch
+
+
+def test_partial_telemetry_marks_both_edges_without_accepting_missing_or_shared_phases():
+    def event(ms, phase):
+        return dict(ms=ms, phase=phase, used_mib=35000, util_pct=60, workers=1, foreign=0)
+
+    rows = [event(500, "startup"), event(3700, "c1"), event(7200, "c1"), event(7700, "c2")]
+    cohorts = ["c1", "c2"]
+    with pytest.raises(ValueError):
+        audio_matrix.device_log(rows, cohorts)
+    _, summary = audio_matrix.device_log(rows, cohorts, allow_gaps=True)
+    assert summary["max_interval_ms"] == 3500
+    assert summary["startup_peak_mib"] is None
+    assert summary["gaps_ms"] == {"startup": [3200], "c1": [3200, 3500]}
+    for bad in (
+        rows[:-1],
+        [*rows, dict(rows[-1], foreign=1)],
+        rows[::-1],
+        [*rows, event(8000, "typo")],
+    ):
+        with pytest.raises(ValueError):
+            audio_matrix.device_log(bad, cohorts, allow_gaps=True)

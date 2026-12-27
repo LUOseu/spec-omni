@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from pulsespec.lut import histogram, report
+from pulsespec.provenance import fingerprint
 
 
 def summarize(rows, mode, samples, seed):
@@ -76,6 +77,7 @@ def main():
         )
         record = summarize(rows, args.mode, args.samples, args.seed)
         record.update(
+            weight_digests={"target": fingerprint(args.root / "target/model.safetensors")},
             version=sglang.__version__,
             hardware=torch.cuda.get_device_name(),
             torch=torch.__version__,

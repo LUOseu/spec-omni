@@ -156,6 +156,7 @@ def decide(case, counts, alpha):
     }[test["verdict"]]
     return dict(
         contract=CONTRACTS[case],
+        ground_truth_type="analytical_distribution",
         verdict=verdict,
         settings=settings(case),
         paths=paths,

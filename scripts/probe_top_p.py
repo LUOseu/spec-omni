@@ -7,18 +7,26 @@ from pathlib import Path
 from unittest.mock import patch
 
 
+def source_commit(path):
+    """An ignored site-packages directory must never inherit the enclosing repo's HEAD."""
+    path = Path(path).resolve()
+
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(path.parent), *args], text=True).strip()
+
+    if git("ls-files", "--", path.name) != path.name or git(
+        "status", "--porcelain", "--", path.name
+    ):
+        raise ValueError("use a tracked, clean sampling.py")
+    return git("rev-parse", "HEAD")
+
+
 def measure():
     import torch
     import transformers
     from faster_qwen3_tts import sampling
 
-    def git(*args):
-        return subprocess.check_output(
-            ["git", "-C", str(Path(sampling.__file__).parent), *args], text=True
-        ).strip()
-
-    if git("status", "--porcelain", "--", "sampling.py"):
-        raise ValueError("use a clean sampling.py")
+    commit = source_commit(sampling.__file__)
     seed = 17
     torch.manual_seed(seed)
     probabilities = [0.6, 0.3, 0.1]
@@ -32,7 +40,7 @@ def measure():
         raise ValueError("expected one categorical draw per repeated row")
     return dict(
         engine="faster-qwen3-tts",
-        commit=git("rev-parse", "HEAD"),
+        commit=commit,
         torch=torch.__version__,
         transformers=transformers.__version__,
         device="CPU",

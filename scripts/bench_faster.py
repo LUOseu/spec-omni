@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from pulsespec import audit_tts
 from pulsespec.audit import compare
+from pulsespec.provenance import fingerprint
 
 
 @contextmanager
@@ -213,6 +214,12 @@ def main():
             )
             report = audit_tts.run(options)
     meta["peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
+    meta["ground_truth_type"] = "model_reference" if args.mode == "codes" else "measured_response"
+    meta["weight_digests"] = {
+        name: fingerprint(args.model / name)
+        for name in ("model.safetensors", "speech_tokenizer/model.safetensors")
+        if (args.model / name).is_file()
+    }
     with (args.out / "result.json").open("x") as f:
         json.dump(dict(meta=meta, report=report), f, indent=2, allow_nan=False)
         f.write("\n")

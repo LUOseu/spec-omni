@@ -148,6 +148,7 @@ def _live(args):
 
 def _result(checks, differences, **meta):
     return dict(
+        ground_truth_type="synthetic_program",
         verdict="DEFECT_CONFIRMED" if differences else "MATCHES_CORRECT",
         checks=checks,
         matched=checks - len(differences),
@@ -217,3 +218,31 @@ def run(args):
                 )
                 break
     return _result(len(steps), differences, source=source, **meta)
+
+
+def vllm_delta(before, after):
+    """Conservative lower bound for rounds accepting exactly one of two proposed tokens."""
+    rounds, proposed, accepted = (
+        after[key] - before[key] for key in ("rounds", "proposed", "accepted")
+    )
+    first, second = (
+        end - start
+        for start, end in zip(before["per_position"], after["per_position"], strict=True)
+    )
+    if (
+        any(type(n) is not int for n in (rounds, proposed, accepted, first, second))
+        or not 0 <= second <= first <= rounds <= proposed <= 2 * rounds
+        or second > proposed - rounds
+        or first + second != accepted
+    ):
+        raise ValueError("inconsistent vLLM proposal counters")
+    # At most 2*rounds-proposed rounds had just one proposal. An acceptance
+    # at slot 0 in any such round may be a full acceptance, not a partial.
+    partial = max(0, first - second - (2 * rounds - proposed))
+    return dict(
+        rounds=rounds,
+        proposed=proposed,
+        accepted=accepted,
+        per_position=[first, second],
+        partial_min=partial,
+    )
