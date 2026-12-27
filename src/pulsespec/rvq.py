@@ -126,6 +126,17 @@ def verify_heads(predictor, inputs, width):
     return torch.cat(committed, dim=1), counts
 
 
+class CodebookMismatch(RuntimeError):
+    """First uncommitted difference in an audited greedy predictor context."""
+
+    def __init__(self, frame, book, reference, candidate):
+        self.detail = dict(frame=frame, book=book, reference=reference, candidate=candidate)
+        super().__init__(
+            f"CodePredictor parity failed at frame {frame}, book {book} "
+            f"({reference} vs {candidate})"
+        )
+
+
 @contextmanager
 def checked_heads(talker, width):
     """Fail closed on any greedy mismatch. Includes a full serial control."""
@@ -150,8 +161,8 @@ def checked_heads(talker, width):
         reference = serial(predictor, inputs)
         if not torch.equal(codes, reference):
             wrong = int((codes != reference).nonzero()[0, 1]) + 1
-            raise RuntimeError(
-                f"CodePredictor parity failed at frame {stats['calls']}, book {wrong}"
+            raise CodebookMismatch(
+                stats["calls"], wrong, int(reference[0, wrong - 1]), int(codes[0, wrong - 1])
             )
         stats["calls"] += 1
         for key, value in counts.items():

@@ -118,3 +118,75 @@ def test_paired_frame_replay(predictor, monkeypatch):
         assert all(w["codes"] == row["reference"] for w in row["windows"])
     codes[0, 1] += 1
     assert replay(predictor, inputs, codes)[0]["reference"] != rows[0]["serial"]
+
+
+@torch.inference_mode()
+def test_checked_adapter_reports_both_ids_and_restores_after_failure(predictor, monkeypatch):
+    from pulsespec import rvq
+
+    x = torch.randn(1, 2, 48)
+    original = predictor.generate
+    emitted = rvq.serial(predictor, x)
+
+    def drift(*unused):
+        wrong = emitted.clone()
+        wrong[0, 3] = (wrong[0, 3] + 1) % 32
+        return wrong, {}
+
+    monkeypatch.setattr(rvq, "verify_heads", drift)
+    with (
+        pytest.raises(rvq.CodebookMismatch) as error,
+        rvq.checked_heads(SimpleNamespace(code_predictor=predictor), 4),
+    ):
+        predictor.generate(
+            inputs_embeds=x,
+            do_sample=False,
+            max_new_tokens=15,
+            return_dict_in_generate=True,
+            temperature=1.0,
+            top_p=1.0,
+            top_k=-1,
+            output_hidden_states=True,
+        )
+    assert error.value.detail == dict(
+        frame=0, book=4, reference=int(emitted[0, 3]), candidate=(int(emitted[0, 3]) + 1) % 32
+    )
+    assert predictor.generate == original and "generate" not in vars(predictor)
+
+
+def test_full_decode_with_segmented_outer_and_checked_residuals(monkeypatch):
+    from contextlib import contextmanager
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import bench_rvq_heads as bench
+
+    from pulsespec.rvq import CodebookMismatch
+
+    codes = torch.arange(16 * 2).reshape(2, 16)
+    state = {"events": []}
+
+    @contextmanager
+    def scope(engine, *, segmented, sample, verify_width):
+        assert segmented and not sample
+        state["width"] = verify_width
+        state["events"].append(verify_width)
+        yield {"outer": {"steps": 2}, "residual": {"calls": 2, "decode": object()}}
+
+    def generate(**kwargs):
+        assert kwargs["do_sample"] is False
+        if state["width"] == 2:
+            raise CodebookMismatch(0, 3, 3, 4)
+        return [[codes]]
+
+    model = SimpleNamespace(generate=generate)
+    monkeypatch.setattr(bench, "accelerate", scope)
+    results = bench.integrated(SimpleNamespace(model=model), dict(do_sample=False), codes)
+    assert "decode" not in results[0]["stats"]["residual"]
+    assert state["events"] == [None, *range(2, 9)]
+    assert results[0]["exact"] and results[0]["codes"] == codes.tolist()
+    assert not results[1]["exact"] and results[1]["blocked"] == dict(
+        frame=0, book=3, reference=3, candidate=4
+    )
+    assert "codes" not in results[1]
+    assert all(r["exact"] for r in results[2:])

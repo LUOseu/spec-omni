@@ -9,7 +9,33 @@ import torch
 from bench_tts import collect, prepare, sha, valid_logits
 from qwen_tts import Qwen3TTSModel
 
-from pulsespec.rvq import serial, verify_heads
+from pulsespec.rvq import CodebookMismatch, serial, verify_heads
+from pulsespec.talker import accelerate
+
+
+def integrated(engine, kwargs, reference):
+    """Run independent utterances. Each check starts at its own frame zero."""
+    records = []
+    for width in [None, *range(2, 9)]:
+        entry = dict(width=width, exact=False)
+        with accelerate(engine, segmented=True, sample=False, verify_width=width) as stats:
+            try:
+                codes = engine.model.generate(**kwargs)[0][0]
+            except CodebookMismatch as error:
+                entry["blocked"] = error.detail
+            else:
+                if stats["outer"]["steps"] != len(codes) or stats["residual"]["calls"] != len(
+                    codes
+                ):
+                    raise ValueError("incomplete graph or residual verification coverage")
+                entry.update(codes=codes.tolist(), exact=torch.equal(codes, reference))
+            # The serial context owns a live CUDA graph under "decode".
+            entry["stats"] = {
+                name: {key: value for key, value in counts.items() if key != "decode"}
+                for name, counts in stats.items()
+            }
+        records.append(entry)
+    return records
 
 
 def replay(predictor, inputs, codes):
@@ -40,12 +66,17 @@ def main():
     parser.add_argument("--frames", type=int, default=12)
     parser.add_argument("--count", type=int, default=8)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument(
+        "--segmented-check", action="store_true", help="also decode end to end on CUDA"
+    )
     parser.add_argument("--dtype", choices=("float32", "bfloat16"), default="float32")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     prompts = json.loads(args.prompts.read_text(encoding="utf-8"))
     if args.out.exists() or not 1 <= args.count <= len(prompts) or args.frames < 1:
         parser.error("use a new file, available prompts and a positive frame cap")
+    if args.segmented_check and args.device != "cuda":
+        parser.error("--segmented-check requires --device cuda")
     torch.manual_seed(17)
     engine = Qwen3TTSModel.from_pretrained(
         str(args.model),
@@ -89,6 +120,10 @@ def main():
             r["serial"] != r["reference"] or any(w["codes"] != r["reference"] for w in r["windows"])
             for r in rows
         )
+        if args.segmented_check:
+            checks = integrated(engine, prepare(engine, prompt, args.frames), codes)
+            report["runs"][-1]["segmented"] = checks
+            failed |= any(not check["exact"] for check in checks)
         print(i, prompt[0], len(rows), "frames", flush=True)
     with args.out.open("x", encoding="utf-8") as file:
         json.dump(report, file, allow_nan=False, separators=(",", ":"))

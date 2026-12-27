@@ -100,7 +100,18 @@ passed on the tested frames. To check inside the outer segmented graph
 use `with accelerate(engine, sample=False, verify_width=2)` and pass
 `do_sample=False, subtalker_dosample=False` to generation. This opt-in
 path runs the serial residual decoder as a control on every frame. A first
-mismatch raises an error. It is not a speed benchmark.
+mismatch raises `CodebookMismatch` with the zero-based frame within the
+context, residual book 1–15 and both token IDs in `error.detail`. The
+unverified frame is never returned. Use a fresh context per utterance to
+start counting at frame zero.
+
+To run the outer graph and verify entire greedy utterances, add
+`--segmented-check` to the CUDA command. The first entry in `segmented`
+uses the serial residual graph. Each subsequent entry tests a window of
+2–8, including verification against the serial predictor at every frame.
+A blocked run records the mismatch without generating a continuation.
+The runner compares completed runs to the unmodified model's entire code
+matrix. Treat these runs as correctness diagnostics only.
 
 ### Recreate the faster-qwen3-tts observations
 
