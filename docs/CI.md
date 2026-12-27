@@ -34,7 +34,7 @@ This example expects two trace files. Replace the development branch with a
 reviewed full commit SHA before enabling a required check. Within this repo
 use `uses: ./`. Keep reports private if request IDs are sensitive. A JSON
 argument array avoids shell interpolation. The supported commands are
-`self-test`, `compare`, `law`, `audit-lut`, `audit-ssm` and `audit-tts`.
+`self-test`, `compare`, `law`, `audit-lut`, `audit-ssm`, `audit-cache` and `audit-tts`.
 Use the CLI directly for model export or WebSocket acquisition. The action
 uses isolated Python without site packages.
 

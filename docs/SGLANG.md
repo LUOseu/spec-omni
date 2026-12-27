@@ -4,7 +4,7 @@
 
 ## 不改引擎源码的接入方式
 
-独立的 [SGLang 插件](../plugins/sglang/)通过 `sglang.srt.plugins` 自动发现。原版 SGLang 1.0.1 已在 Linux 上验证注册、真实音频缓存和单卡 GPU 服务。先读[实测边界](AUDIT_REPORT.md)。另一份 [vLLM-Omni 插件](../plugins/vllm-omni/)针对 0.34.0 的原生 Python 处理器，使用 `vllm.general_plugins`。后者只通过接口测试，尚未验证真实 GPU 服务，请在独立环境使用。
+独立的 [SGLang 插件](../plugins/sglang/)通过 `sglang.srt.plugins` 自动发现。原版 SGLang 1.0.1 已在 Linux 上验证注册、真实音频缓存和单卡 GPU 服务。先读[实测边界](AUDIT_REPORT.md)。另一份 [vLLM-Omni 插件](../plugins/vllm-omni/)针对 0.34.0 的原生 Python 处理器，使用 `vllm.general_plugins`。在 CPU 上验证了真实处理器的 16 次缓存命中、28 组跨配置键隔离和位置长度，详见[实测记录](AUDIT_REPORT.md#processor-cache-identity)。完整 GPU 服务尚待验证，请在独立环境使用。
 
 ## 目前能复现什么
 

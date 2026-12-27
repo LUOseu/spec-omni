@@ -811,6 +811,22 @@
     "changed_samples": 9923,
     "max_abs": 1
   },
+  "processor_cache": {
+    "before": {
+      "keys": 2,
+      "isolated_pairs": 0,
+      "pairs": 28,
+      "hits": 16,
+      "requests": 32
+    },
+    "after": {
+      "keys": 16,
+      "isolated_pairs": 28,
+      "pairs": 28,
+      "hits": 16,
+      "requests": 32
+    }
+  },
   "slots": {
     "verdict": "MATCHES_CORRECT",
     "checks": 13,

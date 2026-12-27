@@ -260,3 +260,22 @@ def test_public_dataset_pcm_change_is_local_to_low_sample_bits(report):
         broken["unequal"][0].update(changes)
         with pytest.raises(ValueError):
             report.pcm_inputs(broken)
+
+
+def test_real_vllm_omni_cache_and_positions(report, monkeypatch):
+    result = report.processor_cache()
+    assert result["before"]["keys"] == 2
+    assert result["after"]["keys"] == 16
+    assert result["before"]["isolated_pairs"] == 0 and result["after"]["isolated_pairs"] == 28
+    assert result["after"]["hits"] == 16 and result["after"]["requests"] == 32
+    original = report.load
+
+    def changed(name):
+        data = original(name)
+        if name == "processor-after/triage-25.json":
+            data["rows"][0]["media_hash"] = data["rows"][0]["audio_id"]
+        return data
+
+    monkeypatch.setattr(report, "load", changed)
+    with pytest.raises(ValueError, match="cache"):
+        report.processor_cache()

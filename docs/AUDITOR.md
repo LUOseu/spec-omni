@@ -165,6 +165,32 @@ The four n-gram lure prompts all expect `PXYRaTcE`. A prompt can encourage
 partial acceptance. Confirm the executed route with backend metrics before
 drawing conclusions about rollback.
 
+## Media cache keys
+
+These [two real captures](audits/processor-before/) have identical input
+recordings and different retention ratios. The first comparison exits 1.
+The second exits 0 after correcting the adapter.
+
+```bash
+pulsespec audit-cache docs/audits/processor-before/uniform-50.json docs/audits/processor-before/uniform-25.json
+pulsespec audit-cache docs/audits/processor-after/uniform-50.json docs/audits/processor-after/uniform-25.json
+```
+
+Give each policy a distinct `namespace` string, or use `null` for one native
+control. Each file contains a JSON object in this form.
+
+```json
+{"namespace":"uniform-50","rows":[{"audio_id":"clip-a","media_hash":"k1"},{"audio_id":"clip-a","media_hash":"k1"}]}
+```
+
+Use the same recording IDs and repeat counts in both files. Capture actual
+keys at the same cache boundary. An identifier shared by different policies
+or clips returns `ALIASED`. More than one key for the same recording and
+policy returns `UNSTABLE`. Without two observations per recording the result
+is `INCONCLUSIVE`. Only `ISOLATED` passes. These observations cannot establish
+cache hits, KV contents, cross-user access or final answer parity. The CLI
+does not print raw keys.
+
 ## Speech
 
 ```bash

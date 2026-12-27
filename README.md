@@ -28,6 +28,7 @@ The self-test should print `PASS` and locate the recorded change from **38 to 19
 | Speculative sampling | [`audit-lut`](docs/AUDITOR.md#sampling) | Known-law counts or a private Completions server running the ABCD fixture. HF, vLLM and llama.cpp records include execution evidence. |
 | Recurrent cache commit | [`audit-ssm`](docs/AUDITOR.md#recurrent-state) | Two addressable slots, partial commits, corrections, rollback, EOS and a flush. Optional export to a small Qwen3.5 text model. |
 | Voice drift or missed playout | [`audit-tts`](docs/AUDITOR.md#speech) | Paired frame × codebook traces, HTTP PCM, binary WebSocket PCM or recorded arrivals. TTFA, RTF, stalls and concurrency. |
+| Reused audio cache keys | [`audit-cache`](docs/AUDITOR.md#media-cache-keys) | Check captured keys for repeatability within each budget and separation across budgets. |
 | A CI gate | [`pulsespec-action`](docs/CI.md) | Run portable checks on a GitHub runner. Retain the JSON report on failure. |
 
 The default LUT and slot-table runs exercise local controls. **A passing simulation says nothing about your engine.** HTTP alone cannot prove that speculation ran. A non-rejection is limited to the tested path law and sample size. PulseSpec withholds paired speedup on unequal trace outputs.

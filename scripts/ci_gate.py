@@ -19,7 +19,16 @@ def gate():
             not isinstance(args, list)
             or not args
             or not all(isinstance(s, str) for s in args)
-            or args[0] not in ("self-test", "compare", "law", "audit-lut", "audit-ssm", "audit-tts")
+            or args[0]
+            not in (
+                "self-test",
+                "compare",
+                "law",
+                "audit-lut",
+                "audit-ssm",
+                "audit-tts",
+                "audit-cache",
+            )
         ):
             raise ValueError("use a JSON array starting with a portable audit command")
         with redirect_stdout(io.StringIO()) as log:

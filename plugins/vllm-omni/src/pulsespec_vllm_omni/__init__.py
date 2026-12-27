@@ -93,17 +93,23 @@ def install(processor, thinker, budget):
             raise ValueError("restart all vLLM-Omni workers to change budgets")
         return
     original_apply = processor.apply
-    original_hashes = processor._get_mm_hashes
     original_count = thinker._compute_audio_token_count
     original_encode = thinker._process_audio_input
 
-    @wraps(original_hashes)
-    def hashes(self, inputs):
-        return salt_hashes(original_hashes(self, inputs), budget)
-
     @wraps(original_apply)
     def apply(self, inputs, timing_ctx):
-        return shorten(original_apply(self, inputs, timing_ctx), budget)
+        # Qwen2.5-Omni's cache path calls inputs.get_mm_hashes directly.
+        # The base processor delegates to it too. Wrap that one boundary on
+        # a request-local copy so neither path bypasses or doubles the salt.
+        scoped = replace(inputs)
+        original = inputs.get_mm_hashes
+
+        @wraps(original)
+        def hashes(*args, **kwargs):
+            return salt_hashes(original(*args, **kwargs), budget)
+
+        scoped.get_mm_hashes = hashes
+        return shorten(original_apply(self, scoped, timing_ctx), budget)
 
     @wraps(original_count)
     def count(self, audio_feature_length):
@@ -113,7 +119,6 @@ def install(processor, thinker, budget):
     def encode(self, audio_input):
         return reduce_audio(self.audio_tower, audio_input, budget)
 
-    processor._get_mm_hashes = hashes
     processor.apply = apply
     thinker._compute_audio_token_count = count
     thinker._process_audio_input = encode

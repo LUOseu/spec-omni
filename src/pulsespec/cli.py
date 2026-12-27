@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import audit_lut, audit_ssm, audit_tts
+from . import audit_cache, audit_lut, audit_ssm, audit_tts
 from .audit import compare
 from .law import demo, goodness
 
@@ -20,6 +20,9 @@ def main(argv=None):
     audit_lut.add_parser(subs)
     audit_ssm.add_parser(subs)
     audit_tts.add_parser(subs)
+    cache = subs.add_parser("audit-cache", help="check media key isolation between two budgets")
+    cache.add_argument("reference", type=Path)
+    cache.add_argument("candidate", type=Path)
     traces = subs.add_parser("compare", help="compare two greedy JSONL traces")
     traces.add_argument("reference", type=Path)
     traces.add_argument("candidate", type=Path)
@@ -54,6 +57,9 @@ def main(argv=None):
             runner = {"audit-lut": audit_lut, "audit-ssm": audit_ssm}[args.command]
             report = runner.run(args)
             ok = report["verdict"] == "MATCHES_CORRECT"
+        elif args.command == "audit-cache":
+            report = audit_cache.run(args)
+            ok = report["verdict"] == "ISOLATED"
         elif args.command == "audit-tts":
             report = audit_tts.run(args)
             ok = report["verdict"] in ("IDENTICAL", "MEASURED") and not report.get(

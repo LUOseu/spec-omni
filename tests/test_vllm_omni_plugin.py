@@ -68,14 +68,27 @@ def test_admission_shapes_and_identity():
 
 
 def test_hook_contracts_and_repeat_registration():
-    from pulsespec_vllm_omni import install
+    from pulsespec_vllm_omni import install, salt_hashes
+
+    @dataclass
+    class Inputs:
+        cache: bool
+
+        def get_mm_hashes(self, model_id, algorithm):
+            return {"audio": ["abc"]}
 
     class Processor:
         def _get_mm_hashes(self, inputs):
-            return inputs["mm_hashes"]
+            return inputs.get_mm_hashes("model", "sha256")
 
         def apply(self, inputs, timing_ctx):
-            return dict(inputs, mm_hashes=self._get_mm_hashes(inputs))
+            # 0.34.0 inherits a different lookup for a warm processor cache.
+            hashes = (
+                inputs.get_mm_hashes("model", "sha256")
+                if inputs.cache
+                else self._get_mm_hashes(inputs)
+            )
+            return dict(output(), mm_hashes=hashes)
 
     class Thinker:
         def _compute_audio_token_count(self, audio_feature_length):
@@ -87,8 +100,15 @@ def test_hook_contracts_and_repeat_registration():
     budget = AudioBudget("merge", 0.25)
     install(Processor, Thinker, budget)
     install(Processor, Thinker, budget)
-    admitted = Processor().apply(output(), timing_ctx=None)
-    assert len(admitted["prompt_token_ids"]) == 8 and admitted["mm_hashes"] != {"audio": ["abc"]}
+    original = {"audio": ["abc"]}
+    for cached in (False, True):
+        inputs = Inputs(cached)
+        admitted = Processor().apply(inputs, timing_ctx=None)
+        assert len(admitted["prompt_token_ids"]) == 8
+        assert admitted["mm_hashes"] == salt_hashes(original, budget)
+        assert inputs.get_mm_hashes("model", "sha256") == original and "get_mm_hashes" not in vars(
+            inputs
+        )
     assert Thinker()._compute_audio_token_count(101) == 4
     with pytest.raises(ValueError, match="restart"):
         install(Processor, Thinker, AudioBudget("merge", 0.5))
@@ -137,3 +157,42 @@ def test_vllm_native_tensor_return_and_transition_tap():
         budget = AudioBudget(method, 1 if method == "full" else 0.25)
         (encoded,) = reduce_audio(NativeTower(), packed, budget)
         assert encoded.flatten().tolist() == expected
+
+
+def test_real_processor_protocol_rejects_stale_lengths_missing_hits_and_aliased_budgets(
+    monkeypatch,
+):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import hashlib
+
+    import check_vllm_audio as check
+
+    rows = []
+    for i, source in enumerate([20, 13, 20, 13]):
+        kept = (source + 1) // 2
+        rows.append(
+            dict(
+                audio_id=str(i % 2 + 1) * 64,
+                source=source,
+                kept=kept,
+                prompt=kept + 4,
+                positions=kept + 4,
+                delta=0,
+                hits=max(0, i - 1),
+                total=i + 1,
+                media_hash=hashlib.sha256(str(i % 2).encode()).hexdigest(),
+            )
+        )
+    assert check.validate(rows, 0.5) == [10, 7]
+    for patch in (
+        dict(kept=9),
+        dict(positions=12),
+        dict(hits=0),
+        dict(delta=1),
+        dict(media_hash=rows[1]["media_hash"]),
+    ):
+        bad = [*rows[:2], dict(rows[2], **patch), rows[3]]
+        with pytest.raises(ValueError):
+            check.validate(bad, 0.5)

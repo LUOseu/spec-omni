@@ -7,7 +7,7 @@ import json
 import math
 from pathlib import Path
 
-from pulsespec import audio_matrix
+from pulsespec import audio_matrix, audit_cache
 from pulsespec.audio_bench import compare_runs, read_run
 from pulsespec.audio_evidence import check_qa, totals
 from pulsespec.audit import compare_records, read_traces
@@ -37,7 +37,17 @@ PILOTS = {
     for method, budget in itertools.product(("uniform", "triage", "tetris"), (50, 25))
 }
 PILOT_ORDER = ("-full-1", "-1", "-2", "-full-2")
+PROCESSORS = (
+    ("native", 100),
+    ("full", 100),
+    *itertools.product(("uniform", "triage", "tetris"), (50, 25)),
+)
 RAW = {
+    *(
+        f"processor-{stage}/{method}-{ratio}.json"
+        for stage in ("before", "after")
+        for method, ratio in PROCESSORS
+    ),
     "mmau-inputs.json",
     "omni-speech/plan.json",
     *(
@@ -328,6 +338,72 @@ def admission():
         failed=a["failed"] + b["failed"],
         capped=a["capped"] + b["capped"],
     )
+
+
+def processor_cache():
+    def hashed(*items):
+        return hashlib.sha256(json.dumps(items).encode()).hexdigest()
+
+    reference = load("processor-before/native-100.json")["rows"]
+    prior = "e754c56fbc0ed44955d11be137f3e4590d7239dd0c1db3897cb24a9e18b5eadd"
+    results = {}
+    for stage in ("before", "after"):
+        docs, keys, hits = [], set(), 0
+        for method, budget in PROCESSORS:
+            data = load(f"processor-{stage}/{method}-{budget}.json")
+            ratio = budget / 100
+            namespace = (
+                None
+                if method == "native"
+                else hashed(
+                    "pulsespec-v1",
+                    method,
+                    method,
+                    ratio,
+                    prior if method == "triage" else None,
+                    None,
+                )
+            )
+            require(
+                data["namespace"] == namespace
+                and data["method"] == method
+                and data["ratio"] == ratio
+                and data["engine"] == data["omni"] == "0.34.0"
+                and data["device"] == "cpu"
+                and len(data["rows"]) == 4,
+                "unexpected processor cache protocol",
+            )
+            docs.append(data)
+            for i, row in enumerate(data["rows"]):
+                clip = reference[i % 2]["audio_id"]
+                frames = (11093, 5693)[i % 2]
+                source = (1442, 740)[i % 2]
+                key = clip if stage == "before" or not namespace else hashed(namespace, clip)
+                require(
+                    row["audio_id"] == clip
+                    and row["media_hash"] == key
+                    and row["mel_frames"] == frames
+                    and row["source"] == source
+                    and row["kept"] == math.ceil(source * ratio)
+                    and row["kept"] + 4 == row["prompt"] == row["positions"]
+                    and row["delta"] == 0
+                    and row["hits"] == max(i - 1, 0)
+                    and row["total"] == i + 1,
+                    "cache key, hit count or positional length mismatch",
+                )
+                keys.add(key)
+            hits += data["rows"][-1]["hits"]
+        comparisons = [
+            audit_cache.compare(a, b)["verdict"] for a, b in itertools.combinations(docs, 2)
+        ]
+        results[stage] = dict(
+            keys=len(keys),
+            isolated_pairs=comparisons.count("ISOLATED"),
+            pairs=len(comparisons),
+            hits=hits,
+            requests=sum(len(doc["rows"]) for doc in docs),
+        )
+    return results
 
 
 def pcm_inputs(data):
@@ -771,6 +847,7 @@ def build():
         admission=admission(),
         race_pilot=race_pilot(),
         mmau_inputs=pcm_inputs(load("mmau-inputs.json")),
+        processor_cache=processor_cache(),
         slots=slots(),
         slot_server=slot_server(),
         vocoder=vocoder(),

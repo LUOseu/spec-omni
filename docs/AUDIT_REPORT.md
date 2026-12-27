@@ -325,6 +325,38 @@ of [AudioTETRIS](https://arxiv.org/abs/2610.13600). The
 [packing regression](upstream/sglang-omni-audio.md) retains multiple
 recording boundaries within one audio item.
 
+### Processor cache identity
+
+We found a key collision in **the first PulseSpec vLLM-Omni adapter**.
+The [cached Qwen processor](https://github.com/vllm-project/vllm-omni/blob/v0.34.0/vllm_omni/model_executor/models/qwen2_5_omni/qwen2_5_omni_thinker.py)
+reads the request's media hashes directly. Our original hook only covered
+the processor method used on the uncached path. With caching enabled, an
+explicit media ID could therefore survive unchanged across different
+selectors and budgets. The fix scopes the request's hash computation to a
+private copy before either lookup path runs.
+
+The [live processor test](../scripts/check_vllm_audio.py) used vLLM and
+vLLM-Omni 0.34.0, PyTorch 2.14.0+cu130 and Transformers 5.19.0 with CUDA
+devices hidden. We loaded the plugin through its installed entry point.
+We supplied the SHA-256 of each WAV as a caller media ID and alternated the
+two integration recordings twice. Each configuration used a fresh process
+and a real `MultiModalProcessorOnlyCache`. We bound the installed Thinker
+position methods to its configuration without loading distributed weights.
+
+| Eight configurations, two recordings | Distinct downstream keys | Isolated pairs | Cache hits / calls |
+|---|---:|---:|---:|
+| [Previous adapter](audits/processor-before/) | 2 | 0 / 28 | 16 / 32 |
+| [Corrected adapter](audits/processor-after/) | 16 | 28 / 28 | 16 / 32 |
+
+The configurations were native, full, and Uniform, Triage and the TETRIS
+signal at 50% and 25%. Input spans of 1,442 and 740 audio tokens shortened
+to 721 and 370 at 50%, then 361 and 185 at 25%. Every observed M-RoPE
+sequence matched the admitted prompt length. Each repeat hit its local
+processor cache. Comparing identifiers across separate processes demonstrates
+aliasing potential. It does not show shared KV corruption or incorrect
+generated answers. See the [replay commands](../plugins/vllm-omni/README.md#check-the-live-processor-on-cpu)
+and [portable regression](../registry/known-regressions/pulsespec-vllm-cache.json).
+
 ### Seven-question deployment pilot
 
 We ran six independent Full / selection / selection / Full blocks on

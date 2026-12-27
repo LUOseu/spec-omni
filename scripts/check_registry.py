@@ -60,7 +60,7 @@ def check():
             raise ValueError(f"invalid metadata in {path}")
         for status, key in enumerate(("control", "counterexample")):
             args = case[key]
-            if args[0] not in ("audit-tts", "audit-lut", "audit-ssm", "law") or any(
+            if args[0] not in ("audit-tts", "audit-lut", "audit-ssm", "audit-cache", "law") or any(
                 s.startswith("--")
                 and s
                 not in ("--case", "--fault", "--negative-control", "--streams", "--check-repeat")

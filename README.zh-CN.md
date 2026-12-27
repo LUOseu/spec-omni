@@ -28,6 +28,7 @@ pulsespec audit-lut --input results/v02/lut-http.json
 | 投机采样分布 | [`audit-lut`](docs/AUDITOR.md#sampling) | 导入已知分布的完整路径计数，或连接部署了 ABCD 查表模型的 Completions 服务 |
 | 混合 SSM 状态 | [`audit-ssm`](docs/AUDITOR.md#recurrent-state) | 部分提交、修正、回滚、结束标记和重建。可导出小型 Qwen3.5 模型 |
 | 语音漂移与播放体验 | [`audit-tts`](docs/AUDITOR.md#speech) | 帧 × 码本轨迹、HTTP 或 WebSocket 原始 PCM 流、离线到达记录。报告首包分位、实时因子、卡顿和并发吞吐 |
+| 音频缓存键冲突 | [`audit-cache`](docs/AUDITOR.md#media-cache-keys) | 对比同一批录音在两种策略下实际生成的键，检查同预算复用与跨预算隔离 |
 | 把检查接入 CI | [`pulsespec-action`](docs/CI.md) | 在 GitHub Actions 中运行轻量门禁，失败时保留 JSON 报告 |
 
 **默认的 LUT 和槽位表只检查本地模拟。** 远端是否真的执行了投机验证，要另查引擎计数。统计检验未拒绝目标分布，只对这组模型、参数与样本量有意义。PCM 字节无法反推出码本位置。

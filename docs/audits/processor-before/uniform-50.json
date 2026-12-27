@@ -1,0 +1,60 @@
+{
+  "engine": "0.34.0",
+  "omni": "0.34.0",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.19.0",
+  "device": "cpu",
+  "method": "uniform",
+  "ratio": 0.5,
+  "namespace": "00a41e4b5f0062aac43e43a15c263207fe92f6cbe857a28b5c42202f305d720e",
+  "rows": [
+    {
+      "audio_id": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "mel_frames": 11093,
+      "source": 1442,
+      "kept": 721,
+      "prompt": 725,
+      "positions": 725,
+      "delta": 0,
+      "media_hash": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "hits": 0,
+      "total": 1
+    },
+    {
+      "audio_id": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "mel_frames": 5693,
+      "source": 740,
+      "kept": 370,
+      "prompt": 374,
+      "positions": 374,
+      "delta": 0,
+      "media_hash": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "hits": 0,
+      "total": 2
+    },
+    {
+      "audio_id": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "mel_frames": 11093,
+      "source": 1442,
+      "kept": 721,
+      "prompt": 725,
+      "positions": 725,
+      "delta": 0,
+      "media_hash": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+      "hits": 1,
+      "total": 3
+    },
+    {
+      "audio_id": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "mel_frames": 5693,
+      "source": 740,
+      "kept": 370,
+      "prompt": 374,
+      "positions": 374,
+      "delta": 0,
+      "media_hash": "ae75626ea9d0642ebef3f872a8c962361a73a6f73b510aad38eaa856ddfcbcfa",
+      "hits": 2,
+      "total": 4
+    }
+  ]
+}
