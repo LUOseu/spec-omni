@@ -5,14 +5,22 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pulsespec-audit"
 version = "0.3.0.dev0"
-description = "Spec-Omni audio compression for SGLang, speech acceleration and speculative decoding audits"
+description = "PulseSpec: Lossless Speculative & Omni Inference Auditor"
+keywords = ["speculative-decoding", "inference", "audit", "Gated-DeltaNet", "TTS", "vLLM", "SGLang"]
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/LUOseu/spec-omni"
+Documentation = "https://github.com/LUOseu/spec-omni/blob/main/docs/AUDITOR.md"
+Issues = "https://github.com/LUOseu/spec-omni/issues"
+
 [project.optional-dependencies]
+gguf = ["gguf>=0.19,<0.20", "numpy>=1.24"]
+ws = ["websockets>=15,<17"]
 test = ["pytest>=8", "ruff"]
 audio = ["numpy>=1.24", "torch>=2.6"]
 audio-data = ["pyarrow>=16", "huggingface-hub>=0.24", "soundfile>=0.12", "numpy>=1.24", "scipy>=1.10"]
@@ -25,11 +33,14 @@ gpu = ["torch>=2.6", "triton>=3.2; platform_system == 'Linux'"]
 [project.scripts]
 pulsespec = "pulsespec.cli:main"
 
+[tool.setuptools.package-data]
+pulsespec = ["fixtures/*.jsonl"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "plugins/sglang/src", "plugins/vllm-omni/src"]
 testpaths = ["tests"]
 
 [tool.ruff]

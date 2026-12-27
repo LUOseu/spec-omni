@@ -1,19 +1,25 @@
 """No optional accelerator packages are needed for this entry point."""
 
 import argparse
+import http.client
 import json
 import sys
 from pathlib import Path
 
+from . import audit_lut, audit_ssm, audit_tts
 from .audit import compare
 from .law import demo, goodness
 
 
 def main(argv=None):
     cli = argparse.ArgumentParser(
-        prog="pulsespec", description="Audit autoregressive decoding traces."
+        prog="pulsespec", description="PulseSpec · Lossless Speculative & Omni Inference Auditor"
     )
     subs = cli.add_subparsers(dest="command", required=True)
+    subs.add_parser("self-test", help="verify the auditor against paired controls on CPU")
+    audit_lut.add_parser(subs)
+    audit_ssm.add_parser(subs)
+    audit_tts.add_parser(subs)
     traces = subs.add_parser("compare", help="compare two greedy JSONL traces")
     traces.add_argument("reference", type=Path)
     traces.add_argument("candidate", type=Path)
@@ -26,8 +32,11 @@ def main(argv=None):
     rtf.add_argument("input", type=Path)
     rtf.add_argument("--candidate", default="graph")
     lut = subs.add_parser("lut", help="known-law Llama sampler canary")
-    lut.add_argument("backend", choices=["export", "hf", "http"])
+    lut.add_argument("backend", choices=["export", "gguf", "hf", "http"])
     lut.add_argument("--directory", type=Path)
+    lut.add_argument(
+        "--narrow-draft", action="store_true", help="export an ABC draft with the ABCD target"
+    )
     lut.add_argument("--base-url")
     lut.add_argument("--model")
     lut.add_argument("--samples", type=int, default=4096)
@@ -36,7 +45,21 @@ def main(argv=None):
     lut.add_argument("--alpha", type=float, default=0.001)
     try:
         args = cli.parse_args(argv)
-        if args.command == "rtf":
+        if args.command == "self-test":
+            from .self_test import run
+
+            report = run()
+            ok = report["verdict"] == "PASS"
+        elif args.command in ("audit-lut", "audit-ssm"):
+            runner = {"audit-lut": audit_lut, "audit-ssm": audit_ssm}[args.command]
+            report = runner.run(args)
+            ok = report["verdict"] == "MATCHES_CORRECT"
+        elif args.command == "audit-tts":
+            report = audit_tts.run(args)
+            ok = report["verdict"] in ("IDENTICAL", "MEASURED") and not report.get(
+                "candidate", {}
+            ).get("misses")
+        elif args.command == "rtf":
             from .rtf import paired
 
             report = paired(json.loads(args.input.read_text()), args.candidate)
@@ -46,10 +69,17 @@ def main(argv=None):
 
             if args.samples < 1 or not 0 < args.alpha < 1:
                 raise ValueError("need samples>0 and 0<alpha<1")
-            if args.backend == "export":
+            if args.narrow_draft and args.backend != "export":
+                raise ValueError("--narrow-draft requires lut export")
+            if args.backend in ("export", "gguf"):
                 if not args.directory:
                     raise ValueError("--directory required")
-                report = lut.export(args.directory)
+                if args.backend == "gguf":
+                    from . import gguf_lut
+
+                    report = gguf_lut.export(args.directory)
+                else:
+                    report = lut.export(args.directory, narrow=args.narrow_draft)
                 ok = True
             elif args.backend == "hf":
                 import torch
@@ -80,7 +110,7 @@ def main(argv=None):
                 and report["resample_target_on_reject"]["verdict"] == "REJECT"
             )
         print(json.dumps(report, indent=2, allow_nan=False))
-    except (OSError, ValueError, OverflowError, ImportError) as e:
+    except (OSError, ValueError, OverflowError, ImportError, http.client.HTTPException) as e:
         print(f"pulsespec: {e}", file=sys.stderr)
         return 2
     return 0 if ok else 1

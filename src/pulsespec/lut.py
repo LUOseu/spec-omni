@@ -6,13 +6,11 @@ the exported target. It cannot infer whether a remote assistant actually ran.
 
 import json
 import math
-import os
 import random
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlparse
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from .endpoint import post
 from .law import goodness
 
 ALPHABET = "ABCD"
@@ -30,12 +28,13 @@ def path_law():
     return [math.exp(table[0][i] + table[i][j]) / z**2 for i in range(4) for j in range(4)]
 
 
-def build(draft=False):
+def build(draft=False, *, narrow=False):
     import torch
     from transformers import LlamaConfig, LlamaForCausalLM
 
+    width = 3 if draft and narrow else 4
     config = LlamaConfig(
-        vocab_size=4,
+        vocab_size=width,
         hidden_size=64,
         intermediate_size=128,
         num_hidden_layers=1,
@@ -54,35 +53,51 @@ def build(draft=False):
             param.zero_()
         # One-hot inputs bypass both zero residual branches. Final RMSNorm
         # multiplies by sqrt(64), so dividing the table by eight recovers logits.
-        model.model.embed_tokens.weight[:, :4].copy_(torch.eye(4))
+        model.model.embed_tokens.weight[:, :width].copy_(torch.eye(width))
         model.model.norm.weight.fill_(1)
-        expected = torch.tensor(matrix(draft), dtype=torch.float32)
-        model.lm_head.weight[:, :4].copy_(expected.T / 8)
-        out = model(input_ids=torch.arange(4)[None]).logits[0]
+        expected = torch.tensor(matrix(draft), dtype=torch.float32)[:width, :width]
+        model.lm_head.weight[:, :width].copy_(expected.T / 8)
+        out = model(input_ids=torch.arange(width)[None]).logits[0]
         if not torch.equal(out, expected):
             raise RuntimeError("lookup fixture failed FP32 self-test")
     return model
 
 
-def export(root):
+def tokenizer(alphabet, max_length):
     from tokenizers import Tokenizer, decoders, models, pre_tokenizers
     from transformers import PreTrainedTokenizerFast
 
+    backend = Tokenizer(models.WordLevel({v: i for i, v in enumerate(alphabet)}))
+    backend.pre_tokenizer = pre_tokenizers.Split("", behavior="isolated")
+    backend.decoder = decoders.Fuse()
+    tok = PreTrainedTokenizerFast(tokenizer_object=backend, model_max_length=max_length)
+    if (
+        tok.encode(alphabet) != list(range(len(alphabet)))
+        or tok.decode(list(range(len(alphabet)))) != alphabet
+    ):
+        raise RuntimeError("lookup tokenizer failed round trip")
+    return tok
+
+
+def export(root, *, narrow=False):
     root = Path(root)
     if root.exists() and (not root.is_dir() or any(root.iterdir())):
         raise ValueError("use an empty export directory")
-    backend = Tokenizer(models.WordLevel({v: i for i, v in enumerate(ALPHABET)}))
-    backend.pre_tokenizer = pre_tokenizers.Split("", behavior="isolated")
-    backend.decoder = decoders.Fuse()
-    tok = PreTrainedTokenizerFast(tokenizer_object=backend, model_max_length=64)
-    if tok.encode(ALPHABET) != [0, 1, 2, 3] or tok.decode([0, 1, 2, 3]) != ALPHABET:
-        raise RuntimeError("lookup tokenizer failed round trip")
+    draft_alphabet = ALPHABET[:3] if narrow else ALPHABET
     for role in ["target", "draft"]:
         folder = root / role
-        model = build(role == "draft")
+        tok = tokenizer(draft_alphabet if role == "draft" else ALPHABET, 64)
+        model = build(role == "draft", narrow=narrow)
         model.save_pretrained(folder, safe_serialization=True)
         tok.save_pretrained(folder)
-    return dict(directory=str(root), alphabet=ALPHABET, target=matrix(), draft=matrix(True))
+    width = len(draft_alphabet)
+    return dict(
+        directory=str(root),
+        alphabet=ALPHABET,
+        draft_alphabet=draft_alphabet,
+        target=matrix(),
+        draft=[row[:width] for row in matrix(True)[:width]],
+    )
 
 
 def histogram(paths):
@@ -148,69 +163,49 @@ def hf(samples, seed, alpha):
     return result
 
 
-class _NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise ValueError("use the final completion endpoint directly")
+def completions(base, model, samples, batch, seeds, *, key="PULSESPEC_LUT_API_KEY", **settings):
+    """Yield every requested choice once. Never drop malformed or short batches."""
+    if not model or not model.strip() or batch < 1 or samples < 1:
+        raise ValueError("need a model name and positive samples and batch size")
+    for start in range(0, samples, batch):
+        n = min(samples - start, batch)
+        body = dict(model=model, top_p=1.0, seed=next(seeds), n=n, stream=False, **settings)
+        with post(base.rstrip("/") + "/completions", body, key) as response:
+            payload = json.load(response)
+        choices = payload.get("choices") if isinstance(payload, dict) else None
+        if not isinstance(choices, list) or len(choices) != n:
+            raise ValueError("incomplete response")
+        if not all(isinstance(choice, dict) for choice in choices):
+            raise ValueError("expected completion objects")
+        if any("index" in choice for choice in choices):
+            indices = [choice.get("index") for choice in choices]
+            if any(type(i) is not int for i in indices) or sorted(indices) != list(range(n)):
+                raise ValueError("missing or duplicate choice indices")
+        yield from choices
 
 
 def http(base, model, samples, seed, alpha, batch=32):
-    opener = build_opener(_NoRedirect())
-    parts = urlparse(base)
-    if (
-        parts.scheme not in ("http", "https")
-        or not parts.netloc
-        or parts.username
-        or parts.query
-        or parts.fragment
-    ):
-        raise ValueError("provide a base URL ending in /v1 without credentials or query")
-    if not model or batch < 1:
-        raise ValueError("need a model name and a positive batch size")
-    headers = {"Content-Type": "application/json"}
-    # Never implicitly attach general OpenAI credentials to a user-supplied server.
-    token = os.environ.get("PULSESPEC_LUT_API_KEY")
-    if token:
-        if parts.scheme != "https" and parts.hostname not in ["localhost", "127.0.0.1", "::1"]:
-            raise ValueError("use HTTPS for a remote authenticated endpoint")
-        headers["Authorization"] = "Bearer " + token
     rng = random.Random(seed)
     paths = []
-    while len(paths) < samples:
-        n = min(samples - len(paths), batch)
-        body = dict(
-            model=model,
-            prompt=[0, 1, 2, 3, 0],
-            temperature=1.0,
-            top_p=1.0,
-            max_tokens=2,
-            seed=rng.randrange(2**30),
-            n=n,
-            stream=False,
-        )
-        request = Request(
-            base.rstrip("/") + "/completions", data=json.dumps(body).encode(), headers=headers
-        )
-        with opener.open(request, timeout=120) as response:
-            payload = json.load(response)
-            if not isinstance(payload, dict):
-                raise ValueError("invalid completion response")
-            choices = payload.get("choices")
-        if not isinstance(choices, list) or len(choices) != n:
-            raise ValueError("incomplete response")
-        for choice in choices:
-            if not isinstance(choice, dict):
-                raise ValueError("expected a completion object")
-            s = choice.get("text")
-            if (
-                choice.get("finish_reason") != "length"
-                or not isinstance(s, str)
-                or len(s) != 2
-                or any(ch not in ALPHABET for ch in s)
-            ):
-                raise ValueError(
-                    "unexpected path or stop reason. Use the exported four-token model"
-                )
-            paths.append([ALPHABET.index(ch) for ch in s])
+    for choice in completions(
+        base,
+        model,
+        samples,
+        batch,
+        iter(lambda: rng.randrange(2**30), None),
+        prompt=[0, 1, 2, 3, 0],
+        temperature=1.0,
+        max_tokens=2,
+    ):
+        s = choice.get("text")
+        if (
+            choice.get("finish_reason") != "length"
+            or not isinstance(s, str)
+            or len(s) != 2
+            or any(ch not in ALPHABET for ch in s)
+        ):
+            raise ValueError("unexpected path or stop reason. Use the exported four-token model")
+        paths.append([ALPHABET.index(ch) for ch in s])
     return report(
         histogram(paths),
         alpha,
