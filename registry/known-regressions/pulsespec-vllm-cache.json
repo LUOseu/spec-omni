@@ -1,0 +1,14 @@
+{
+  "id": "pulsespec-vllm-cache",
+  "evidence": "measured",
+  "engine": "PulseSpec plugin for vLLM-Omni",
+  "version": "Plugin at 6b98b29, vLLM and vLLM-Omni 0.34.0",
+  "candidate": "The processor cache bypassed the plugin hash wrapper and reused caller IDs across budgets",
+  "device": "Linux x86-64 CPU",
+  "settings": "Two RACE recordings, supplied SHA-256 media IDs, warm processor cache, Uniform 50% vs 25%, no model generation",
+  "source": "scripts/check_vllm_audio.py",
+  "fixed_by": "https://github.com/LUOseu/spec-omni/pull/1",
+  "control": ["audit-cache", "docs/audits/processor-after/uniform-50.json", "docs/audits/processor-after/uniform-25.json"],
+  "counterexample": ["audit-cache", "docs/audits/processor-before/uniform-50.json", "docs/audits/processor-before/uniform-25.json"],
+  "expected": ["ISOLATED", "ALIASED"]
+}

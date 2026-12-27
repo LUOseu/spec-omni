@@ -37,7 +37,7 @@ containing audio features with `scripts/bench_audio.py --trace`, or supply ident
 precomputed features in the input manifest. Leave RACE and MMAU outside calibration.
 
 ```bash
-python scripts/train_budget.py runs/full.jsonl runs/r50.jsonl runs/r75.jsonl \
+python experiments/bandit/train_budget.py runs/full.jsonl runs/r50.jsonl runs/r75.jsonl \
     --method triage --epochs 80 --max-loss 0.02 \
     --out runs/policy.json --length-out runs/length-only.json \
     --report runs/calibration.json

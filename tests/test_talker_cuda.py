@@ -1,4 +1,6 @@
-"""Small CUDA regression tests that require neither TTS code nor weights."""
+"""Graph lifetime and CUDA replay tests without model weights."""
+
+from types import SimpleNamespace
 
 import pytest
 
@@ -73,3 +75,76 @@ def test_lru_replay_rng(monkeypatch):
         with pytest.raises(ValueError):
             predictor.generate(do_sample=False)
     assert predictor.generate() == "fallback"
+
+
+def test_segment_graph_lifetime_does_not_depend_on_cyclic_gc(monkeypatch):
+    import gc
+    import weakref
+
+    sdpa_attention = pytest.importorskip("transformers.integrations.sdpa_attention")
+
+    from pulsespec import talker
+
+    class FakeGraph:
+        def __init__(self, fn, *example):
+            self.fn = fn
+
+        def __call__(self, *args):
+            return self.fn(*args)
+
+    # Model one complete layer including the final normalized graph. Keep the
+    # callable alive just as Captured does to own the referenced parameters.
+    monkeypatch.setattr(talker, "Captured", FakeGraph)
+    monkeypatch.setattr(talker, "_project", lambda layer, x, c, s: (x, x, x))
+    monkeypatch.setattr(talker, "_finish", lambda layer, x, z: x + z)
+    monkeypatch.setattr(
+        sdpa_attention, "sdpa_attention_forward", lambda a, q, k, v, *args, **kw: (v, None)
+    )
+    model = SimpleNamespace(
+        rotary_emb=lambda x, pos: (0, 0),
+        norm=lambda x: x,
+        layers=[SimpleNamespace(self_attn=SimpleNamespace(scaling=1))],
+    )
+    cache = SimpleNamespace(update=lambda k, v, *args: (k, v))
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        runner = talker._Segmented(model)
+        assert runner.step(1, 0, 0, cache)[-1] == 2
+        graphs = [weakref.ref(item) for item in runner.graphs.values()]
+        del runner
+        assert all(g() is None for g in graphs)
+    finally:
+        if enabled:
+            gc.enable()
+
+
+def test_static_reference_graph_does_not_own_its_runner(monkeypatch):
+    import gc
+    import weakref
+
+    from pulsespec import talker
+
+    caches = pytest.importorskip("transformers.cache_utils")
+
+    class FakeGraph:
+        def __init__(self, fn, *example):
+            self.fn = fn
+
+        def __call__(self, *args):
+            return 7
+
+    monkeypatch.setattr(caches, "StaticCache", lambda **kwargs: SimpleNamespace(layers=[]))
+    monkeypatch.setattr(talker, "Captured", FakeGraph)
+    cache = SimpleNamespace(get_seq_length=lambda: 1, layers=[])
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        runner = talker._Static(SimpleNamespace(config=None), None, 8)
+        assert runner.step(None, None, None, cache) == 7
+        graph = weakref.ref(runner.graph)
+        del runner
+        assert graph() is None
+    finally:
+        if enabled:
+            gc.enable()

@@ -1,6 +1,7 @@
 """Experimental outer Talker graphs for qwen-tts 0.1.1 and Transformers 4.57.3."""
 
 from contextlib import contextmanager
+from functools import partial
 from unittest.mock import patch
 
 import torch
@@ -55,8 +56,12 @@ class _Segmented:
             # End this layer and form the next queries in one fixed-shape
             # graph. Only the dynamically sized attention stays outside.
             if i + 1 == len(layers):
+                # Captured retains its callable. Closing over self here forms
+                # runner -> graphs -> callable -> runner and can defer graph
+                # destruction until cyclic GC runs inside a later capture.
+                norm = self.model.norm
                 x = self.call(
-                    i, lambda h, z, layer=layer: self.model.norm(_finish(layer, h, z)), x, y
+                    i, lambda h, z, layer=layer, norm=norm: norm(_finish(layer, h, z)), x, y
                 )
             else:
 
@@ -81,14 +86,15 @@ class _Static:
         self.graph = None
         self.active = None
 
-    def compute(self, x, pos, index):
-        mask = (torch.arange(self.capacity, device=x.device) <= index[0]).view(1, 1, 1, -1)
-        result = self.forward(
+    @staticmethod
+    def compute(forward, capacity, cache, x, pos, index):
+        mask = (torch.arange(capacity, device=x.device) <= index[0]).view(1, 1, 1, -1)
+        result = forward(
             inputs_embeds=x,
             position_ids=pos,
             cache_position=index,
             attention_mask=mask,
-            past_key_values=self.cache,
+            past_key_values=cache,
             use_cache=True,
             output_hidden_states=True,
             output_attentions=False,
@@ -110,7 +116,8 @@ class _Static:
                 )
             self.active = cache
         if self.graph is None:
-            self.graph = Captured(self.compute, x, pos, index)
+            compute = partial(self.compute, self.forward, self.capacity, self.cache)
+            self.graph = Captured(compute, x, pos, index)
         out = self.graph(x, pos, index)
         for live, fixed in zip(cache.layers, self.cache.layers, strict=True):
             live.keys = fixed.keys[..., : length + 1, :]
@@ -181,7 +188,7 @@ def talker_graph(talker, *, mode="segmented", capacity=256):
 
 
 @contextmanager
-def accelerate(engine, *, segmented=True, sample=True, max_graphs=4):
+def accelerate(engine, *, segmented=True, sample=True, max_graphs=4, verify_width=None):
     """Scoped CustomVoice optimization. Single-request, inference-only, strict.
 
     Enter after calling eval(). Capture is lazy. Reuse this context for multiple
@@ -189,15 +196,23 @@ def accelerate(engine, *, segmented=True, sample=True, max_graphs=4):
     """
     from contextlib import nullcontext
 
-    from .rvq import residual_graph
+    from .rvq import checked_heads, residual_graph
+
+    if verify_width is not None and sample is not False:
+        raise ValueError("the checked verification path requires sample=False")
 
     model = engine.model
     if model.tts_model_type != "custom_voice":
         raise ValueError("the combined adapter targets CustomVoice checkpoints")
     talker = model.talker
+    residual = (
+        checked_heads(talker, verify_width)
+        if verify_width is not None
+        else residual_graph(talker, sample=sample, max_graphs=max_graphs, strict=True)
+    )
     with (
         torch.inference_mode(),
-        residual_graph(talker, sample=sample, max_graphs=max_graphs, strict=True) as inner,
+        residual as inner,
         talker_graph(talker) if segmented else nullcontext({}) as outer,
     ):
         yield {"residual": inner, "outer": outer}

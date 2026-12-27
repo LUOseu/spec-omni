@@ -1,15 +1,19 @@
-"""Plan or explicitly run local TP=2 SGLang benchmarks, one private server per cell."""
+"""Plan or explicitly run local single- or dual-GPU SGLang benchmarks, one private server per cell."""
 
 import argparse
+import csv
 import http.client
 import itertools
 import json
 import os
+import re
+import shutil
 import signal
 import socket
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -24,18 +28,32 @@ def parse(argv=None):
     parser.add_argument("--preset", choices=("smoke", "train", "eval"), required=True)
     for key in ("model", "manifest", "out", "prior", "policy", "warmup"):
         parser.add_argument("--" + key, type=Path, required=key in ("model", "manifest", "out"))
-    parser.add_argument("--gpus", required=True, help="two physical GPU indices, e.g. 0,1")
+    parser.add_argument(
+        "--gpus", required=True, help="one or two physical GPU indices, e.g. 0 or 0,1"
+    )
+    parser.add_argument(
+        "--abba", action="store_true", help="repeat controls and candidates in ABBA order (eval)"
+    )
+    parser.add_argument(
+        "--cpu-offload-gb",
+        type=int,
+        default=0,
+        help="offload model weights per GPU, disable CUDA graph",
+    )
     parser.add_argument("--port", type=int, default=30000)
     parser.add_argument("--startup-timeout", type=int, default=900)
     parser.add_argument("--selector", choices=SELECTORS, default="triage")
     parser.add_argument(
-        "--methods", nargs="+", choices=(*SELECTORS, "adaptive"), default=["uniform", "merge"]
+        "--methods",
+        nargs="+",
+        choices=(*SELECTORS, "tetris", "adaptive"),
+        default=["uniform", "merge"],
     )
     parser.add_argument(
         "--ratios", nargs="+", type=float, choices=(0.25, 0.5, 0.75, 1.0), default=[0.25, 0.5, 0.75]
     )
     parser.add_argument(
-        "--concurrency", nargs="+", type=int, choices=(1, 4, 8, 16), default=[1, 4, 8, 16]
+        "--concurrency", nargs="+", type=int, choices=(1, 2, 4, 8, 16), default=[1, 4, 8, 16]
     )
     parser.add_argument(
         "--orders",
@@ -47,11 +65,15 @@ def parse(argv=None):
     args = parser.parse_args(argv)
     cards = args.gpus.split(",")
     if (
-        len(cards) != 2
+        len(cards) not in (1, 2)
         or any(not x.isdecimal() or x != str(int(x)) for x in cards)
-        or cards[0] == cards[1]
+        or len(set(cards)) != len(cards)
     ):
-        parser.error("--gpus requires two distinct physical GPU indices")
+        parser.error("--gpus requires one or two distinct physical GPU indices")
+    if args.cpu_offload_gb < 0:
+        parser.error("negative offload size")
+    if args.abba and args.preset != "eval":
+        parser.error("--abba requires --preset eval")
     if not 1024 <= args.port <= 65535 or args.startup_timeout <= 0:
         parser.error("invalid port or timeout")
     triage = (args.preset == "train" and args.selector == "triage") or (
@@ -86,11 +108,23 @@ def plan(args):
     for c, order, cache in itertools.product(args.concurrency, args.orders, args.cache):
         prefix = f"c{c}-{order}-cache-{cache}-"
         control = prefix + "full"
-        runs.append(job(control, "full", None, c, order, cache))
+        if not args.abba:
+            runs.append(job(control, "full", None, c, order, cache))
         for method in args.methods:
             for r in [None] if method == "adaptive" else args.ratios:
                 name = prefix + method + (f"-r{int(r * 100)}" if r else "")
-                runs.append(job(name, method, r, c, order, cache, control))
+                if args.abba:
+                    a1, a2 = name + "-full-1", name + "-full-2"
+                    runs.extend(
+                        [
+                            job(a1, "full", None, c, order, cache),
+                            job(name + "-1", method, r, c, order, cache, a1),
+                            job(name + "-2", method, r, c, order, cache, a2),
+                            job(a2, "full", None, c, order, cache, a1),
+                        ]
+                    )
+                else:
+                    runs.append(job(name, method, r, c, order, cache, control))
     if len({r["name"] for r in runs}) != len(runs):
         raise ValueError("duplicate matrix settings")
     return runs
@@ -135,8 +169,69 @@ def cards(args, path, *, guard):
             raise RuntimeError("requested GPU outside CUDA_VISIBLE_DEVICES")
         selected[index] = uuid
     if set(selected) != set(args.gpus.split(",")):
-        raise RuntimeError("could not verify both requested GPU indices")
+        raise RuntimeError("could not verify all requested GPU indices")
     return ",".join(selected[x] for x in args.gpus.split(","))
+
+
+def timeline(folder, names, samples):
+    """Align a local nvidia-smi CSV with the launcher's fresh marker files.
+
+    Run on the collection host before copying. The device clock string and
+    datetime.timestamp both use the collector's local time zone.
+    """
+    rows = []
+    with samples.open(newline="") as file:
+        for timestamp, used, util in csv.reader(file, skipinitialspace=True):
+            epoch = datetime.strptime(timestamp, "%Y/%m/%d %H:%M:%S.%f").timestamp()
+            rows.append((epoch, int(used), int(util)))
+    output = {}
+    for name in names:
+        start, ready, before, done = (
+            (folder / f"{name}.{suffix}").stat().st_mtime
+            for suffix in ("commands.json", "ready.csv", "before.prom", "done.csv")
+        )
+        if not start < ready <= before < done:
+            raise ValueError(f"invalid marker times for {name}")
+        device = [
+            [round((t - start) * 1000), mem, util] for t, mem, util in rows if start <= t <= done
+        ]
+        if not any(t >= (before - start) * 1000 for t, _, _ in device):
+            raise ValueError(f"missing active device samples for {name}")
+        output[name] = dict(
+            ready_ms=round((ready - start) * 1000),
+            before_ms=round((before - start) * 1000),
+            done_ms=round((done - start) * 1000),
+            device=device,
+        )
+    return output
+
+
+def export_pilot(folder, csv_path, out):
+    """Keep the seven-question QA results and relative telemetry of a completed pilot."""
+    from pulsespec.audio_bench import read_run
+
+    runs = json.loads((folder / "plan.json").read_text())["runs"]
+    prefix = "c1-grouped-cache-on-"
+    names = [run["name"] for run in runs]
+    if (
+        not names
+        or len(set(names)) != len(names)
+        or not all(
+            re.fullmatch(prefix + r"(uniform|triage|tetris)-r(25|50)(-full)?-[12]", n)
+            for n in names
+        )
+    ):
+        raise ValueError("unexpected pilot plan")
+    timings = timeline(folder, names, csv_path)
+    for name in names:
+        rows = read_run(folder / (name + ".jsonl"))
+        if len(rows) != 7 or any(row["task"] != "qa" for row in rows.values()):
+            raise ValueError("expected the seven QA integration prompts")
+    out.mkdir(parents=True, exist_ok=False)
+    for name in names:
+        shutil.copyfile(folder / (name + ".jsonl"), out / (name.removeprefix(prefix) + ".jsonl"))
+    relative = {name.removeprefix(prefix): rows for name, rows in timings.items()}
+    (out / "telemetry.json").write_text(json.dumps(relative, separators=(",", ":")) + "\n")
 
 
 def get(port, route):
@@ -176,6 +271,9 @@ def commands(args, run, port):
     if run["ratio"]:
         shared += ["--ratio", run["ratio"]]
     serve = script("sglang_audio", "serve", "--model", args.model, "--port", port, *shared)
+    serve += ["--tp-size", str(len(args.gpus.split(",")))]
+    if args.cpu_offload_gb:
+        serve += ["--cpu-offload-gb", str(args.cpu_offload_gb)]
     selector = method
     if method == "adaptive":
         serve += ["--policy", str(args.policy)]
@@ -266,7 +364,7 @@ def execute(args, run):
             cards(args, file("done.csv"), guard=False)
         finally:
             stop(proc)
-    if "compare" in cmds:
+    if "compare" in cmds and not args.abba:
         call("compare")
 
 
@@ -304,6 +402,16 @@ def main():
             time.sleep(2)  # Age out the previous server's nvidia-smi utilization sample.
         print(f"[{i}/{len(runs)}] {run['name']}", flush=True)
         execute(args, run)
+        # B2 is paired to A2, which only exists at the end of the block.
+        if args.abba and i % 4 == 0:
+            for cell in runs[i - 3 : i]:
+                with (args.out / (cell["name"] + ".compare.log")).open("x") as log:
+                    subprocess.run(
+                        commands(args, cell, args.port)["compare"],
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        check=True,
+                    )
 
 
 if __name__ == "__main__":

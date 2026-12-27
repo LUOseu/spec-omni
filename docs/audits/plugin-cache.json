@@ -1,0 +1,20 @@
+{
+  "sglang": "1.0.1",
+  "backend": "Transformers audio tower, SGLang chunked embedding cache, CPU FP32",
+  "tensors": 525,
+  "audio_id": "a1f182e62c1d911eb513f8c600bd6459f6b6236fc21af4dc47e4fd6f2a0570ec",
+  "source_tokens": 1442,
+  "kept_tokens": 721,
+  "original_prompt": 1469,
+  "compressed_prompt": 748,
+  "selector": "triage",
+  "selection_sha256": "46da20740d4417262801c1992dcb288c82197f9eb2bcab31fc67a0d8c7964b68",
+  "requests": 3,
+  "chunks_per_request": 2,
+  "encoder_batches": [
+    1,
+    1
+  ],
+  "eviction_before_request": 3,
+  "exact_vs_reference": 3
+}

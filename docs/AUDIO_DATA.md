@@ -86,3 +86,32 @@ Grouping by content prevents an identical exported WAV from appearing in two
 training partitions. Different excerpts of the same original video may have
 different hashes. YODAS does not expose a source-video ID in these rows.
 The benchmark and training steps add model-specific features separately.
+
+## Can I reuse a manifest made on another system?
+
+Freeze one export before running comparisons. On the [MMAU mini shard](https://huggingface.co/datasets/gamma-lab-umd/MMAU-test-mini/tree/ccd9696c0111ea7060827598f310558df0b71b0a),
+we verified the same 1,213,407,227 source bytes on both hosts. The SHA-256
+was `54b76f440db843546f9ad49a1518cc22371f63a266f034ba6bd4343b7b6fde86`.
+All 1,000 questions, answer letters and groups of repeated recordings
+matched. The exported WAV hashes differed for 41 of 904 recordings,
+affecting 46 questions. Across 207,702,234 mono samples, 9,923 differed by
+one signed PCM16 unit. This is enough to change a content-based cache key.
+
+The [digest and sample comparison](audits/mmau-inputs.json) records the first
+change and the maximum absolute difference for each affected recording.
+We checked equality by file digest and decoded the mismatched pairs. Both
+hosts used SciPy 1.17.1, PyArrow 27.0.0 and libsndfile 1.2.2. macOS arm64
+used NumPy 2.2.6 and SoundFile 0.14.0. Linux x86-64 used NumPy 2.4.6 and
+SoundFile 0.13.1. The comparison cannot isolate which dependency or CPU
+path caused the change. The serving experiment uses the Linux export for
+every arm. Its manifest SHA-256 is
+`6dce458195af28798694d2f0386e7e0e9335f7b5bed0f548f46d0c9655453d93`.
+
+```bash
+python scripts/compare_audio_inputs.py data/first/mmau.jsonl data/second/mmau.jsonl \
+  --out runs/pcm-inputs.json
+```
+
+Different recording digests return 1, including WAV header changes.
+The comparator checks grouping, duration, question identity and file
+checksums before reporting PCM deltas. Invalid pairs return 2.

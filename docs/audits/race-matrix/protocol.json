@@ -1,0 +1,135 @@
+{
+  "dataset": "race",
+  "runs": [
+    {
+      "name": "native",
+      "method": "native",
+      "ratio": null,
+      "baseline": null
+    },
+    {
+      "name": "full-1",
+      "method": "full",
+      "ratio": null,
+      "baseline": "native"
+    },
+    {
+      "name": "uniform-50-1",
+      "method": "uniform",
+      "ratio": 0.5,
+      "baseline": "full-1"
+    },
+    {
+      "name": "uniform-25-1",
+      "method": "uniform",
+      "ratio": 0.25,
+      "baseline": "full-1"
+    },
+    {
+      "name": "triage-50-1",
+      "method": "triage",
+      "ratio": 0.5,
+      "baseline": "full-1"
+    },
+    {
+      "name": "triage-25-1",
+      "method": "triage",
+      "ratio": 0.25,
+      "baseline": "full-1"
+    },
+    {
+      "name": "tetris-50-1",
+      "method": "tetris",
+      "ratio": 0.5,
+      "baseline": "full-1"
+    },
+    {
+      "name": "tetris-25-1",
+      "method": "tetris",
+      "ratio": 0.25,
+      "baseline": "full-1"
+    },
+    {
+      "name": "tetris-25-2",
+      "method": "tetris",
+      "ratio": 0.25,
+      "baseline": "full-2"
+    },
+    {
+      "name": "tetris-50-2",
+      "method": "tetris",
+      "ratio": 0.5,
+      "baseline": "full-2"
+    },
+    {
+      "name": "triage-25-2",
+      "method": "triage",
+      "ratio": 0.25,
+      "baseline": "full-2"
+    },
+    {
+      "name": "triage-50-2",
+      "method": "triage",
+      "ratio": 0.5,
+      "baseline": "full-2"
+    },
+    {
+      "name": "uniform-25-2",
+      "method": "uniform",
+      "ratio": 0.25,
+      "baseline": "full-2"
+    },
+    {
+      "name": "uniform-50-2",
+      "method": "uniform",
+      "ratio": 0.5,
+      "baseline": "full-2"
+    },
+    {
+      "name": "full-2",
+      "method": "full",
+      "ratio": null,
+      "baseline": "native"
+    }
+  ],
+  "levels": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "cpu_offload_gb": 30,
+  "quality_concurrency": 16,
+  "native_concurrency": 1,
+  "cache": "on, flushed between runs",
+  "manifest": "94ed6171c09eb2a530434f04a1c72a82a913e15ae238977705809393186886a9",
+  "warmup": null,
+  "model_config": "eab5093d47807aaf894119506b238b2b1cee70d08456e894fee9a012d88f2e0d",
+  "prior": "e754c56fbc0ed44955d11be137f3e4590d7239dd0c1db3897cb24a9e18b5eadd",
+  "records": [
+    2,
+    16,
+    50
+  ],
+  "samples": {
+    "0d9130706f421ec6b90ee6da62e13d0538a679c0b84e1114534a0de169cbf032": 1672000,
+    "2a4dfa438abf412d02d268cc6ea141f645a3c529639c2f5fe34b700da3ebf195": 1411600,
+    "2be96ffb646661c0db740b8310b2d7a64b42c32a2c2c837496630641e3584fe9": 1281600,
+    "2ca1a2e57124348d7ba26fecad01877fc0c3efa54d10231800de8ebbe5c7456e": 602000,
+    "35e5deb1b366665f4b65d8230eef271b8985f54ebc8b269ab6c6810ead907f8f": 1845200,
+    "48ade9d4e0b35d887919eb5be1ecde665b926cf3334ac98018492e31ae59a5ef": 1286000,
+    "4ba0d98464bb3b6174bd132ce221f73c20b701fe4dd4ba884ad64eeae78c8c08": 1696400,
+    "4f75fc040bdcd888ff9802cb3a9576753883e581dc04ac638ffbf9aa20ac2e04": 1402400,
+    "5c8a5c7e343fa9ae01a3aed07c1518976621c318987421c3d6829b90943a8023": 1561600,
+    "6a477da5bf3a0752e6ae4d6473561efe89ebbe133ea3b270819f8a119b8e6277": 1491200,
+    "716079877c930c1c095f4ab892b4ccebe2ed4b4c8ffb4f958b63d38fa6c28ec5": 732400,
+    "91549f4c52ece9789ff1ec0f411140ef306eca8dccc9bf7900e8f943ddd76f64": 1332400,
+    "a07f0d63531cce8f07e3301b9f6d4f5b9b29b4fe06809b5db249f4069fcfdb34": 1308800,
+    "a7dc4f455112f3a0a10fbfaecd2f1daa8b4b9f9c0ee63dc1e992190036bfbe46": 1631600,
+    "a82763cf117e7f8f91394e42a0b844f5449bffc42121536ad155a2d5c75839df": 1739600,
+    "b29f72580c663ad69ea74e5bce88d46a735158a106a806146d67f725bcee662f": 835600,
+    "c8ef6ba343c85d8b5973bc153b3e72cb5fd6970cdbed281f36bd3ef41902a66d": 1784800,
+    "de2e55c5604418d3a5466616fa99a8dd29b95a8cc63c5f2c670625365db36f24": 1097600
+  }
+}

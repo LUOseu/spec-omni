@@ -1,0 +1,9 @@
+{
+  "subset": "mmau-test-mini",
+  "repo": "gamma-lab-umd/MMAU-test-mini",
+  "revision": "ccd9696c0111ea7060827598f310558df0b71b0a",
+  "limit": null,
+  "questions": 1000,
+  "recordings": 904,
+  "sha256": "6dce458195af28798694d2f0386e7e0e9335f7b5bed0f548f46d0c9655453d93"
+}

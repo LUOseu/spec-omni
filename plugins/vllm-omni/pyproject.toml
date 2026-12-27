@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulsespec-vllm-omni-audio"
+version = "0.3.0.dev0"
+description = "Experimental Qwen3-Omni audio prefill compression for vLLM-Omni"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+  "pulsespec-audit[audio]>=0.3.0.dev0,<0.4",
+  "vllm-omni==0.34.0; platform_system == 'Linux'",
+  "vllm==0.34.0; platform_system == 'Linux'",
+]
+
+[project.entry-points."vllm.general_plugins"]
+pulsespec_omni_audio = "pulsespec_vllm_omni:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]

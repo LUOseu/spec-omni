@@ -1,0 +1,93 @@
+{
+  "verdict": "MATCHES_CORRECT",
+  "expected": "PXYRaTcE",
+  "mode": "ngram",
+  "traces": [
+    {
+      "prompt": "SPXVWWVS",
+      "path": "PXYRaTcE",
+      "first_wrong": null,
+      "counts": {
+        "spec_accept_rate": 0.08333333333333333,
+        "spec_accept_length": 1.3333333333333333,
+        "spec_num_correct_drafts": 1,
+        "spec_num_proposed_drafts": 12,
+        "spec_verify_ct": 6,
+        "spec_correct_drafts_histogram": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "prompt": "SPXYWWVS",
+      "path": "PXYRaTcE",
+      "first_wrong": null,
+      "counts": {
+        "spec_accept_rate": 0.08333333333333333,
+        "spec_accept_length": 1.3333333333333333,
+        "spec_num_correct_drafts": 1,
+        "spec_num_proposed_drafts": 12,
+        "spec_verify_ct": 6,
+        "spec_correct_drafts_histogram": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "prompt": "SPWWVS",
+      "path": "PXYRaTcE",
+      "first_wrong": null,
+      "counts": {
+        "spec_accept_rate": 0.08333333333333333,
+        "spec_accept_length": 1.3333333333333333,
+        "spec_num_correct_drafts": 1,
+        "spec_num_proposed_drafts": 12,
+        "spec_verify_ct": 6,
+        "spec_correct_drafts_histogram": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "prompt": "SPXVWSPXVWSPXVWSPXVWSPXVWSPXVWWVS",
+      "path": "PXYRaTcE",
+      "first_wrong": null,
+      "counts": {
+        "spec_accept_rate": 0.08333333333333333,
+        "spec_accept_length": 1.3333333333333333,
+        "spec_num_correct_drafts": 1,
+        "spec_num_proposed_drafts": 12,
+        "spec_verify_ct": 6,
+        "spec_correct_drafts_histogram": [
+          5,
+          1
+        ]
+      }
+    }
+  ],
+  "version": "1.0.1",
+  "hardware": "NVIDIA RTX A6000",
+  "torch": "2.15.0+cu132",
+  "settings": {
+    "random_seed": 17,
+    "skip_tokenizer_init": true,
+    "disable_multimodal": true,
+    "disable_prefill_cuda_graph": true,
+    "disable_decode_cuda_graph": true,
+    "attention_backend": "triton",
+    "dtype": "bfloat16",
+    "context_length": 128,
+    "max_running_requests": 4,
+    "max_total_tokens": 2048,
+    "mem_fraction_static": 0.15,
+    "disable_radix_cache": true,
+    "log_level": "warning",
+    "speculative_algorithm": "NGRAM",
+    "speculative_num_draft_tokens": 3,
+    "speculative_ngram_min_bfs_breadth": 1,
+    "speculative_ngram_max_bfs_breadth": 1
+  }
+}

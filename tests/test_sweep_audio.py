@@ -139,3 +139,66 @@ def test_local_server_cleanup(tmp_path, monkeypatch, fail):
         assert (tmp_path / "native.after.prom").read_bytes() == b"/metrics"
     assert child[0].returncode == -signal.SIGTERM
     assert (tmp_path / "native.commands.json").is_file()
+
+
+def test_cpu_offload_is_explicit_and_propagates(tmp_path):
+    native = sweep.parse(options(tmp_path))
+    command = sweep.commands(native, sweep.plan(native)[0], 30004)["server"]
+    assert "--cpu-offload-gb" not in command
+    args = sweep.parse(options(tmp_path, "smoke", "--gpus", "1", "--cpu-offload-gb", "28"))
+    for job in sweep.plan(args):
+        command = sweep.commands(args, job, 30004)["server"]
+        assert command[command.index("--cpu-offload-gb") + 1] == "28"
+        assert command[command.index("--tp-size") + 1] == "1"
+    with pytest.raises(SystemExit):
+        sweep.parse(options(tmp_path, "smoke", "--cpu-offload-gb", "-1"))
+
+
+def test_pilot_timing_keeps_relative_samples_and_rejects_missing_monitor(tmp_path):
+    import os
+    from datetime import datetime
+
+    times = [datetime(2026, 12, 27, 8, 1, i) for i in range(10)]
+    for suffix, i in [("commands.json", 1), ("ready.csv", 4), ("before.prom", 5), ("done.csv", 8)]:
+        path = tmp_path / ("arm." + suffix)
+        path.touch()
+        t = times[i].timestamp()
+        os.utime(path, (t, t))
+    csv = tmp_path / "nvidia.csv"
+    csv.write_text(
+        "".join(f"{t:%Y/%m/%d %H:%M:%S}.000, {200 + i}, {i * 5}\n" for i, t in enumerate(times))
+    )
+    rows = sweep.timeline(tmp_path, ["arm"], csv)
+    assert rows["arm"] == dict(
+        ready_ms=3000,
+        before_ms=4000,
+        done_ms=7000,
+        device=[[i * 1000, 201 + i, 5 * (i + 1)] for i in range(8)],
+    )
+    csv.write_text(csv.read_text().splitlines()[0] + "\n")
+    with pytest.raises(ValueError):
+        sweep.timeline(tmp_path, ["arm"], csv)
+
+
+def test_export_pilot_only_keeps_qa_and_relative_device_samples(tmp_path, monkeypatch):
+    import shutil
+
+    root = SCRIPT.parents[1]
+    raw = root / "docs/audits/omni/full.jsonl"
+    original = tmp_path / "source"
+    original.mkdir()
+    name = "c1-grouped-cache-on-triage-r50-full-1"
+    (original / "plan.json").write_text(json.dumps({"runs": [{"name": name}]}))
+    shutil.copyfile(raw, original / (name + ".jsonl"))
+    (original / (name + ".server.log")).write_text("private")
+    monkeypatch.setattr(sweep, "timeline", lambda folder, names, samples: {name: {"sample": 1}})
+    out = tmp_path / "export"
+    sweep.export_pilot(original, tmp_path / "nvidia.csv", out)
+    assert sorted(p.name for p in out.iterdir()) == ["telemetry.json", "triage-r50-full-1.jsonl"]
+    assert json.loads((out / "telemetry.json").read_text()) == {"triage-r50-full-1": {"sample": 1}}
+    assert (out / "triage-r50-full-1.jsonl").read_bytes() == raw.read_bytes()
+    with pytest.raises(FileExistsError):
+        sweep.export_pilot(original, tmp_path / "nvidia.csv", out)
+    (original / "plan.json").write_text(json.dumps({"runs": [{"name": "../sibling"}]}))
+    with pytest.raises(ValueError):
+        sweep.export_pilot(original, tmp_path / "nvidia.csv", tmp_path / "unsafe")

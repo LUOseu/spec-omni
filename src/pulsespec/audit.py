@@ -88,7 +88,10 @@ def latency(samples, deadline=None):
 
 
 def compare(reference, candidate, deadline=None):
-    a, b = read_traces(reference), read_traces(candidate)
+    return compare_records(read_traces(reference), read_traces(candidate), deadline)
+
+
+def compare_records(a, b, deadline=None):
     if a.keys() != b.keys():
         raise ValueError(
             f"unpaired requests: missing={sorted(a.keys() - b.keys())}, extra={sorted(b.keys() - a.keys())}"

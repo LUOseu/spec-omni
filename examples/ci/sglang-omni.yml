@@ -1,0 +1,38 @@
+name: Audit SGLang-Omni speech
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: Artifact containing reference.jsonl, candidate.jsonl and streams.jsonl
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  speech:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.artifact }}
+          path: measured
+      - uses: LUOseu/spec-omni@feat/pulsespec-auditor
+        id: codes
+        with:
+          args: '["audit-tts","measured/reference.jsonl","measured/candidate.jsonl"]'
+      - uses: LUOseu/spec-omni@feat/pulsespec-auditor
+        id: streams
+        if: success() || failure()
+        with:
+          # Example budgets. Set these to the service's agreed targets.
+          args: '["audit-tts","--streams","measured/streams.jsonl","--ttfa-ms","200","--max-stall-rate","0.01"]'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: speech-audit
+          path: |
+            ${{ steps.codes.outputs.report }}
+            ${{ steps.streams.outputs.report }}

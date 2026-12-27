@@ -1,0 +1,6 @@
+{"group": "a", "expected": [2], "packed_equal": true, "observed": [2], "expected_tokens": 1, "observed_tokens": 1}
+{"group": "b", "expected": [2, 1], "packed_equal": true, "observed": [3], "expected_tokens": 2, "observed_tokens": 1}
+{"group": "aa", "expected": [2, 2], "packed_equal": true, "observed": [2, 2], "expected_tokens": 2, "observed_tokens": 2}
+{"group": "bb", "expected": [2, 1, 2, 1], "packed_equal": true, "observed": [3, 3], "expected_tokens": 4, "observed_tokens": 2}
+{"group": "ab", "expected": [2, 2, 1], "packed_equal": true, "observed": [2, 3], "expected_tokens": 3, "observed_tokens": 2}
+{"group": "ba", "expected": [2, 1, 2], "packed_equal": true, "observed": [3, 2], "expected_tokens": 3, "observed_tokens": 2}

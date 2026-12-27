@@ -26,7 +26,8 @@ from transformers.models.qwen3_omni_moe.modeling_qwen3_omni_moe import (
 )
 
 from pulsespec.audio_bench import read_manifest
-from pulsespec.audio_budget import METHODS, compress, keep_count, load_prior
+from pulsespec.audio_budget import METHODS, compress, keep_count, load_prior, transition_indices
+from pulsespec.sglang_audio import encode_clip
 
 
 def branch_layout(prefix, lengths):
@@ -116,6 +117,7 @@ def prepare(args, cfg, processor, read):
         raise ValueError("use 1–8 recordings for the CPU probe")
     tower, _ = load_encoder(args.model, "cpu")
     clips = {}
+    middle = {}
     for name, rows in grouped.items():
         samples = waveform(rows[0]["audio"])
         batch = processor.feature_extractor(
@@ -129,7 +131,13 @@ def prepare(args, cfg, processor, read):
         mel = batch.input_features[0]
         if abs(mel.size(1) - len(samples) / 160) >= 1:
             raise ValueError("unexpected frame count or truncated audio")
-        encoded = tower(mel, feature_lens=torch.tensor([mel.size(1)])).last_hidden_state
+        encoded, middle[name] = encode_clip(
+            tower, mel, torch.tensor([mel.size(1)]), capture_middle=args.tetris
+        )
+        if args.tetris and (
+            len(middle[name]) != len(encoded) or not torch.isfinite(middle[name]).all()
+        ):
+            raise ValueError("invalid intermediate states")
         if not torch.isfinite(encoded).all():
             raise ValueError("nonfinite audio embedding")
         clips[name] = encoded
@@ -147,6 +155,10 @@ def prepare(args, cfg, processor, read):
             for r in args.ratios:
                 values, _ = compress(encoded, keep_count(len(encoded), r), method, prior)
                 inputs.append((f"{method}_{int(r * 100)}", values))
+        if args.tetris:
+            for r in args.ratios:
+                indices = transition_indices(middle[name], keep_count(len(encoded), r))
+                inputs.append((f"tetris_{int(r * 100)}", encoded.index_select(0, indices)))
         if args.wrong_audio:
             if len(grouped) == 1:
                 raise ValueError("need a second recording for the wrong-audio control")
@@ -249,6 +261,11 @@ def run(args):
         manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
         prior_sha256=hashlib.sha256(args.prior.read_bytes()).hexdigest(),
         questions=answers,
+        **(
+            {"transition_layer_index": (cfg.audio_config.encoder_layers - 1) // 2}
+            if args.tetris
+            else {}
+        ),
     )
 
 
@@ -256,6 +273,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ["model", "manifest", "prior", "out"]:
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument(
+        "--tetris", action="store_true", help="also rank by mid-encoder transition scores"
+    )
     parser.add_argument("--wrong-audio", action="store_true")
     parser.add_argument("--check-serial", action="store_true")
     parser.add_argument("--ratios", nargs="+", type=float, choices=(0.25, 0.5, 0.75), default=[0.5])

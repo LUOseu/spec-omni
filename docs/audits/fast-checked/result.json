@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "load_s": 7.757516848971136,
+    "device": "NVIDIA GeForce RTX 3090",
+    "torch": "2.8.0+cu128",
+    "mode": "codes",
+    "dtype": "bfloat16",
+    "versions": {
+      "faster-qwen3-tts": "0.5.4",
+      "qwen-tts-hf": "0.1.1.post1",
+      "transformers": "5.15.1"
+    },
+    "limit": 12,
+    "do_sample": false,
+    "seeds": [
+      17,
+      41
+    ],
+    "peak_allocated_bytes": 2448105472
+  },
+  "report": {
+    "verdict": "DIVERGED",
+    "requests": 16,
+    "exact": 0,
+    "first_differences": [
+      {
+        "id": "prompt-0/seed-17",
+        "kind": "codebook",
+        "frame": 1,
+        "book": 13,
+        "reference": 344,
+        "candidate": 1484
+      },
+      {
+        "id": "prompt-0/seed-41",
+        "kind": "codebook",
+        "frame": 1,
+        "book": 13,
+        "reference": 344,
+        "candidate": 1484
+      },
+      {
+        "id": "prompt-1/seed-17",
+        "kind": "codebook",
+        "frame": 1,
+        "book": 1,
+        "reference": 1782,
+        "candidate": 506
+      },
+      {
+        "id": "prompt-1/seed-41",
+        "kind": "codebook",
+        "frame": 1,
+        "book": 1,
+        "reference": 1782,
+        "candidate": 506
+      },
+      {
+        "id": "prompt-2/seed-17",
+        "kind": "codebook",
+        "frame": 2,
+        "book": 7,
+        "reference": 416,
+        "candidate": 130
+      },
+      {
+        "id": "prompt-2/seed-41",
+        "kind": "codebook",
+        "frame": 2,
+        "book": 7,
+        "reference": 416,
+        "candidate": 130
+      },
+      {
+        "id": "prompt-3/seed-17",
+        "kind": "codebook",
+        "frame": 3,
+        "book": 9,
+        "reference": 124,
+        "candidate": 47
+      },
+      {
+        "id": "prompt-3/seed-41",
+        "kind": "codebook",
+        "frame": 3,
+        "book": 9,
+        "reference": 124,
+        "candidate": 47
+      },
+      {
+        "id": "prompt-4/seed-17",
+        "kind": "codebook",
+        "frame": 2,
+        "book": 7,
+        "reference": 1777,
+        "candidate": 1814
+      },
+      {
+        "id": "prompt-4/seed-41",
+        "kind": "codebook",
+        "frame": 2,
+        "book": 7,
+        "reference": 1777,
+        "candidate": 1814
+      },
+      {
+        "id": "prompt-5/seed-17",
+        "kind": "codebook",
+        "frame": 0,
+        "book": 13,
+        "reference": 2027,
+        "candidate": 344
+      },
+      {
+        "id": "prompt-5/seed-41",
+        "kind": "codebook",
+        "frame": 0,
+        "book": 13,
+        "reference": 2027,
+        "candidate": 344
+      },
+      {
+        "id": "prompt-6/seed-17",
+        "kind": "codebook",
+        "frame": 1,
+        "book": 12,
+        "reference": 527,
+        "candidate": 706
+      },
+      {
+        "id": "prompt-6/seed-41",
+        "kind": "codebook",
+        "frame": 1,
+        "book": 12,
+        "reference": 527,
+        "candidate": 706
+      },
+      {
+        "id": "prompt-7/seed-17",
+        "kind": "codebook",
+        "frame": 3,
+        "book": 15,
+        "reference": 271,
+        "candidate": 1142
+      },
+      {
+        "id": "prompt-7/seed-41",
+        "kind": "codebook",
+        "frame": 3,
+        "book": 15,
+        "reference": 271,
+        "candidate": 1142
+      }
+    ]
+  }
+}

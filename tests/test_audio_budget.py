@@ -21,7 +21,9 @@ from pulsespec.audio_budget import (
 torch = pytest.importorskip("torch")
 np = pytest.importorskip("numpy")
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("train_budget", ROOT / "scripts/train_budget.py")
+spec = importlib.util.spec_from_file_location(
+    "train_budget", ROOT / "experiments/bandit/train_budget.py"
+)
 trainer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trainer)
 

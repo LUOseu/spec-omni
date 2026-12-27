@@ -1,0 +1,501 @@
+{
+  "reference_sha256": "724811880d47f7c009d055932aa211bc8b88f576c719e23770f1c1d6df77706a",
+  "candidate_sha256": "6dce458195af28798694d2f0386e7e0e9335f7b5bed0f548f46d0c9655453d93",
+  "questions": 1000,
+  "recordings": 904,
+  "samples": 207702234,
+  "unequal": [
+    {
+      "reference_hash": "e870e0566ef445174c43d98f3245409cb9270aa226a759ee6fa0099ca221f5fa",
+      "candidate_hash": "0ac822249996e4b0407b38d02d964f11cf19f26a2b9b6d96bfdd91a9e12c8abb",
+      "samples": 480654,
+      "different": 199,
+      "maximum": 1,
+      "first": {
+        "offset": 8100,
+        "reference": -5322,
+        "candidate": -5323
+      }
+    },
+    {
+      "reference_hash": "66a0d27f493d3fdb9854bb0f92b5e3eaec170b80a856c4a1333c310ee33a699b",
+      "candidate_hash": "bb2002369ced5ef1460ed320ec2592b9fdcf57811641993b01db8e20bd4d8e1f",
+      "samples": 480654,
+      "different": 127,
+      "maximum": 1,
+      "first": {
+        "offset": 4295,
+        "reference": -8365,
+        "candidate": -8364
+      }
+    },
+    {
+      "reference_hash": "10b73f27b5de3f12962f9c233eccffa7a3c151ddb1dd8beea6f05e0f8a20ba65",
+      "candidate_hash": "87025d5e5fc7a7df45949d87844fed506a7b98480789b8b31b9e55fa9a7a043f",
+      "samples": 480654,
+      "different": 82,
+      "maximum": 1,
+      "first": {
+        "offset": 27344,
+        "reference": -521,
+        "candidate": -520
+      }
+    },
+    {
+      "reference_hash": "937cf7769d98eeaa538abcc413f8a4711739eb1a6fac9ef27d7b2b8f36241bc6",
+      "candidate_hash": "fc4560a117a60573ddb2bfedd3e164ab90d8d1177564166ccde9cd06b65f911a",
+      "samples": 480384,
+      "different": 206,
+      "maximum": 1,
+      "first": {
+        "offset": 26092,
+        "reference": -91,
+        "candidate": -92
+      }
+    },
+    {
+      "reference_hash": "12186e133c52622c0c33a290969305676a650704fc909d9c063e717091502dfb",
+      "candidate_hash": "46b1f541e95a5e6745c54fc05d0eb2361824df322a5c08845149ae28575be265",
+      "samples": 480654,
+      "different": 192,
+      "maximum": 1,
+      "first": {
+        "offset": 7717,
+        "reference": 1388,
+        "candidate": 1389
+      }
+    },
+    {
+      "reference_hash": "db96a082b54e31fc53edc1c06656303820bcbbbf5b395354ac3b251ca03cd4bb",
+      "candidate_hash": "036d42f43a9dcf189c9c47ed4d8b48aa07e3b4548965dce15ad3d4f209d94bdd",
+      "samples": 480654,
+      "different": 170,
+      "maximum": 1,
+      "first": {
+        "offset": 50037,
+        "reference": -4949,
+        "candidate": -4950
+      }
+    },
+    {
+      "reference_hash": "ffc3387115efabe65d64ad8764376999c8671f94be2ca18a2821fffa65edad43",
+      "candidate_hash": "914e90fe1af765b4500bbaf6f2f2a5a43d2988286044b0a23368fb3a912bd57d",
+      "samples": 480654,
+      "different": 126,
+      "maximum": 1,
+      "first": {
+        "offset": 20966,
+        "reference": -45,
+        "candidate": -46
+      }
+    },
+    {
+      "reference_hash": "577cce7a208b0f674a5ab7d97df08eaa661780a4125a4deecfc2df5807770f02",
+      "candidate_hash": "21c3d2a79e6786d8726a41837f63e9add88bd5fa9e5869ee596ee407caf578a2",
+      "samples": 480654,
+      "different": 146,
+      "maximum": 1,
+      "first": {
+        "offset": 14854,
+        "reference": -2212,
+        "candidate": -2213
+      }
+    },
+    {
+      "reference_hash": "4a59039bfdfecdb5d97798955d89a40a226e9df2aa76583fac71f86b41697539",
+      "candidate_hash": "0cce74a2daa01717ee20175f8ad690307a9a6c103d6de1ea1ed957d4f91f730e",
+      "samples": 480654,
+      "different": 306,
+      "maximum": 1,
+      "first": {
+        "offset": 13965,
+        "reference": 493,
+        "candidate": 494
+      }
+    },
+    {
+      "reference_hash": "017d86915b3cbc8424bf8ad9367eb871af32936b1bbd53aeb54fdfbd4c1f2bd1",
+      "candidate_hash": "997f50a0f2fc66e950503ff12d2772910b5ddcc9ff86865e343b066789cbd90a",
+      "samples": 480654,
+      "different": 241,
+      "maximum": 1,
+      "first": {
+        "offset": 6140,
+        "reference": -1924,
+        "candidate": -1923
+      }
+    },
+    {
+      "reference_hash": "150f0aff06e325ebdbde59060495ab6bb28dd2d2f10a1dd82e6096371bce7bbc",
+      "candidate_hash": "a2f10793840b877c4f8f9d6db41e22dc80b7dce83a596f31010e5933498d699c",
+      "samples": 480654,
+      "different": 231,
+      "maximum": 1,
+      "first": {
+        "offset": 8034,
+        "reference": -4018,
+        "candidate": -4017
+      }
+    },
+    {
+      "reference_hash": "1060cddcf9967d82c3f6806e2072dc6d44a0cb071c5b22a39c959e715755ca7a",
+      "candidate_hash": "20c60e8acacdeadca87af63ba09fde2e2ab8182b7ed169a2ae48397c12a651d6",
+      "samples": 480654,
+      "different": 73,
+      "maximum": 1,
+      "first": {
+        "offset": 18067,
+        "reference": 582,
+        "candidate": 583
+      }
+    },
+    {
+      "reference_hash": "b7f61eeef3ed59e96032a699bd8ccc9f7bf785642b3e45b3d77935e0e45b01d8",
+      "candidate_hash": "9a514663ab9fe485f988f59b73aedc8638d790b4acfcff9abe83f14019a3eb72",
+      "samples": 480654,
+      "different": 459,
+      "maximum": 1,
+      "first": {
+        "offset": 3948,
+        "reference": 6770,
+        "candidate": 6769
+      }
+    },
+    {
+      "reference_hash": "5fee40e4db4dc154f8444915833d1f3a4fbe0b9e00145cb6c889b9cd77f09204",
+      "candidate_hash": "66a16fc43ceaf6de0cb3d233bbc692092a15996fa792717b83e22e8d87483a87",
+      "samples": 480654,
+      "different": 156,
+      "maximum": 1,
+      "first": {
+        "offset": 3610,
+        "reference": 3729,
+        "candidate": 3728
+      }
+    },
+    {
+      "reference_hash": "1488298dbb89612d547f5af78b6d51d329c6e80223d74836e900f7f5652f9f34",
+      "candidate_hash": "9880705847a35c75ff4e27520abf1c6801d79ad4226fcbe3df8171b2eb330570",
+      "samples": 480654,
+      "different": 164,
+      "maximum": 1,
+      "first": {
+        "offset": 46990,
+        "reference": 703,
+        "candidate": 702
+      }
+    },
+    {
+      "reference_hash": "ece8047971342aa6bfe0f34009765a13fcc033ba979abb8b3aeea6044c65e408",
+      "candidate_hash": "231e2aceb3a1da12406a0574d4e5025b32981c278e2d37b15abcc99000042648",
+      "samples": 480654,
+      "different": 201,
+      "maximum": 1,
+      "first": {
+        "offset": 15644,
+        "reference": 960,
+        "candidate": 959
+      }
+    },
+    {
+      "reference_hash": "60f868b261ec5d9b8d8adcf6d224bee93f231c54e0a4148fb9716d1fcf0ea670",
+      "candidate_hash": "2be9c6a076fd92352b1341a12640034d9a91f5bc694d33922e436df78155e17d",
+      "samples": 480654,
+      "different": 111,
+      "maximum": 1,
+      "first": {
+        "offset": 17550,
+        "reference": -102,
+        "candidate": -101
+      }
+    },
+    {
+      "reference_hash": "09ab064e4252f4b1d24e7d1bae7d77c9585094489731112c8b1fc361de83011d",
+      "candidate_hash": "81b3acf75581f16c713d104febee0a558b060337daf17078d6a793b441ae9b39",
+      "samples": 480654,
+      "different": 9,
+      "maximum": 1,
+      "first": {
+        "offset": 36819,
+        "reference": 582,
+        "candidate": 583
+      }
+    },
+    {
+      "reference_hash": "8cacb73439f8ed73eed9eb93d929d8ad62b6a530ee6566c24309aa0b3993cdaf",
+      "candidate_hash": "a2b2608060bb6e7aa396fb670234ba4dc843bd37240f031a63fec423ef516067",
+      "samples": 480654,
+      "different": 252,
+      "maximum": 1,
+      "first": {
+        "offset": 9996,
+        "reference": -156,
+        "candidate": -157
+      }
+    },
+    {
+      "reference_hash": "afbfdf42b6bd03877db24a3b2f118ac5a0bcab331d305be2d9b1931de7f74950",
+      "candidate_hash": "fd1dea2024d60fd039be8e37a468a1ed479752aa51afbf1fe688ee020e7b34c1",
+      "samples": 480654,
+      "different": 476,
+      "maximum": 1,
+      "first": {
+        "offset": 11261,
+        "reference": -615,
+        "candidate": -614
+      }
+    },
+    {
+      "reference_hash": "dbbbc3d7d36bb4b18de088bb0c7cd15e34fc2e6facc4c083255154fc4b6cc927",
+      "candidate_hash": "5be51d007506406fbd36402dfc2a672a87e74f70277fc563450a6263280077cf",
+      "samples": 480654,
+      "different": 44,
+      "maximum": 1,
+      "first": {
+        "offset": 32930,
+        "reference": -66,
+        "candidate": -67
+      }
+    },
+    {
+      "reference_hash": "124f9d5b140274a51658b77ff6eae1326d913f9cecc05f2c38e7f68a65d37757",
+      "candidate_hash": "2fcf857dc1f5478849a4216c00b25505f372ec3449ebaa6b2bead0023827c799",
+      "samples": 480654,
+      "different": 138,
+      "maximum": 1,
+      "first": {
+        "offset": 66646,
+        "reference": 2549,
+        "candidate": 2550
+      }
+    },
+    {
+      "reference_hash": "2163f9d6342ade99877cde3d0352a136d32f8a556e952cfb5a0f4c5edb1b8a10",
+      "candidate_hash": "6e51f30f0069e161a8942969fd7d4a525ba1578939bd51baf549a969249fd1e2",
+      "samples": 480654,
+      "different": 432,
+      "maximum": 1,
+      "first": {
+        "offset": 8218,
+        "reference": -1089,
+        "candidate": -1088
+      }
+    },
+    {
+      "reference_hash": "8b46ac49fc513a4b37aeec1b1aaa182ff19d05cc62aa57d4f0fd86f2001abe08",
+      "candidate_hash": "8f3c7d17d9c579a9a59da4c4271f018faab08e17f84058f00a16d45ecaa315be",
+      "samples": 480654,
+      "different": 21,
+      "maximum": 1,
+      "first": {
+        "offset": 29470,
+        "reference": 854,
+        "candidate": 855
+      }
+    },
+    {
+      "reference_hash": "c465e792560675ede4c7fbfbfee63cf2dd64ec0325e52c5d679eda6464f5abcb",
+      "candidate_hash": "0c44d48b64be0479a98bcd6b80bdb9cfc74e89d1a7540d193856257606e0f008",
+      "samples": 480654,
+      "different": 353,
+      "maximum": 1,
+      "first": {
+        "offset": 10557,
+        "reference": 1530,
+        "candidate": 1531
+      }
+    },
+    {
+      "reference_hash": "2f064f1648617454ccd0f089193331d1042bacbd2322951b8dae5692555b0fee",
+      "candidate_hash": "a3a6079a43d4888a06ae44370b072baacda669bd425030cab8d2695a8356b284",
+      "samples": 480654,
+      "different": 375,
+      "maximum": 1,
+      "first": {
+        "offset": 3527,
+        "reference": -5613,
+        "candidate": -5612
+      }
+    },
+    {
+      "reference_hash": "6e92c34c99d8cb30d7beb8e7cd5d883aafb6b507838cf70d6cd329ba1a02ed5f",
+      "candidate_hash": "741507c53b323a75383898d6fe97f12bc3ee11c12b62e0855226a8214806fcec",
+      "samples": 480044,
+      "different": 294,
+      "maximum": 1,
+      "first": {
+        "offset": 3963,
+        "reference": -8649,
+        "candidate": -8650
+      }
+    },
+    {
+      "reference_hash": "d919b8bb3fbb9ae58c40dbee6f9e6c1193fe9727968ae6dd11f2886442908fb3",
+      "candidate_hash": "c39767d5a7e76dc238a518200cd4c7dc60d6b37775425e937d92b68b344e930f",
+      "samples": 480044,
+      "different": 146,
+      "maximum": 1,
+      "first": {
+        "offset": 3741,
+        "reference": 2232,
+        "candidate": 2231
+      }
+    },
+    {
+      "reference_hash": "a090e5de35adc14cf029988f6023a1795d1f7f50c3ac3a12382123f2ccaa330b",
+      "candidate_hash": "6fc1fb41e3b8dfcfaddd678fea9e06d822c0cf01b25bde5d108c85f000405ab7",
+      "samples": 480044,
+      "different": 307,
+      "maximum": 1,
+      "first": {
+        "offset": 2087,
+        "reference": -10764,
+        "candidate": -10765
+      }
+    },
+    {
+      "reference_hash": "08d8b96d61feafb499ae5173824e49473bab101a24b406b50db63f205aea28f7",
+      "candidate_hash": "fece58757aefa1c52ecf730deb53dd6f8c40abeeda4cf0cf231dc6fd962ffd73",
+      "samples": 480044,
+      "different": 397,
+      "maximum": 1,
+      "first": {
+        "offset": 1587,
+        "reference": 2617,
+        "candidate": 2616
+      }
+    },
+    {
+      "reference_hash": "e0d15c75020a404774e5fabbcda48f5cec4931e36882b3ef66e820ed6a69449c",
+      "candidate_hash": "830ea94387ab47ad4636cb97a4dd54f7da27261028fdbf77c700ee6a289d3597",
+      "samples": 480044,
+      "different": 490,
+      "maximum": 1,
+      "first": {
+        "offset": 1462,
+        "reference": 4190,
+        "candidate": 4191
+      }
+    },
+    {
+      "reference_hash": "c6dac762515c681a4c47150d94a3f480498a505535f77ee33f0efdeea0f39d86",
+      "candidate_hash": "3ec69166cba8af953fcd6a002db23e6de2a9bc74090f4d6c8f5b2f78d8180254",
+      "samples": 480044,
+      "different": 518,
+      "maximum": 1,
+      "first": {
+        "offset": 762,
+        "reference": 1073,
+        "candidate": 1072
+      }
+    },
+    {
+      "reference_hash": "248586e78e463761ed609d649fcc00f68a44697418386f4fe856eeb7f17caf35",
+      "candidate_hash": "ac31138a984a892eb4d63b7b3b31ea8342ecdfd43c5bf9521fe8d5d0e67390a7",
+      "samples": 480654,
+      "different": 290,
+      "maximum": 1,
+      "first": {
+        "offset": 14192,
+        "reference": 2163,
+        "candidate": 2164
+      }
+    },
+    {
+      "reference_hash": "a1aa0e4c6fa2261f8f7839e918500885075ffe2fe21c85004ae00f3bf5567cff",
+      "candidate_hash": "fa0ef126dc44f0c0e15194d74bf0daaec94d08edeac37da1c8026f0d7c02dabf",
+      "samples": 480654,
+      "different": 213,
+      "maximum": 1,
+      "first": {
+        "offset": 6504,
+        "reference": 902,
+        "candidate": 903
+      }
+    },
+    {
+      "reference_hash": "85f29fee9f2b00313fdc7fc95fa54c505bcf211bab0107ca342cd29ce14cd680",
+      "candidate_hash": "45ddcd5fa8bb34eba3c7208b3bfef07ae6d49f8d2f01cf83d1f8ec15ff80c93a",
+      "samples": 480654,
+      "different": 370,
+      "maximum": 1,
+      "first": {
+        "offset": 2269,
+        "reference": 2222,
+        "candidate": 2223
+      }
+    },
+    {
+      "reference_hash": "6e79d0b70d3e09890c9f62bf5a875253f7d25fce96d6896bf4c529dfccf0c56a",
+      "candidate_hash": "b5ec12366016c5b54778885fe6684a507c52feb8af321e9d29fb727f6b79030e",
+      "samples": 480654,
+      "different": 288,
+      "maximum": 1,
+      "first": {
+        "offset": 4128,
+        "reference": 7275,
+        "candidate": 7276
+      }
+    },
+    {
+      "reference_hash": "4d16d4842e88b495b8653d4fb3d5ddea3fb5093ea759197f9e077b4169532953",
+      "candidate_hash": "adad1a002f00dcd20c9938213349c0e3051da90f3524f1e7f69e11be31eda27c",
+      "samples": 480654,
+      "different": 312,
+      "maximum": 1,
+      "first": {
+        "offset": 14967,
+        "reference": 1754,
+        "candidate": 1753
+      }
+    },
+    {
+      "reference_hash": "e09cba67d72515d26ff1937585243d44b65d15b658901b2bb21b6553a5596b0f",
+      "candidate_hash": "6a0f587104dd14ce8394ad8d5b06152d5f623ab897de3c0ad06bf8ac17f659ae",
+      "samples": 480654,
+      "different": 280,
+      "maximum": 1,
+      "first": {
+        "offset": 10853,
+        "reference": -1771,
+        "candidate": -1770
+      }
+    },
+    {
+      "reference_hash": "bbbf5e14bad06b10a5848b1dd725acd812903110059ca3a4e7ecfc395d60bb5e",
+      "candidate_hash": "815b082c6e60acfd738f1825aca8cc07307821f8d134ec06a987d406ae1ce5a1",
+      "samples": 480384,
+      "different": 335,
+      "maximum": 1,
+      "first": {
+        "offset": 16574,
+        "reference": -7326,
+        "candidate": -7327
+      }
+    },
+    {
+      "reference_hash": "6f79bc80e2d85a037bedb483c7ad9160ac5478a62543cd26cf987ec84527f87e",
+      "candidate_hash": "764e147564abc83b4605c1c429f584bfb35bb973710454238ac3c9d777f03c5c",
+      "samples": 480654,
+      "different": 185,
+      "maximum": 1,
+      "first": {
+        "offset": 19690,
+        "reference": 2469,
+        "candidate": 2470
+      }
+    },
+    {
+      "reference_hash": "c5d418fe0e281e970a62c204f3dbf1808d6acf88e4c3872755748f88b2a7679c",
+      "candidate_hash": "cfbed218b8edd6e8a0bd49c515a0983fe092691434219eab2ccef0168279c5fe",
+      "samples": 480654,
+      "different": 208,
+      "maximum": 1,
+      "first": {
+        "offset": 15755,
+        "reference": 1078,
+        "candidate": 1079
+      }
+    }
+  ]
+}

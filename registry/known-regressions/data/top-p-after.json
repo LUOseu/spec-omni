@@ -1,0 +1,29 @@
+{
+  "engine": "faster-qwen3-tts",
+  "commit": "19e55a917ecd2b7fc8755c8d17dadd1111c98cb7",
+  "torch": "2.8.0",
+  "transformers": "5.15.1",
+  "device": "CPU",
+  "seed": 17,
+  "probabilities": [
+    0.6,
+    0.3,
+    0.1
+  ],
+  "top_p": 0.8,
+  "target": [
+    0.6666666666666666,
+    0.3333333333333333,
+    0
+  ],
+  "sampling_probabilities": [
+    0.6666666865348816,
+    0.3333333134651184,
+    0.0
+  ],
+  "counts": [
+    2724,
+    1372,
+    0
+  ]
+}

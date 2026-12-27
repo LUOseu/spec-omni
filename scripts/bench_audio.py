@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--model", default="Qwen/Qwen3-Omni-30B-A3B-Instruct")
     parser.add_argument(
         "--method",
-        choices=("native", "full", "uniform", "merge", "triage", "adaptive"),
+        choices=("native", "full", "uniform", "merge", "triage", "tetris", "adaptive"),
         default="full",
     )
     parser.add_argument("--ratio", type=float, help="fixed server budget, omit for adaptive")

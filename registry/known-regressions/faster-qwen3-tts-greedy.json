@@ -1,0 +1,14 @@
+{
+  "id": "faster-qwen3-tts-greedy",
+  "evidence": "measured",
+  "engine": "faster-qwen3-tts",
+  "version": "0.5.4",
+  "candidate": "CUDA graph samples residual books despite do_sample=false",
+  "device": "NVIDIA GeForce RTX 3090",
+  "settings": "0.6B CustomVoice, BF16, SDPA, greedy, seeds 17 and 41, 12-frame cap, prompt 0",
+  "source": "scripts/bench_faster.py",
+  "fixed_by": "https://github.com/andimarafioti/faster-qwen3-tts/pull/158",
+  "control": ["audit-tts", "registry/known-regressions/data/greedy-after-seed-17.jsonl", "registry/known-regressions/data/greedy-after-seed-41.jsonl"],
+  "counterexample": ["audit-tts", "registry/known-regressions/data/greedy-before-seed-17.jsonl", "registry/known-regressions/data/greedy-before-seed-41.jsonl"],
+  "expected": ["IDENTICAL", "DIVERGED"]
+}

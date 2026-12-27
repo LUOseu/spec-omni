@@ -5,7 +5,9 @@ import math
 from pathlib import Path
 
 RATIOS = (0.25, 0.5, 0.75, 1.0)
+# The archived CPU record and learned policies cover exactly these methods.
 METHODS = ("uniform", "merge", "triage")
+SERVING_METHODS = (*METHODS, "tetris")
 POLICY_FORMAT = "pulsespec.audio-risk.v1"
 BANDIT_FORMAT = "pulsespec.audio-bandit.v1"
 FEATURES = (
@@ -42,6 +44,24 @@ def load_prior(path):
     if not torch.isfinite(prior).all():
         raise ValueError("nonfinite prior")
     return prior
+
+
+def transition_indices(states, k):
+    """AudioTETRIS Eq. 1 on one intermediate encoder sequence. Return chronological top-k."""
+    import torch
+
+    if (
+        states.ndim != 2
+        or not states.is_floating_point()
+        or not states.shape[1]
+        or type(k) is not int
+        or not 1 <= k <= len(states)
+    ):
+        raise ValueError("expected floating [time,channels] encoder states and valid k")
+    x = states.float()
+    scores = torch.cat((x.new_zeros(1), (x[1:] - x[:-1]).square().sum(dim=-1)))
+    # Unit-mean normalization doesn't affect ranks. Constant clips keep earliest ties.
+    return scores.argsort(descending=True, stable=True)[:k].sort().values
 
 
 def compress(features, k: int, method: str, prior=None):

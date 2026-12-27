@@ -77,3 +77,48 @@ def test_http(monkeypatch, bad):
         finally:
             server.shutdown()
             worker.join()
+
+
+def test_eight_symbol_paths_collapse_exactly_and_detect_hidden_drift():
+    from pulsespec.lut import paired_report
+
+    full = path_law(width=8)
+    assert len(full) == 64 and min(full) * 4096 >= 5
+    assert sum(full) == pytest.approx(1.0)
+    for i in range(4):
+        for j in range(4):
+            copies = [full[8 * (i + 4 * a) + j + 4 * b] for a in range(2) for b in range(2)]
+            assert copies == pytest.approx([path_law()[i * 4 + j] / 4] * 4)
+    assert matrix(width=8)[5] == matrix()[1] * 2
+    assert histogram([[7, 7]], width=8) == [0] * 63 + [1]
+    counts = [round(65536 * p) for p in full]
+    good = paired_report(counts, 0.0005)
+    assert good["verdict"] == good["projected"]["verdict"] == "NOT_REJECTED"
+    assert good["alpha"] == good["projected"]["alpha"] == 0.00025
+    counts[0] += counts[4]
+    counts[4] = 0
+    bad = paired_report(counts, 0.0005)
+    assert bad["verdict"] == "REJECT" and bad["projected"] == good["projected"]
+    for width in (0, 5, True):
+        with pytest.raises(ValueError):
+            matrix(width=width)
+
+
+def test_eight_token_export_is_a_real_lookup_not_unreachable_padding(tmp_path):
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    from pulsespec.lut import export
+
+    with pytest.raises(ValueError):
+        export(tmp_path, width=8, narrow=True)
+    metadata = export(tmp_path, width=8)
+    assert metadata["alphabet"] == metadata["draft_alphabet"] == "ABCDEFGH"
+    for role in ("target", "draft"):
+        model = AutoModelForCausalLM.from_pretrained(tmp_path / role, local_files_only=True)
+        tok = AutoTokenizer.from_pretrained(tmp_path / role, local_files_only=True)
+        assert tok.encode("ABCDEFGH") == list(range(8))
+        logits = model(torch.arange(8)[None]).logits[0]
+        assert torch.equal(logits, torch.tensor(matrix(role == "draft", width=8)))
+        assert torch.all(logits.softmax(-1) > 0)

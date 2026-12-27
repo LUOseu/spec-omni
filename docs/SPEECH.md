@@ -77,3 +77,84 @@ competitor pilot used the same local checkpoint as the other 3090 runs, but did
 not record weight digests in that pilot's JSON. Its comparison is reported
 separately. The A6000 control is the appropriate one for investigating stack
 differences. Identical IDs need not imply identical floating-point codec output.
+
+## Checked, training-free residual verification
+
+[Measured control and failure cases](AUDIT_REPORT.md#can-later-rvq-heads-draft-without-training)
+come from a separate greedy experiment. The first residual at a given depth
+comes from the correct head. Later heads propose IDs from the same hidden
+state. One causal block verifies the guesses. Commit the matching prefix,
+crop the rejected KV suffix, then predict the correction from the last
+committed hidden state. Verification windows run from 2 through 8. This
+changes query shapes and can change BF16 outputs.
+
+```bash
+python scripts/bench_rvq_heads.py --model "$LARGE" --device cuda --dtype bfloat16 --out /tmp/rvq-bf16.json
+python scripts/bench_rvq_heads.py --model "$LARGE" --device cuda --dtype float32 --out /tmp/rvq-fp32.json
+```
+
+The runner writes every measured code ID, including divergences, then exits
+1 if any candidate or serial control differs from upstream. Use a matching
+checkpoint for both dtypes. On the measured GPUs, BF16 failed and FP32
+passed on the tested frames. To check inside the outer segmented graph
+use `with accelerate(engine, sample=False, verify_width=2)` and pass
+`do_sample=False, subtalker_dosample=False` to generation. This opt-in
+path runs the serial residual decoder as a control on every frame. A first
+mismatch raises `CodebookMismatch` with the zero-based frame within the
+context, residual book 1–15 and both token IDs in `error.detail`. The
+unverified frame is never returned. Use a fresh context per utterance to
+start counting at frame zero.
+
+To run the outer graph and verify entire greedy utterances, add
+`--segmented-check` to the CUDA command. The first entry in `segmented`
+uses the serial residual graph. Each subsequent entry tests a window of
+2–8, including verification against the serial predictor at every frame.
+A blocked run records the mismatch without generating a continuation.
+The runner compares completed runs to the unmodified model's entire code
+matrix. Treat these runs as correctness diagnostics only.
+
+### Recreate the faster-qwen3-tts observations
+
+Use the isolated 0.5.4 environment described above. Run both commands with
+`SMALL` pointing to 0.6B CustomVoice on one available GPU.
+
+```bash
+python scripts/bench_faster.py --mode codes --model "$SMALL" --out /tmp/faster-codes
+pulsespec audit-tts /tmp/faster-codes/dynamic.jsonl /tmp/faster-codes/fast.jsonl
+python scripts/bench_faster.py --mode stream --model "$SMALL" --out /tmp/faster-stream
+pulsespec audit-tts --streams /tmp/faster-stream/streams.jsonl --check-repeat
+```
+
+Both code commands report disagreement on the measured BF16 stack. Compare
+the fast path across seeds separately to isolate the greedy setting.
+The first command shares prepared frame inputs up to the start of each
+utterance. Subsequent conditioning follows each generator's own history.
+The second experiment wraps the installed streaming API in a private
+HTTP service with a lock around one model. It excludes model load from
+request timings and reports the first lazy capture separately.
+
+To replay the nucleus-filter example, put the target checkout first in
+`PYTHONPATH` and keep its sampling file clean.
+
+```bash
+PYTHONPATH="$FASTER_CHECKOUT" python scripts/probe_top_p.py --out /tmp/top-p.json
+pulsespec law /tmp/top-p.json
+```
+
+### Repeat the non-streaming SGLang-Omni vocoder
+
+From an environment with the SGLang-Omni dependencies and qwen-tts 0.1.1,
+select an SGLang-Omni checkout. Use separate processes and output paths
+for the two revisions. The archived replay used a 1.7B CustomVoice speech
+tokenizer on one A6000 with the [existing frame IDs](../results/tts-06-bf16.json).
+
+```bash
+PYTHONPATH="$OMNI_CHECKOUT" python scripts/probe_vocoder.py --factory \
+  --model "$LARGE" --out /tmp/factory.json
+```
+
+The stage factory configures a deterministic vocoder. The recorded
+`deterministic` field indicates the actual cuDNN flag. Omit `--factory`
+to isolate the scheduler constructor. Always report which route ran.
+The program returns 1 for any nonidentical repeat. This isolates a
+decoder stage and does not measure the full request pipeline.

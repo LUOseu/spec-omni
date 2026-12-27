@@ -145,3 +145,47 @@ def test_audio_validation_and_resample(tmp_path):
         assert wav.getparams()[:4] == (1, 2, 16000, 1600)
     with pytest.raises(ValueError):
         ad._write_clip(tmp_path, data[:-1])
+
+
+def test_compare_prepared_clips_measures_sample_units_and_counts_repeats_once(
+    tmp_path, monkeypatch
+):
+    import hashlib
+    import struct
+    import wave
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from compare_audio_inputs import compare
+
+    def write(name, samples):
+        wav = tmp_path / (name + ".wav")
+        with wave.open(str(wav), "wb") as file:
+            file.setparams((1, 2, 16000, 0, "NONE", ""))
+            file.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+        data = dict(
+            audio=wav.name,
+            audio_id=hashlib.sha256(wav.read_bytes()).hexdigest(),
+            category="music",
+            task="qa",
+            question="Q",
+            choices=["a", "b"],
+            answer="A",
+        )
+        manifest = tmp_path / (name + ".jsonl")
+        manifest.write_text("".join(json.dumps(dict(data, id=str(i))) + "\n" for i in range(2)))
+        return manifest
+
+    a = write("a", [0, 1, -1, 32767])
+    b = write("b", [0, 2, -1, -32768])
+    assert compare(a, a)["unequal"] == []
+    changed = compare(a, b)
+    assert changed["recordings"] == 1 and changed["samples"] == 4 and changed["questions"] == 2
+    assert changed["unequal"][0]["maximum"] == 65535
+    assert changed["unequal"][0]["different"] == 2
+    assert changed["unequal"][0]["first"] == dict(offset=1, reference=1, candidate=2)
+    with pytest.raises(ValueError):
+        compare(a, write("c", [0]))
+    b.write_text(b.read_text().replace('"Q"', '"Changed"'))
+    with pytest.raises(ValueError):
+        compare(a, b)

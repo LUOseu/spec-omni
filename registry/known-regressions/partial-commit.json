@@ -1,0 +1,14 @@
+{
+  "id": "partial-commit",
+  "evidence": "synthetic",
+  "engine": "PulseSpec slot table",
+  "version": "pulsespec.slot-table.v1",
+  "candidate": "Omit the last accepted input at a partial commit",
+  "device": "CPU",
+  "settings": "Two slots, deterministic writes and reads",
+  "source": "src/pulsespec/audit_ssm.py",
+  "fixed_by": null,
+  "control": ["audit-ssm"],
+  "counterexample": ["audit-ssm", "--fault", "drop-last"],
+  "expected": ["MATCHES_CORRECT", "DEFECT_CONFIRMED"]
+}

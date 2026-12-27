@@ -1,5 +1,9 @@
 name: PulseSpec
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
 permissions:
   contents: read
 
@@ -7,30 +11,75 @@ jobs:
   portable:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.10', '3.12', '3.13']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install . pytest
       - run: python -m pytest -q
+      - uses: ./
+      - uses: ./
+        with:
+          args: '["audit-lut", "--input", "results/v02/lut-http.json"]'
+      - uses: ./
+        with:
+          args: '["audit-lut", "--input", "docs/audits/vllm-current/vllm-ngram-17.json", "--alpha", "0.0005"]'
       - run: pulsespec demo
-      - run: python scripts/evidence.py --check
-      - run: python scripts/release.py --check
+      - run: python -S scripts/reproduce_audit.py
       - run: pulsespec rtf results/tts-06-wave-repeat.json
       - run: cd results && sha256sum --check SHA256SUMS
       - run: cd results/v02 && sha256sum --check SHA256SUMS
   hybrid-cpu:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - run: python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install . pytest transformers==5.11.0
       - run: python -m pytest -q
+      - run: pulsespec audit-ssm --backend hf
       - run: pulsespec lut hf --samples 2048 --seed 17
       - run: python scripts/bench_gdn.py --device cpu --out /tmp/portable.json
+
+  distribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine pytest ruff 'websockets>=15,<17' 'gguf>=0.19,<0.20'
+      - run: ruff check src scripts examples tests experiments plugins/sglang/src plugins/vllm-omni/src
+      - run: ruff format --check src scripts examples tests experiments plugins/sglang/src plugins/vllm-omni/src
+      - run: python -m pytest -q tests/test_audit_tts.py tests/test_gguf.py
+      - run: python -m build --outdir dist .
+      - run: python -m build --outdir "$PWD/dist" plugins/sglang
+      - run: python -m build --outdir "$PWD/dist" plugins/vllm-omni
+      - run: python -m twine check --strict dist/*
+      - name: Recompute published evidence from the source distribution
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdist"
+          tar -xzf dist/pulsespec_audit-*.tar.gz --strip-components=1 -C "$RUNNER_TEMP/sdist"
+          cd "$RUNNER_TEMP/sdist"
+          python -S scripts/reproduce_audit.py
+      - name: Smoke test all wheels without accelerator dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/portable"
+          source "$RUNNER_TEMP/portable/bin/activate"
+          python -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          pulsespec self-test
+          python - <<'PY'
+          from importlib.metadata import entry_points, requires
+          assert not any("extra ==" not in req for req in requires("pulsespec-audit") or [])
+          (hook,) = entry_points(group="sglang.srt.plugins", name="pulsespec_audio")
+          hook.load()()
+          (hook,) = entry_points(group="vllm.general_plugins", name="pulsespec_omni_audio")
+          hook.load()()
+          PY

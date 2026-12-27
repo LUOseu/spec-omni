@@ -1,0 +1,26 @@
+name: pulsespec-action
+description: Check paired traces, sampling laws or hybrid rollback with the portable PulseSpec auditor
+inputs:
+  args:
+    description: 'JSON array of CLI arguments. Paths are relative to the calling workspace.'
+    required: false
+    default: '["self-test"]'
+outputs:
+  verdict:
+    description: Diagnostic verdict. A budget violation can fail an identical trace.
+    value: ${{ steps.audit.outputs.verdict }}
+  exit-code:
+    description: '0 for pass, 1 for failed or inconclusive checks, 2 for invalid input'
+    value: ${{ steps.audit.outputs.exit-code }}
+  report:
+    description: Absolute path of the JSON report in the runner temporary directory
+    value: ${{ steps.audit.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: Run PulseSpec
+      id: audit
+      shell: bash
+      env:
+        PULSESPEC_ARGS: ${{ inputs.args }}
+      run: python -I -S "$GITHUB_ACTION_PATH/scripts/ci_gate.py"
